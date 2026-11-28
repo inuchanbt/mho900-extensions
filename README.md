@@ -35,6 +35,19 @@ MHO984 の `Decode → Bus Type → USB PD` 向けのバス登録、CC 入力、
 
 この経路は純正配布物の静的解析で特定しました。対象実機のコールドブート時のログ、変更版 APK の受理と起動は未確認です。`pm install -r` は既存アプリを更新する指定で、Android の通常の更新には既存パッケージと互換性のある署名が必要です。[Android のパッケージ管理](https://developer.android.com/tools/adb#pm)・[Android のアプリ署名](https://developer.android.com/studio/publish/app-signing)
 
+### 配布版 .26 の署名者
+
+2026-11-28 に、GEL 内の両 APK を Google の `apksig` 8.7.3 で検証しました。検証対象の Android API レベルを 25 に固定し、APK の署名と内容の整合性を検証した後に、各署名者の X.509 証明書を DER 形式で比較しました。
+
+| APK | パッケージ | versionCode | sharedUserId | v2 署名 |
+| --- | --- | ---: | --- | --- |
+| Sparrow.apk | `com.rigol.scope` | 1008000 | `android.uid.system` | 有効、署名者 1 名 |
+| Launcher.apk | `com.rigol.launcher` | 102 | `android.uid.system` | 有効、署名者 1 名 |
+
+署名者証明書は全バイトが一致しました。共通の**証明書**の SHA-256 は `f48e7189aac174df7fd19acf58b6d15832760fcf25ac0a6d4bcd5fc1974d4c03` です。
+
+この版の Sparrow を API 25 の通常のパッケージ更新で置き換えるには、パッケージ名と共有 UID を維持し、変更後の APK に同じ署名者の有効な署名が必要です。配布 APK から得られる公開証明書で署名を検証できます。新しい APK に署名を付ける処理には対応する秘密鍵が必要です。実機にインストール済みの APK の証明書と更新の成否は未確認です。[Android の共有 UID](https://developer.android.com/guide/topics/manifest/manifest-element#uid)・[APK 署名スキーム v2](https://source.android.com/docs/security/features/apksigning/v2)
+
 ## 本体アプリからの接続
 
 1. アプリの初期化時に `new DecodeMenu()` を1回呼びます。`entries()` の各要素の `label()` を既存の Bus Type 一覧に加え、選択値として `key()` を保持します。標準登録は `USB PD` の1件です。ホストが追加で定義した `DigitalBus` は `register()` で登録できます。
