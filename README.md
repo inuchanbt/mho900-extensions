@@ -48,6 +48,18 @@ MHO984 の `Decode → Bus Type → USB PD` 向けのバス登録、CC 入力、
 
 この版の Sparrow を API 25 の通常のパッケージ更新で置き換えるには、パッケージ名と共有 UID を維持し、変更後の APK に同じ署名者の有効な署名が必要です。配布 APK から得られる公開証明書で署名を検証できます。新しい APK に署名を付ける処理には対応する秘密鍵が必要です。実機にインストール済みの APK の証明書と更新の成否は未確認です。[Android の共有 UID](https://developer.android.com/guide/topics/manifest/manifest-element#uid)・[APK 署名スキーム v2](https://source.android.com/docs/security/features/apksigning/v2)
 
+### 純正の保守機能から確認できる情報
+
+配布版 .26 の GEL、同梱英語ヘルプ、MHO900 の User Guide と Programming Guide を照合しました。確認した画面・SCPI 照会・ログ収集処理には、実機にインストールされた `com.rigol.scope` の署名者証明書と `versionCode` を一緒に読み出す経路は見つかりませんでした。
+
+| 機能 | 確認した内容 |
+| --- | --- |
+| Utility → About | User Guide §24.3（PDF 301 ページ）。Sparrow の `UtilityAboutDeviceAdapter.loadAboutData()` は Firmware に `UtilityParam.getSoftVersion()` を使用します。Launcher と WebControl の値は、それぞれのパッケージ名を指定した `getAppVersionName()` で取得します。この画面に Sparrow の整数の版番号や証明書を表示する処理は確認できませんでした。 |
+| Self Check・Web Control・SCPI | User Guide §24.8 と `UtilitySelfCheckAdapter` の対象はキー、液晶、タッチの検査です。Web Control の Welcome には機器の Firmware Revision があり、Programming Guide §3.24.13 の `:SYSTem:VERSion?` が返す値は SCPI の仕様版です。 |
+| 保守ログ | Sparrow の `MainActivity.saveLog()` は Launcher の監視サービスに収集を依頼します。`LogUtils.saveLogs()` は既存のシステム・アプリ・クラッシュログをまとめます。別の `copy_logs_to_udisk.sh` も 21 行目で既存のログディレクトリをコピーします。どちらにも、収集時点の Sparrow の証明書や版番号を Android に問い合わせる処理は確認できませんでした。 |
+
+ログ中の `versionCode` は記録元を識別する必要があります。Launcher の `CrashHandler.getDeviceInformation()` は自プロセスのパッケージ名で版番号を取得するため、この欄は Launcher の値です。Sparrow が同梱する共通ライブラリにも `App VersionCode` のログヘッダーがありますが、通常の保守操作で Sparrow 自身の値をそのヘッダーに出力して回収できるかは未確認です。既存ログに記録された値が証明するのは、そのログを書いた時点の状態です。今回は実機に接続せず、ログの生成や設定変更も行っていません。
+
 ## 本体アプリからの接続
 
 1. アプリの初期化時に `new DecodeMenu()` を1回呼びます。`entries()` の各要素の `label()` を既存の Bus Type 一覧に加え、選択値として `key()` を保持します。標準登録は `USB PD` の1件です。ホストが追加で定義した `DigitalBus` は `register()` で登録できます。
