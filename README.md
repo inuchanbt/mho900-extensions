@@ -58,7 +58,20 @@ MHO984 の `Decode → Bus Type → USB PD` 向けのバス登録、CC 入力、
 | Self Check・Web Control・SCPI | User Guide §24.8 と `UtilitySelfCheckAdapter` の対象はキー、液晶、タッチの検査です。Web Control の Welcome には機器の Firmware Revision があり、Programming Guide §3.24.13 の `:SYSTem:VERSion?` が返す値は SCPI の仕様版です。 |
 | 保守ログ | Sparrow の `MainActivity.saveLog()` は Launcher の監視サービスに収集を依頼します。`LogUtils.saveLogs()` は既存のシステム・アプリ・クラッシュログをまとめます。別の `copy_logs_to_udisk.sh` も 21 行目で既存のログディレクトリをコピーします。どちらにも、収集時点の Sparrow の証明書や版番号を Android に問い合わせる処理は確認できませんでした。 |
 
-ログ中の `versionCode` は記録元を識別する必要があります。Launcher の `CrashHandler.getDeviceInformation()` は自プロセスのパッケージ名で版番号を取得するため、この欄は Launcher の値です。Sparrow が同梱する共通ライブラリにも `App VersionCode` のログヘッダーがありますが、通常の保守操作で Sparrow 自身の値をそのヘッダーに出力して回収できるかは未確認です。既存ログに記録された値が証明するのは、そのログを書いた時点の状態です。今回は実機に接続せず、ログの生成や設定変更も行っていません。
+ログ中の `versionCode` は記録元を識別する必要があります。Launcher の `CrashHandler.getDeviceInformation()` は自プロセスのパッケージ名で版番号を取得するため、この欄は Launcher の値です。
+
+### Sparrow の `App VersionCode` が書かれる条件
+
+.26 の `Sparrow.apk` の両 DEX を調べると、`UtilsBridge$FileHead.toString()` が `AppUtils.getAppVersionCode()` を呼んでヘッダーを作ります。後者は実行中のアプリのパッケージ名で `PackageInfo.versionCode` を読みます。ヘッダーを書き出す直接の呼び出し経路は次の2つです。表のパスはライブラリ既定の、Sparrow 専用 files ディレクトリからの相対パスです。外部ストレージが利用できる場合は `getExternalFilesDir(null)` 配下、それ以外は `getFilesDir()` 配下です。
+
+| 種別 | ヘッダーをファイルに書くタイミング | 既定のファイル名 |
+| --- | --- | --- |
+| 通常ログ | `LogUtils.print2File → createOrExistsFile → printDeviceInfo`。ログファイルの新規作成時にヘッダーを書き込みます。 | `log/util_yyyy_MM_dd_<プロセス名>.txt` |
+| クラッシュログ | `CrashUtils$1.uncaughtException → CrashInfo.toString → FileHead.toString`。登録済みハンドラーが未処理例外を受けた時に、例外とヘッダーを書き込みます。 | `crash/yyyy_MM_dd-HH_mm_ss.txt` |
+
+`LogUtils` のファイル出力スイッチは初期値が OFF です。両 DEX でライブラリ外からの直接呼び出しを照合すると、26 メソッドから `LogUtils.e()` が31回、`dTag()` が2回ありました。これらの通常のログ呼び出しでは、初期設定のままファイルヘッダーは生成されません。ファイル出力を有効にする呼び出し、明示的な `LogUtils.file()`、Sparrow からの `CrashUtils.init()` も見つかりませんでした。
+
+純正の `Watchdog → LogUtils.saveLogs()` が収集するのは `/data/logs` と Launcher 側の `filelogs`・`crashMyLogcat` で、USB 用の `copy_logs_to_udisk.sh`（21 行目）がコピーするのは `/data/logs/tools_log` です。どちらの処理にも上表の Sparrow 専用ディレクトリは指定されていません。配布版の通常動作でこのヘッダーを生成し、純正の保守ログで回収する経路は静的解析では確認できませんでした。ログに残る値は記録時点のもので、実機に現在インストールされている版を照合するには別途確認が必要です。
 
 ## 本体アプリからの接続
 
