@@ -21,6 +21,20 @@ MHO984 の `Decode → Bus Type → USB PD` 向けのバス登録、CC 入力、
 
 2026-11-27 の実機照会では、トリガー状態は `AUTO`、LA の有効状態は `0`（OFF）でした。`:LA:ACT?` は応答せず、個別の有効チャンネルは確認できませんでした。ユーザー確認では CC は未配線です。実機で行ったのは照会のみで、本体へのインストールと CC の実機復号は未実施です。
 
+## 配布版 .26 の Sparrow の更新と起動
+
+2026-11-28 に、メーカー配布の GEL 内のシェルスクリプト、`Launcher.apk` と `Sparrow.apk` のマニフェストおよび DEX を照合しました。行番号は GEL 内の原本に対応します。
+
+| 段階 | 配布物で確認した動作 |
+| --- | --- |
+| GEL の展開 | `shell/do_update.sh` は 20 行目で後続の `do_extract.sh` を指定し、41 行目で更新ファイルを展開、50 行目で後続スクリプトを呼びます。 |
+| APK の更新 | `shell/do_extract.sh` の 62 行目で `app/Sparrow.apk` を測定アプリに割り当てます。各 APK がある場合は Webcontrol（193 行目）、Launcher（201 行目）、Sparrow（221 行目）の順に Android のパッケージマネージャーへ渡します。Sparrow は `pm install -r` を使い、224–230 行目でインストール失敗を扱います。 |
+| 起動スクリプト | `shell/bootApp.sh` の 10 行目から `start_rigol_app.sh` が動きます。後者の 230 行目にある `MainActivity` の直接起動はコメントです。`shell/restartScope.sh` の 4 行目には、再起動用に `com.rigol.scope/.MainActivity` を直接開く処理があります。 |
+| Android 起動完了 | `Launcher.apk` は `GuardServiceReceiver` を `BOOT_COMPLETED` に登録しています。受信すると `Watchdog` サービスを起動します。このサービスはタイマーと状態確認を開始し、起動が必要な場合は `reStartAPP` からパッケージの起動用 Intent を取得します。`PackageUtil.getLaunchAppPackageName()` の既定値は `com.rigol.scope` です。 |
+| Sparrow の画面 | 上記の Intent は対象パッケージの `MAIN` と `LAUNCHER` を持つ Activity を解決します。`Sparrow.apk` で該当するのは `SplashActivity` です。`SplashActivity.gotoMainActivity()` が `MainActivity` を開き、スプラッシュ画面を閉じます。 |
+
+この経路は純正配布物の静的解析で特定しました。対象実機のコールドブート時のログ、変更版 APK の受理と起動は未確認です。`pm install -r` は既存アプリを更新する指定で、Android の通常の更新には既存パッケージと互換性のある署名が必要です。[Android のパッケージ管理](https://developer.android.com/tools/adb#pm)・[Android のアプリ署名](https://developer.android.com/studio/publish/app-signing)
+
 ## 本体アプリからの接続
 
 1. アプリの初期化時に `new DecodeMenu()` を1回呼びます。`entries()` の各要素の `label()` を既存の Bus Type 一覧に加え、選択値として `key()` を保持します。標準登録は `USB PD` の1件です。ホストが追加で定義した `DigitalBus` は `register()` で登録できます。
