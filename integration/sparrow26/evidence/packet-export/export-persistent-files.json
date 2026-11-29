@@ -1,0 +1,30 @@
+{
+  "savedFiles": [
+    {
+      "path": "/data/UserData/USBPD1_152202_0010.csv",
+      "sha256": "52f6fa1faebabf9349d6b9a7d8c78bb42c04163b4328453a169427d5e37122c7",
+      "retainedAfterDetach": true
+    },
+    {
+      "path": "/data/UserData/USBPD1_152450_0020.csv",
+      "sha256": "d2533d053af52c66c1d43b96ae50c7cd11c2ed9bc01d18368323d55dd524e9a4",
+      "retainedAfterDetach": true
+    },
+    {
+      "path": "/data/UserData/USBPD1_152500_0030.csv",
+      "sha256": "74e0a60f87f593f27cac04ef17c2563623108c389cb47db6124ead57d5a1b149",
+      "retainedAfterDetach": true
+    },
+    {
+      "path": "/data/UserData/USBPD1_152509_0040.csv",
+      "sha256": "f440aa447fc6107b9133b1e8713b8a56acd0566fc59690d7dd84ebd9d26d83ec",
+      "retainedAfterDetach": true
+    },
+    {
+      "path": "/data/UserData/USBPD1_152644_0050.csv",
+      "sha256": "8b8c8c40dc93c27fe841836f89c72f478c1cdd02631a7860ee54fb2bda5dc272",
+      "retainedAfterDetach": true
+    }
+  ],
+  "unsavedDialogCreatedNoUserFile": true
+}

@@ -1,0 +1,299 @@
+[
+  {
+    "type": "send",
+    "payload": {
+      "event": "USB_PD_JAVA_MENU_INSTALLED",
+      "pid": 1193,
+      "token": "fb473afefb08458ebbea9f453f009634",
+      "javaMethodHooks": 0,
+      "decoderOnly": false
+    }
+  },
+  {
+    "type": "send",
+    "payload": {
+      "event": "USB_PD_DECODE_TRACE",
+      "format": "MSB-first packed bits",
+      "mode": "decode",
+      "runningBefore": false,
+      "runningAfter": false,
+      "channel": 1,
+      "rc": 0,
+      "samples": 1000000,
+      "start": 0,
+      "bytesPerSample": 2,
+      "hardwareSampleRate": "50000000",
+      "timeUnitSeconds": 1e-15,
+      "intervalSeconds": 2.0000000000000002e-07,
+      "originSeconds": -0.05,
+      "timeStamp": "164238",
+      "sampleTimeStamp": "69859630005440",
+      "zeros": 8892,
+      "ones": 991108,
+      "edges": 1442
+    },
+    "binary_file": "capture-1.bin",
+    "binary_sha256": "09cf45762c45a89ba829db077e7a8e6ef4c4ee63b806fa4987f4d643164324d3"
+  },
+  {
+    "type": "send",
+    "payload": {
+      "event": "USB_PD_DECODE_TRACE",
+      "format": "MSB-first packed bits",
+      "mode": "decode",
+      "runningBefore": false,
+      "runningAfter": false,
+      "channel": 1,
+      "rc": 0,
+      "samples": 1000000,
+      "start": 0,
+      "bytesPerSample": 2,
+      "hardwareSampleRate": "50000000",
+      "timeUnitSeconds": 1e-15,
+      "intervalSeconds": 2.0000000000000002e-07,
+      "originSeconds": -0.05,
+      "timeStamp": "164238",
+      "sampleTimeStamp": "69859630005440",
+      "zeros": 8892,
+      "ones": 991108,
+      "edges": 1442
+    },
+    "binary_file": "capture-2.bin",
+    "binary_sha256": "09cf45762c45a89ba829db077e7a8e6ef4c4ee63b806fa4987f4d643164324d3"
+  },
+  {
+    "type": "send",
+    "payload": {
+      "event": "USB_PD_JAVA_MENU_REMOVED",
+      "pid": 1193,
+      "token": "fb473afefb08458ebbea9f453f009634",
+      "removed": true,
+      "listeners": 0,
+      "panels": 0,
+      "observer": false,
+      "errors": [],
+      "captureReport": {},
+      "decodeReport": {
+        "mode": "decode",
+        "active": false,
+        "running": true,
+        "records": 449,
+        "observedFrames": 12,
+        "observedCrcValidFrames": 12,
+        "mismatchedSnapshots": 0,
+        "controlCommands": [],
+        "channels": [
+          {
+            "channel": 1,
+            "rc": 0,
+            "samples": 1000000,
+            "start": 0,
+            "bytesPerSample": 2,
+            "hardwareSampleRate": "50000000",
+            "timeUnitSeconds": 1e-15,
+            "intervalSeconds": 2.0000000000000002e-07,
+            "originSeconds": -0.1,
+            "timeStamp": "164684",
+            "sampleTimeStamp": "73645200188823",
+            "flat": 1,
+            "zeros": 0,
+            "ones": 1000000,
+            "edges": 0,
+            "frames": [],
+            "validFrames": 0,
+            "status": "No USB PD packets in this record"
+          }
+        ],
+        "packetRecords": [
+          {
+            "channel": 1,
+            "rc": 0,
+            "samples": 1000000,
+            "start": 0,
+            "bytesPerSample": 2,
+            "hardwareSampleRate": "50000000",
+            "timeUnitSeconds": 1e-15,
+            "intervalSeconds": 2.0000000000000002e-07,
+            "originSeconds": -0.05,
+            "timeStamp": "164238",
+            "sampleTimeStamp": "69859630005440",
+            "zeros": 8892,
+            "ones": 991108,
+            "edges": 1442,
+            "frames": [
+              {
+                "channel": 1,
+                "startSeconds": 0.0002127999999999991,
+                "endSeconds": 0.0006349999999999967,
+                "address": "SOP",
+                "message": "Request",
+                "status": "OK",
+                "header": 4226,
+                "wireHex": "82103cd04250a88d0a1c"
+              },
+              {
+                "channel": 1,
+                "startSeconds": 0.0008845999999999993,
+                "endSeconds": 0.0011639999999999984,
+                "address": "SOP",
+                "message": "GoodCRC",
+                "status": "OK",
+                "header": 417,
+                "wireHex": "a101c1afc281"
+              },
+              {
+                "channel": 1,
+                "startSeconds": 0.0022633999999999987,
+                "endSeconds": 0.0025429999999999967,
+                "address": "SOP",
+                "message": "Accept",
+                "status": "OK",
+                "header": 419,
+                "wireHex": "a30143cdf4b3"
+              },
+              {
+                "channel": 1,
+                "startSeconds": 0.0028477999999999976,
+                "endSeconds": 0.003134999999999999,
+                "address": "SOP",
+                "message": "GoodCRC",
+                "status": "OK",
+                "header": 129,
+                "wireHex": "8100f5bb4163"
+              },
+              {
+                "channel": 1,
+                "startSeconds": 0.005364599999999997,
+                "endSeconds": 0.005644199999999995,
+                "address": "SOP",
+                "message": "PS_RDY",
+                "status": "OK",
+                "header": 934,
+                "wireHex": "a6032a588d20"
+              },
+              {
+                "channel": 1,
+                "startSeconds": 0.005949199999999995,
+                "endSeconds": 0.006236199999999997,
+                "address": "SOP",
+                "message": "GoodCRC",
+                "status": "OK",
+                "header": 641,
+                "wireHex": "8102d9da4f8d"
+              }
+            ],
+            "validFrames": 6,
+            "status": "6 packets / 6 CRC OK"
+          }
+        ],
+        "workerStopped": true
+      },
+      "annotationsRemoved": true,
+      "tableRowsRemoved": true,
+      "jumpHistory": [],
+      "export": {
+        "state": "save-dialog",
+        "slot": 1,
+        "channel": 1,
+        "format": "Hex",
+        "recordId": "69859630005440",
+        "recordState": "held",
+        "rows": 6,
+        "stagingFile": "/data/local/tmp/mho984-pd-probe-fb473afefb08458ebbea9f453f009634/oat/usb-pd-csv/USBPD1_152653_006.csv",
+        "sha256": "8b8c8c40dc93c27fe841836f89c72f478c1cdd02631a7860ee54fb2bda5dc272",
+        "bytes": 1486,
+        "prefix": "USBPD1_152653_006",
+        "workerStopped": true,
+        "saveUiRestored": true,
+        "stagingRemoved": true,
+        "busy": false,
+        "exports": [
+          {
+            "state": "save-dialog",
+            "slot": 1,
+            "channel": 1,
+            "format": "Hex",
+            "recordId": "69859630005440",
+            "recordState": "current",
+            "rows": 6,
+            "stagingFile": "/data/local/tmp/mho984-pd-probe-fb473afefb08458ebbea9f453f009634/oat/usb-pd-csv/USBPD1_152202_001.csv",
+            "sha256": "52f6fa1faebabf9349d6b9a7d8c78bb42c04163b4328453a169427d5e37122c7",
+            "bytes": 1504,
+            "prefix": "USBPD1_152202_001"
+          },
+          {
+            "state": "save-dialog",
+            "slot": 1,
+            "channel": 1,
+            "format": "Dec",
+            "recordId": "69859630005440",
+            "recordState": "current",
+            "rows": 6,
+            "stagingFile": "/data/local/tmp/mho984-pd-probe-fb473afefb08458ebbea9f453f009634/oat/usb-pd-csv/USBPD1_152450_002.csv",
+            "sha256": "d2533d053af52c66c1d43b96ae50c7cd11c2ed9bc01d18368323d55dd524e9a4",
+            "bytes": 1521,
+            "prefix": "USBPD1_152450_002"
+          },
+          {
+            "state": "save-dialog",
+            "slot": 1,
+            "channel": 1,
+            "format": "Bin",
+            "recordId": "69859630005440",
+            "recordState": "current",
+            "rows": 6,
+            "stagingFile": "/data/local/tmp/mho984-pd-probe-fb473afefb08458ebbea9f453f009634/oat/usb-pd-csv/USBPD1_152500_003.csv",
+            "sha256": "74e0a60f87f593f27cac04ef17c2563623108c389cb47db6124ead57d5a1b149",
+            "bytes": 1744,
+            "prefix": "USBPD1_152500_003"
+          },
+          {
+            "state": "save-dialog",
+            "slot": 1,
+            "channel": 1,
+            "format": "ASCII",
+            "recordId": "69859630005440",
+            "recordState": "current",
+            "rows": 6,
+            "stagingFile": "/data/local/tmp/mho984-pd-probe-fb473afefb08458ebbea9f453f009634/oat/usb-pd-csv/USBPD1_152509_004.csv",
+            "sha256": "f440aa447fc6107b9133b1e8713b8a56acd0566fc59690d7dd84ebd9d26d83ec",
+            "bytes": 1454,
+            "prefix": "USBPD1_152509_004"
+          },
+          {
+            "state": "save-dialog",
+            "slot": 1,
+            "channel": 1,
+            "format": "Hex",
+            "recordId": "69859630005440",
+            "recordState": "held",
+            "rows": 6,
+            "stagingFile": "/data/local/tmp/mho984-pd-probe-fb473afefb08458ebbea9f453f009634/oat/usb-pd-csv/USBPD1_152644_005.csv",
+            "sha256": "8b8c8c40dc93c27fe841836f89c72f478c1cdd02631a7860ee54fb2bda5dc272",
+            "bytes": 1486,
+            "prefix": "USBPD1_152644_005"
+          },
+          {
+            "state": "save-dialog",
+            "slot": 1,
+            "channel": 1,
+            "format": "Hex",
+            "recordId": "69859630005440",
+            "recordState": "held",
+            "rows": 6,
+            "stagingFile": "/data/local/tmp/mho984-pd-probe-fb473afefb08458ebbea9f453f009634/oat/usb-pd-csv/USBPD1_152653_006.csv",
+            "sha256": "8b8c8c40dc93c27fe841836f89c72f478c1cdd02631a7860ee54fb2bda5dc272",
+            "bytes": 1486,
+            "prefix": "USBPD1_152653_006"
+          }
+        ],
+        "saveShowing": false,
+        "savePath": "/data/UserData",
+        "savePrefix": "RigolDS",
+        "saveFileType": 0,
+        "saveFileProc": "FUNC_SAVE_IMG"
+      },
+      "uiBarrierCompleted": true
+    }
+  }
+]

@@ -14,6 +14,7 @@ MHO984 の `Decode → Bus Type → USB PD` 向けのバス登録、CC 入力、
 | Label | 現在の波形に合わせたパケット区間・メッセージ名・トリガー基準の時刻注釈を ON/OFF |
 | Event Table | メニューを閉じても結果を表示。最後にパケットを含んだ記録を保持し、現在の記録と異なる場合は `(held)` と明示 |
 | Jump | Event Tableの行を選び、表またはDecodeメニューのJumpでパケット中央へ移動。停止中の同じ記録だけが対象 |
+| Export | 表が保持する記録をCSVにし、純正Save画面で保存。選択行だけでなく記録内の全パケットが対象 |
 | Decode1〜4 | 入力・ON/OFF・表示設定を各スロットで管理。純正バスに戻したスロットは復号対象から外す |
 
 これは現在の取得を読む方式です。しきい値は Logic の POD 設定を使います。実機試験では、別途取得条件を 0.8 V、20 ms/div、200 ms 記録、D1 の負パルストリガーへ設定しました。実効キャッシュは 5 MSa/s でした。USB PD の Bus Status を ON にするだけでこれらの値を変更する処理はありません。
@@ -24,7 +25,7 @@ MHO984 の `Decode → Bus Type → USB PD` 向けのバス登録、CC 入力、
 
 ![メニューを閉じた状態のUSB PD Event Table](integration/sparrow26/evidence/decode-menu/packets.png)
 
-結果は [通常操作の検証記録](integration/sparrow26/decode-menu-result.json) に保存しています。この初回試験のLabelは入力と復号状況だけでしたが、後述の更新で波形へ時刻を合わせた注釈になりました。Event Tableは自作の表示領域で、純正のEvent Table内部データ構造には書き込みません。Export、Copy Trigger、物理ノブによる入力・Format選択は未対応です。Jumpは後述の更新で接続しました。無欠落取得、4スロット同時の実通信、D2〜D15の実配線は未検証です。
+結果は [通常操作の検証記録](integration/sparrow26/decode-menu-result.json) に保存しています。この初回試験のLabelは入力と復号状況だけでしたが、後述の更新で波形へ時刻を合わせた注釈になりました。Event Tableは自作の表示領域で、純正のEvent Table内部データ構造には書き込みません。Copy Trigger、物理ノブによる入力・Format選択は未対応です。JumpとExportは後述の更新で接続しました。無欠落取得、4スロット同時の実通信、D2〜D15の実配線は未検証です。
 
 純正スイッチは checked 値とトラックの選択色を別々に保持するため、両方を同期し、解除時にも元へ戻します。この表示修正後に操作・動作中の解除を再検証しました。33フレームの検算時と最終版で `RuntimeDecode.java` は同一です。再ロード時には、STOP中の100万点記録を読んでも取得を開始しないこと、本体をRUNへ戻すと新規記録の処理を再開することも確認しています。
 
@@ -85,6 +86,44 @@ python integration/sparrow26/verify-packet-jump.py integration/sparrow26/evidenc
 ```
 
 実機操作の検証用には `check-packet-jump.py` を用意しています。既存の一時コントローラーに対する `setup`、`jump`、`run-reject`、`stale-reject`、`detach` の各段階を実行します。各段階の前提は同スクリプトの `--help` を参照してください。Jumpの対象は主YT画面の現在の停止記録です。4スロット同時の移動、分割Zoom・XY・ROLLは未検証または未対応です。
+
+## 純正ExportからCSV保存（2026-11-29）
+
+`Decode → USB PD → Bus Status ON → Event Table ON`でパケットを取得し、純正の **Export** を押します。純正Save画面でFile NameとFile Pathを選び、**Save** で保存します。今回の実機保存先は **Local Disk**（`/data/UserData`）です。通信のない入力ではExportを無効にします。
+
+![純正Save画面でUSB PDのCSVを保存](integration/sparrow26/evidence/packet-export/save-dialog.png)
+
+Exportを押した時点のEvent Tableの記録とFormatを固定し、保存画面を開いた後にRUNで記録が更新されても出力は変わりません。保持済みの過去記録も保存でき、`record_state_at_export`に`held`を記録します。現在の記録と一致する場合は`current`、記録IDの観測が古く一致を確認できない場合は`unconfirmed`です。この判定はExport時点のもので、Saveを押す時点の波形との一致を意味しません。
+
+CSVはUTF-8 BOM付き・CRLF改行です。表示の60行制限を適用せず、保持する記録の全パケットを出力します。
+
+| 列 | 内容 |
+| --- | --- |
+| `decode_slot`, `channel`, `record_id`, `record_state_at_export` | Decode番号、D入力、取得記録ID、Export時点の記録状態 |
+| `packet_index` | 記録内の0始まりの番号 |
+| `start_s`, `end_s`, `duration_s`, `sample_interval_s` | トリガー基準の開始・終了時刻、区間長、復号サンプル周期。単位は秒。開始はSOPで、プリアンブルを含まない |
+| `address`, `message`, `status` | SOP種別、メッセージ名、CRC等の復号状態 |
+| `header_hex`, `wire_hex` | ヘッダー値と受信バイト列。通常パケットはヘッダー・ペイロード・CRCを含む |
+| `format`, `display_data` | Hex / Dec / Bin / ASCIIと、その形式の表示文字列 |
+
+Hex以外でも`wire_hex`を残すため、元のバイト列を復元できます。ASCIIの制御文字は表と同じく`.`表示です。記録IDはCSV内では十進文字列をそのまま保持します。表計算ソフトへ取り込む場合は`record_id`列を文字列にすると、桁数の大きいIDも丸めずに扱えます。
+
+実機D1/CC2のRequest、GoodCRC、Accept、GoodCRC、PS_RDY、GoodCRCの6件で、Hex・Dec・Bin・ASCIIの保存を確認しました。さらに保持記録をHexで保存しています。5ファイルは同じ6パケットの形式・状態を変えた検証で、30件の独立した通信ではありません。本体からCSVを読み戻し、全行のバイト列・時刻・記録ID・Formatと、独立CRC32検算の一致を確認しました。ASCIIではSave画面を開いた後に取得記録を更新し、保存結果が変わらないことも確認しています。
+
+Save画面は元の`SavePopupView`とSaveボタンを使います。拡張が一時ディレクトリへ作ったCSVを`StorageSaveParam.decodeDataPath`へ渡し、純正のファイルコピーで保存します。純正Saveのリスナーやネイティブ復号器を差し替える処理はありません。準備時に変更するのは保存画面のメモリー上のモデル値です。
+
+未保存のSave画面を開いたまま解除し、ダイアログ・作業ファイル・ワーカー・リスナーの後片付けを確認しました。保存済み5ファイルは解除後も同じSHA-256で残り、未保存の6個目はユーザー領域に作られていません。PID=1193 / start ticks=3544は解除後10秒間を含めて継続し、元APKと起動関連3ファイルは不変、新規tombstone・残存Fridaマッピングはありません。測定条件も検証前へ戻しました。その後同じソースとDEXを一時ロードし、再ロード時に空いていたDecode2をD1/CC2・Bus Status ON・Event Table ONに設定しました。
+
+[実機検証結果](integration/sparrow26/packet-export-result.json)、[解除記録](integration/sparrow26/evidence/packet-export/result.json)、[CSV照合結果](integration/sparrow26/evidence/packet-export/export-verification.json)、[保存したHex CSV](integration/sparrow26/evidence/packet-export/export-Hex.csv)を保存しています。
+
+```powershell
+.\build.ps1
+python integration/sparrow26/verify-packet-export.py integration/sparrow26/evidence/packet-export
+```
+
+実機操作の再検証用は`check-packet-export.py`です。`setup`、`hex`、`empty`、`formats`、`frozen-save`、`held`、`detach`の順に進めます。各段階の取得条件・前提は`--help`を参照してください。セットアップ時は純正Decode1をOFFにしておく必要があります。通常のUSB PDの選択と同様、ONの純正バスは拡張から強制的に停止しません。
+
+外付けUSBメモリへの保存、ファイル名・保存先の変更、ディスク満杯や取り外し時の異常系、4スロット同時のExportは実機未検証です。保存画面は純正ですが、今回検証した保存先はLocal Diskです。無欠落の通信ロガーではなく、Event Tableが保持している取得記録の書き出しです。元APKや起動設定は変更せず、電源OFFで一時拡張は消えます。
 
 ## 提供ファームウェアで確認した箇所
 

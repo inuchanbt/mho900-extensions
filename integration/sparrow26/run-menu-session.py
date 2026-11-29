@@ -128,6 +128,8 @@ try:
                                            'integration/sparrow26/RuntimeCapture.java',
                                            'integration/sparrow26/RuntimeDecode.java',
                                            'integration/sparrow26/RuntimeAnnotations.java',
+                                           'integration/sparrow26/RuntimeExport.java',
+                                           'src/mho984/pd/PacketCsv.java',
                                            'src/mho984/pd/WaveformTimeline.java',
                                            'src/mho984/pd/PacketNavigation.java',
                                            'src/mho984/pd/RecordGate.java',

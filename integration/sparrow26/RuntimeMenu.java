@@ -43,6 +43,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
     private final RuntimeExtension extension = new RuntimeExtension();
     private final RuntimeCapture capture;
     private final RuntimeDecode decoder;
+    private final RuntimeExport exporter;
     private final Slot[] settings = {new Slot(0), new Slot(1), new Slot(0), new Slot(1)};
     private PopupWindow optionPopup;
     private ViewGroup waveform;
@@ -69,7 +70,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
     private ViewTreeObserver observedTree;
     private boolean attachListener;
 
-    private RuntimeMenu(String token, boolean decoderOnly) throws Exception {
+    private RuntimeMenu(String token, boolean decoderOnly, String cacheDir) throws Exception {
         this.token = token;
         capture = new RuntimeCapture(token, () -> new Handler(Looper.getMainLooper()).post(() -> {
             if (active) for (Panel panel : panels.values()) panel.refresh();
@@ -89,6 +90,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
             labels.put((Integer) call(item, "getValue"), (String) call(item, "getStr"));
         }
         active = true;
+        exporter = new RuntimeExport(token,cacheDir,()->{if(active){for(Panel panel:panels.values())panel.refresh();refreshDisplay();}});
         if (!decoderOnly) {
             try {
                 Object activity = call(type("com.blankj.utilcode.util.ActivityUtils"), "getTopActivity");
@@ -120,10 +122,10 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
                 "decoderOnly", decoderOnly);
     }
 
-    public static String install(String token, boolean decoderOnly) throws Exception {
+    public static String install(String token, boolean decoderOnly, String cacheDir) throws Exception {
         return main(() -> {
             if (current != null) throw new IllegalStateException("Already installed");
-            RuntimeMenu candidate = new RuntimeMenu(token, decoderOnly);
+            RuntimeMenu candidate = new RuntimeMenu(token, decoderOnly, cacheDir);
             current = candidate;
             return candidate.snapshot().toString();
         });
@@ -174,7 +176,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
     }
 
     public static String cleanup() throws Exception {
-        if (current != null) { current.decoder.shutdown(); current.capture.shutdown(); }
+        if (current != null) { current.exporter.shutdown(); current.decoder.shutdown(); current.capture.shutdown(); }
         return main(() -> {
             if (current == null) return json("removed", true, "listeners", 0).toString();
             RuntimeMenu menu = current;
@@ -183,7 +185,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
             return json("removed", true, "listeners", menu.buttons.size() + menu.items.size(),
                     "panels", menu.panels.size(), "observer", menu.observing, "errors", new JSONArray(menu.errors),
                     "captureReport", menu.capture.report(), "decodeReport", menu.decoder.report(), "annotationsRemoved", menu.annotations==null,
-                    "tableRowsRemoved",menu.tableRows.isEmpty(),"jumpHistory",menu.jumpHistory).toString();
+                    "tableRowsRemoved",menu.tableRows.isEmpty(),"jumpHistory",menu.jumpHistory,"export",menu.exporter.snapshot()).toString();
         });
     }
 
@@ -232,7 +234,8 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
             if (name.equals("source")) view = panel.source;
             else {
                 String fieldName = name.equals("on") ? "decodeOnOffValue" : name.equals("label") ? "decodeLabelValue"
-                        : name.equals("table") ? "decodeEvtValue" : name.equals("format") ? "decodeFormatValue" : name.equals("jump") ? "decodeEvtJump" : "";
+                        : name.equals("table") ? "decodeEvtValue" : name.equals("format") ? "decodeFormatValue" : name.equals("jump") ? "decodeEvtJump"
+                        : name.equals("export") ? "decodeEvtExport" : "";
                 if (fieldName.isEmpty()) throw new IllegalArgumentException("Unknown control");
                 view = (View) field(binding, fieldName);
             }
@@ -252,6 +255,8 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
         });
     }
     public static String hide() throws Exception { return main(() -> { require().popup.dismiss(); return json("hidden", true).toString(); }); }
+    public static String saveCsv() throws Exception {return main(()->{RuntimeMenu menu=require();menu.exporter.clickSave();return menu.snapshot().toString();});}
+    public static String cancelExport() throws Exception {return main(()->{RuntimeMenu menu=require();menu.exporter.cancelDialog();return menu.snapshot().toString();});}
     public static String tableRow(int slot,int row) throws Exception {
         return main(() -> {
             RuntimeMenu menu=require();View view=menu.tableRows.get(slot+"/"+row);
@@ -491,6 +496,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
                         else if (name.equals("decodeLabelValue")) state.label = ((CompoundButton) v).isChecked();
                         else if (name.equals("decodeEvtValue")) state.table = ((CompoundButton) v).isChecked();
                         else if (name.equals("decodeEvtJump")) jumpToPacket(slot);
+                        else if (name.equals("decodeEvtExport")) exportPackets(slot);
                         else if (name.equals("decodeFormatValue")) choose(v, new String[]{"Hex", "Dec", "Bin", "ASCII"}, state.format, value -> state.format = value);
                         refresh(); refreshDisplay();
                     } catch (Exception error) { record(error); }
@@ -527,7 +533,8 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
             setText((TextView) field(binding, "decodeTypeValue"), "USB PD");
             for (View view : enabled.keySet()) view.setEnabled(view == field(binding, "decodeOnOffValue") || view == field(binding, "decodeLabelValue")
                     || view == field(binding, "decodeEvtValue") || view == field(binding, "decodeFormatValue")
-                    || (view == field(binding,"decodeEvtJump") && jumpUnavailable(slot).isEmpty()));
+                    || (view == field(binding,"decodeEvtJump") && jumpUnavailable(slot).isEmpty())
+                    || (view == field(binding,"decodeEvtExport") && exportAvailable(slot)));
         }
         void restore() throws Exception {
             source.setOnClickListener(null);
@@ -545,6 +552,17 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
     private static final class AddedChoice {
         final List<Object> list; final Object item;
         AddedChoice(List<Object> list, Object item) { this.list = list; this.item = item; }
+    }
+    private boolean exportAvailable(int slot) {
+        Slot s=settings[slot-1];JSONObject data=decoder.packets(s.source);
+        return active && extension.isSelected(slot) && s.on && s.table && !exporter.busy()
+                && data!=null && data.optJSONArray("frames")!=null && data.optJSONArray("frames").length()>0;
+    }
+    private void exportPackets(int slot)throws Exception {
+        if(!exportAvailable(slot))return;
+        Slot s=settings[slot-1];JSONObject record=decoder.packets(s.source),ids=decoder.observed().optJSONObject("records");
+        String state=decoder.observationAge()>500 || ids==null?"unconfirmed":record.getString("sampleTimeStamp").equals(ids.optString(""+s.source))?"current":"held";
+        popup.dismiss();exporter.begin(slot,s.source,s.format,record,state);
     }
     private String jumpUnavailable(int slot) {
         try {
@@ -651,18 +669,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
         } catch (Exception error) { record(error); }
     }
     private static String formatBytes(String hex, String format) {
-        StringBuilder text = new StringBuilder();
-        for (int i = 0; i + 1 < hex.length(); i += 2) {
-            int value = Integer.parseInt(hex.substring(i, i + 2), 16);
-            if (format.equals("ASCII")) text.append(value >= 32 && value <= 126 ? (char) value : '.');
-            else {
-                if (text.length() > 0) text.append(' ');
-                if (format.equals("Dec")) text.append(value);
-                else if (format.equals("Bin")) text.append(String.format(Locale.US, "%8s", Integer.toBinaryString(value)).replace(' ', '0'));
-                else text.append(hex.substring(i, i + 2).toUpperCase(Locale.US));
-            }
-        }
-        return text.toString();
+        return PacketCsv.formatBytes(hex,format);
     }
     private void showPanel(Object binding, Object param) throws Exception {
         Panel panel = panels.get(binding);
@@ -675,6 +682,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
     }
     private void close() throws Exception {
         active = false;
+        exporter.close();
         tableRows.clear();jumpButtons.clear();eventScroll=null;
         java.util.Arrays.fill(selectedPackets,null);
         if(annotations!=null){annotations.close();annotations=null;}
@@ -711,13 +719,14 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
             if (spinner != null && spinner.isShowing()) { collectViews(spinner.getContentView(), views); break; }
         }
         if (optionPopup != null && optionPopup.isShowing()) collectViews(optionPopup.getContentView(), views);
+        if (exporter.popup()!=null && exporter.popup().isShowing())collectViews(exporter.popup().getContentView(),views);
         if (busDisplay != null && !popup.isShowing()) collectViews(busDisplay, views);
         return json("installed", active, "pid", android.os.Process.myPid(), "selfTest", selfTest,
                 "slots", slots, "views", views, "errors", new JSONArray(errors), "javaMethodHooks", 0,
                 "listeners", buttons.size() + items.size(), "observer", observing,
                 "capturePhase", capture.phase(), "captureBusy", capture.busy(), "captureReport", capture.report(),
                 "decodeReport", decoder.report(), "busDisplayVisible", busDisplay != null && busDisplay.getVisibility() == View.VISIBLE,
-                "annotations", annotations==null?new JSONObject():annotations.snapshot(),"navigation",navigation());
+                "annotations", annotations==null?new JSONObject():annotations.snapshot(),"navigation",navigation(),"export",exporter.snapshot());
     }
     private JSONObject navigation() throws Exception {
         JSONArray result=new JSONArray();
@@ -766,15 +775,15 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
         call(call(view, "getTrackDrawable"), "setSwitchChecked", checked);
         view.jumpDrawablesToCurrentState();
     }
-    private static Class<?> type(String name) throws ClassNotFoundException { return Class.forName(name, true, RuntimeMenu.class.getClassLoader()); }
-    private static Object field(Object object, String name) throws Exception {
+    static Class<?> type(String name) throws ClassNotFoundException { return Class.forName(name, true, RuntimeMenu.class.getClassLoader()); }
+    static Object field(Object object, String name) throws Exception {
         for (Class<?> c = object.getClass(); c != null; c = c.getSuperclass()) {
             try { Field f = c.getDeclaredField(name); f.setAccessible(true); return f.get(object); }
             catch (NoSuchFieldException ignored) { }
         }
         throw new NoSuchFieldException(name);
     }
-    private static Object call(Object object, String name, Object... args) throws Exception {
+    static Object call(Object object, String name, Object... args) throws Exception {
         Class<?> klass = object instanceof Class ? (Class<?>) object : object.getClass();
         for (Method method : klass.getMethods()) {
             if (!method.getName().equals(name) || method.getParameterTypes().length != args.length) continue;

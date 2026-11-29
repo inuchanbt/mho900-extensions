@@ -197,7 +197,7 @@ rpc.exports = {
             factory.cacheDir = config.cacheDir;
             factory.codeCacheDir = config.cacheDir;
             Menu = factory.use('mho984.pd.RuntimeMenu');
-            const result = parse(Menu.install(config.token, decoderOnly));
+            const result = parse(Menu.install(config.token, decoderOnly, config.cacheDir));
             pollTimer=setInterval(pollCapture,100);
             send({event:'USB_PD_JAVA_MENU_INSTALLED', pid:Process.id, token:config.token,
                 javaMethodHooks:0, decoderOnly});
@@ -215,6 +215,8 @@ rpc.exports = {
     hide() { return invoke('hide'); },
     tablerow(slot, row) { return invoke('tableRow', [slot, row]); },
     tablejump(slot) { return invoke('tableJump', [slot]); },
+    savecsv() { return invoke('saveCsv'); },
+    cancelexport() { return invoke('cancelExport'); },
     capturereport() { return invoke('captureReport'); },
     status() { return Menu ? invoke('status') : {installed:false}; },
     async cleanup() {

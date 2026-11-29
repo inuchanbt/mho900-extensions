@@ -1,0 +1,32 @@
+{
+  "token": "018291d179da4ead8340824767d41abd",
+  "remote_directory": "/data/local/tmp/mho984-pd-probe-018291d179da4ead8340824767d41abd",
+  "loaded": true,
+  "sparrow_pid_before": 1193,
+  "sparrow_start_ticks_before": "3544",
+  "tombstones_before": "total 1152\r\n-rw------- 1 system system 588876 2026-11-28 18:04 tombstone_00",
+  "process_checks": [],
+  "selinux_before": "Disabled",
+  "fingerprint_method": "host SHA-256 of complete APK/boot-file reads",
+  "hashes_before": {
+    "/data/app/com.rigol.scope-2/base.apk": "6a08d97ff903e97c1c99792b69eef9b0a3bec0b43fe348e4af93861673bbec6b",
+    "/rigol/shell/bootApp.sh": "58046343b65b32d0090008f9b2bc68f7ea3d91bd6bbc7d258579c15eeeb7c824",
+    "/rigol/shell/start_rigol_app.sh": "5f3d4e54cad39adcd5439ab04b13ccd14df707a8675d77303e9bfa293d98fac3",
+    "/init.rc": "8e7e7d00fad3b1796a28dff35022623c66da343b40e36ea0d33025fc296c5358"
+  },
+  "source_sha256": {
+    "integration\\sparrow26\\menu-extension.js": "ace02f9d4d8b4431443706be902bf6f202e4b5a6b515938a2594fbbe76078810",
+    "integration/sparrow26/RuntimeMenu.java": "dc1a125d668d842fcd38f2b033df6d46cb78211f9893c2612da4dc5bee51e33a",
+    "integration/sparrow26/RuntimeCapture.java": "e8de5687d97afc446ed9b6b7a50ae69fa58d748108dd5d33099869852e6d0ff3",
+    "integration/sparrow26/RuntimeDecode.java": "e7223748f624333051feaafc6ab83a9e10a5a7ccaca011cc00ff1b850fb3b00a",
+    "integration/sparrow26/RuntimeAnnotations.java": "2fa43328c1946c2dc0c599e97f6085cab2d2da634a52c6e610d3f671bd4f5ff5",
+    "integration/sparrow26/RuntimeExport.java": "b21a86088c45ca9bf9d03401eba5348e05ad49348e46fac640fdb4043de42351",
+    "src/mho984/pd/PacketCsv.java": "8536ab5c835df142cfbec0c893b888aac322626fc02cbb3b2a5eadb5ee2f2935",
+    "src/mho984/pd/WaveformTimeline.java": "a15c75be55432835f73f4bbf5c6683e893726664534777855d4942de6ea58fde",
+    "src/mho984/pd/PacketNavigation.java": "2fe13e95ba92ecbc7ebf9d1ab00c30653c32c2c6b2477769f2a1bff9226f8027",
+    "src/mho984/pd/RecordGate.java": "43b3dd7e4605e66f35e9f7faddb5adbec8e40063ac37b7606a86ff5fccce99b6",
+    "build/menu-probe/runtime-dex/classes.dex": "859eb241f266f670a79c8ce1f17f27065f1871136247541030e0cef3c26dd7c2"
+  },
+  "injector_version": "16.5.9",
+  "controller_active": true
+}
