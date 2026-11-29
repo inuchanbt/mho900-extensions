@@ -1,0 +1,3 @@
+11-28 19:53:37.602 14077 26118 I MHO984_USB_PD: 100ea3e72af749fd89efa38f6b6c37be USB_PD_LIVE_RECORD {"recordNumber":8,"recordId":"72885240039287","runningBefore":true,"runningAfter":true,"validFrames":6,"elapsedSeconds":7.222104309}
+11-28 19:53:40.845 14077 26118 I MHO984_USB_PD: 100ea3e72af749fd89efa38f6b6c37be USB_PD_CAPTURE_COMPLETE LIVE stopped | 8 records | settings restored
+11-28 19:53:40.878 14077 14077 I MHO984_USB_PD: {"listeners":0,"observer":false,"event":"USB_PD_MENU_REMOVED","token":"100ea3e72af749fd89efa38f6b6c37be","pid":14077}

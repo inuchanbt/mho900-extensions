@@ -1,0 +1,238 @@
+{
+  "device": {
+    "token": "30254203a2564e28ac2373c93cba4f5e",
+    "remote_directory": "/data/local/tmp/mho984-pd-probe-30254203a2564e28ac2373c93cba4f5e",
+    "loaded": true,
+    "sparrow_pid_before": 14077,
+    "sparrow_start_ticks_before": "1169171",
+    "tombstones_before": "total 1152\r\n-rw------- 1 system system 588876 2026-11-28 18:04 tombstone_00",
+    "process_checks": [
+      {
+        "method": "install",
+        "args": [],
+        "pid": 14077,
+        "start_ticks": "1169171",
+        "unchanged": true
+      },
+      {
+        "method": "open",
+        "args": [
+          2
+        ],
+        "pid": 14077,
+        "start_ticks": "1169171",
+        "unchanged": true
+      },
+      {
+        "method": "status",
+        "args": [],
+        "pid": 14077,
+        "start_ticks": "1169171",
+        "unchanged": true
+      },
+      {
+        "method": "choices",
+        "args": [],
+        "pid": 14077,
+        "start_ticks": "1169171",
+        "unchanged": true
+      },
+      {
+        "method": "screenshot",
+        "args": [],
+        "pid": 14077,
+        "start_ticks": "1169171",
+        "unchanged": true
+      },
+      {
+        "method": "clickchoice",
+        "args": [
+          "USB PD"
+        ],
+        "pid": 14077,
+        "start_ticks": "1169171",
+        "unchanged": true
+      },
+      {
+        "method": "status",
+        "args": [],
+        "pid": 14077,
+        "start_ticks": "1169171",
+        "unchanged": true
+      },
+      {
+        "method": "screenshot",
+        "args": [],
+        "pid": 14077,
+        "start_ticks": "1169171",
+        "unchanged": true
+      },
+      {
+        "method": "open",
+        "args": [
+          3
+        ],
+        "pid": 14077,
+        "start_ticks": "1169171",
+        "unchanged": true
+      },
+      {
+        "method": "status",
+        "args": [],
+        "pid": 14077,
+        "start_ticks": "1169171",
+        "unchanged": true
+      },
+      {
+        "method": "open",
+        "args": [
+          2
+        ],
+        "pid": 14077,
+        "start_ticks": "1169171",
+        "unchanged": true
+      },
+      {
+        "method": "status",
+        "args": [],
+        "pid": 14077,
+        "start_ticks": "1169171",
+        "unchanged": true
+      },
+      {
+        "method": "choices",
+        "args": [],
+        "pid": 14077,
+        "start_ticks": "1169171",
+        "unchanged": true
+      },
+      {
+        "method": "clickchoice",
+        "args": [
+          "Parallel"
+        ],
+        "pid": 14077,
+        "start_ticks": "1169171",
+        "unchanged": true
+      },
+      {
+        "method": "status",
+        "args": [],
+        "pid": 14077,
+        "start_ticks": "1169171",
+        "unchanged": true
+      },
+      {
+        "method": "choices",
+        "args": [],
+        "pid": 14077,
+        "start_ticks": "1169171",
+        "unchanged": true
+      },
+      {
+        "method": "clickchoice",
+        "args": [
+          "USB PD"
+        ],
+        "pid": 14077,
+        "start_ticks": "1169171",
+        "unchanged": true
+      },
+      {
+        "method": "status",
+        "args": [],
+        "pid": 14077,
+        "start_ticks": "1169171",
+        "unchanged": true
+      }
+    ],
+    "selinux_before": "Disabled",
+    "hashes_before": {
+      "/data/app/com.rigol.scope-2/base.apk": "6a08d97ff903e97c1c99792b69eef9b0a3bec0b43fe348e4af93861673bbec6b",
+      "/rigol/shell/bootApp.sh": "58046343b65b32d0090008f9b2bc68f7ea3d91bd6bbc7d258579c15eeeb7c824",
+      "/rigol/shell/start_rigol_app.sh": "5f3d4e54cad39adcd5439ab04b13ccd14df707a8675d77303e9bfa293d98fac3",
+      "/init.rc": "8e7e7d00fad3b1796a28dff35022623c66da343b40e36ea0d33025fc296c5358"
+    },
+    "source_sha256": {
+      "integration/sparrow26/menu-extension.js": "148a38dc242de1bafaf7d43a0070233bbce5fb5a3001d416c060af4b9cad3afd",
+      "integration/sparrow26/RuntimeMenu.java": "c763fb2c005e09665eb8907ce7a74ad90fb6ffb680149a7a8269f45137e47bc3",
+      "build/menu-probe/runtime-dex/classes.dex": "e5f033e4e0aa4a1630aaac216a7e5a54e08295c56300c297f2bd989a8fda6fbc"
+    },
+    "injector_version": "16.5.9",
+    "controller_active": false,
+    "menu_cleanup": {
+      "removed": true,
+      "listeners": 0,
+      "panels": 0,
+      "observer": false,
+      "errors": [],
+      "uiBarrierCompleted": true
+    },
+    "injector_exit": 0,
+    "post_detach_observation_seconds": 10,
+    "same_sparrow_process": true,
+    "sparrow_pid_after": 14077,
+    "sparrow_start_ticks_after": "1169171",
+    "hashes_after": {
+      "/data/app/com.rigol.scope-2/base.apk": "6a08d97ff903e97c1c99792b69eef9b0a3bec0b43fe348e4af93861673bbec6b",
+      "/rigol/shell/bootApp.sh": "58046343b65b32d0090008f9b2bc68f7ea3d91bd6bbc7d258579c15eeeb7c824",
+      "/rigol/shell/start_rigol_app.sh": "5f3d4e54cad39adcd5439ab04b13ccd14df707a8675d77303e9bfa293d98fac3",
+      "/init.rc": "8e7e7d00fad3b1796a28dff35022623c66da343b40e36ea0d33025fc296c5358"
+    },
+    "apk_and_boot_files_unchanged": true,
+    "selinux_after": "Disabled",
+    "remaining_agent_maps": [],
+    "tombstones_after": "total 1152\r\n-rw------- 1 system system 588876 2026-11-28 18:04 tombstone_00",
+    "tombstones_unchanged": true,
+    "scpi_identity_unchanged": true,
+    "temporary_directory_removed": true
+  },
+  "ui_test": {
+    "ui_cycle_passed": true,
+    "slot": 2,
+    "checks": [
+      {
+        "selected_slots": [],
+        "visible_label": "Parallel",
+        "errors": []
+      },
+      {
+        "selected_slots": [
+          2
+        ],
+        "visible_label": "USB PD",
+        "errors": []
+      },
+      {
+        "selected_slots": [
+          2
+        ],
+        "visible_label": "Parallel",
+        "errors": []
+      },
+      {
+        "selected_slots": [
+          2
+        ],
+        "visible_label": "USB PD",
+        "errors": []
+      },
+      {
+        "selected_slots": [],
+        "visible_label": "Parallel",
+        "errors": []
+      },
+      {
+        "selected_slots": [
+          2
+        ],
+        "visible_label": "USB PD",
+        "errors": []
+      }
+    ],
+    "choice_screenshot": "screen-334222e681ea.png",
+    "selected_screenshot": "screen-3e544c671a34.png",
+    "teardown_with_usb_pd_selected": true,
+    "teardown_with_spinner_open": false
+  }
+}

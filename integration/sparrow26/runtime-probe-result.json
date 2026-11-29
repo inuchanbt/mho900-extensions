@@ -1,0 +1,35 @@
+{
+  "token": "ef5e11d1949a4ca9bca176806dff8db8",
+  "remote_directory": "/data/local/tmp/mho984-pd-probe-ef5e11d1949a4ca9bca176806dff8db8",
+  "loaded": true,
+  "sparrow_pid_before": 1190,
+  "selinux_before": "Disabled",
+  "hashes_before": {
+    "/data/app/com.rigol.scope-2/base.apk": "6a08d97ff903e97c1c99792b69eef9b0a3bec0b43fe348e4af93861673bbec6b",
+    "/rigol/shell/bootApp.sh": "58046343b65b32d0090008f9b2bc68f7ea3d91bd6bbc7d258579c15eeeb7c824",
+    "/rigol/shell/start_rigol_app.sh": "5f3d4e54cad39adcd5439ab04b13ccd14df707a8675d77303e9bfa293d98fac3",
+    "/init.rc": "8e7e7d00fad3b1796a28dff35022623c66da343b40e36ea0d33025fc296c5358"
+  },
+  "injector_version": "16.5.9",
+  "log_lines": [
+    "11-28 16:58:00.060  1190 10043 I MHO984_PD_PROBE: LOAD_OK token=ef5e11d1949a4ca9bca176806dff8db8 pid=1190 process=com.rigol.scope arch=arm64"
+  ],
+  "injector_exit": 0,
+  "same_sparrow_process": true,
+  "sparrow_pid_after": 1190,
+  "hashes_after": {
+    "/data/app/com.rigol.scope-2/base.apk": "6a08d97ff903e97c1c99792b69eef9b0a3bec0b43fe348e4af93861673bbec6b",
+    "/rigol/shell/bootApp.sh": "58046343b65b32d0090008f9b2bc68f7ea3d91bd6bbc7d258579c15eeeb7c824",
+    "/rigol/shell/start_rigol_app.sh": "5f3d4e54cad39adcd5439ab04b13ccd14df707a8675d77303e9bfa293d98fac3",
+    "/init.rc": "8e7e7d00fad3b1796a28dff35022623c66da343b40e36ea0d33025fc296c5358"
+  },
+  "apk_and_boot_files_unchanged": true,
+  "selinux_after": "Disabled",
+  "remaining_agent_maps": [],
+  "temporary_directory_removed": true,
+  "scpi_after": {
+    "responsive": true,
+    "model": "MHO984",
+    "firmware": "00.01.00"
+  }
+}

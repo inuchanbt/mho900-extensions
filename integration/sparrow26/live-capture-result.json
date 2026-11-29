@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-28",
+  "status": "device_live_decode_display_and_detach_verified",
+  "firmware": "Sparrow APK byte-identical to GEL .26",
+  "wiring": {
+    "D0": "CC1",
+    "D1": "CC2",
+    "GND": "GND"
+  },
+  "source": "native LA buffers copied and decoded inside Sparrow",
+  "recordDurationSeconds": 0.2,
+  "effectiveSampleRateHz": 5000000,
+  "hardwareSampleRateHz": 50000000,
+  "samplesPerLane": 1000000,
+  "lanes": [
+    {
+      "input": "D0 / CC1",
+      "edges": 0,
+      "frames": 0
+    },
+    {
+      "input": "D1 / CC2",
+      "edges": 1446,
+      "frames": 6,
+      "crcValidFrames": 6
+    }
+  ],
+  "messages": [
+    "Request",
+    "GoodCRC",
+    "Accept",
+    "GoodCRC",
+    "PS_RDY",
+    "GoodCRC"
+  ],
+  "process": {
+    "pidBefore": 14077,
+    "pidAfter": 14077,
+    "startTicksBefore": "1169171",
+    "startTicksAfter": "1169171",
+    "unchanged": true
+  },
+  "measurementSettingsRestored": true,
+  "apkAndBootFilesUnchanged": true,
+  "tombstonesUnchanged": true,
+  "remainingFridaMaps": [],
+  "temporaryDirectoryRemoved": true,
+  "sourceSha256": {
+    "integration\\sparrow26\\menu-extension.js": "cd9be3b813b724478a7e9b73fec24f29e9c6e72893e83ac9d7d445a1f89ff01f",
+    "integration/sparrow26/RuntimeMenu.java": "d86a444241988d59c56260929ef2248d12d197bc2af11cd525405683c7f43f18",
+    "integration/sparrow26/RuntimeCapture.java": "121dcdd5d489cd3996daa07509e6ce7aa88dc3ffe66581461900ca6110b2d1d2",
+    "build/menu-probe/runtime-dex/classes.dex": "74ef8f3caf2db33dc6a5ff0cca71b37149b6079f524248f78a0480507494965c"
+  },
+  "hostDeviceDecodeMatch": true,
+  "independentCrc32": true,
+  "evidence": {
+    "capture": "evidence/live-capture.json",
+    "session": "evidence/live-session.json",
+    "verification": "evidence/live-verification.json",
+    "screen": "evidence/usb-pd-live-decoded.png",
+    "afterDetach": "evidence/usb-pd-live-detached.png",
+    "cc1PackedBitsGzip": "evidence/cc1-live.bits.gz",
+    "cc2PackedBitsGzip": "evidence/cc2-live.bits.gz"
+  },
+  "limits": [
+    "Manual snapshot capture inside temporary Decode panel; continuous native waveform annotation is not connected.",
+    "First single-trigger snapshot was empty; the AUTO retry returned the verified fresh record.",
+    "No PD packets were observed on CC1 in this record.",
+    "Source_Capabilities was not in this record; VBUS/current are not measured by the decoder."
+  ]
+}

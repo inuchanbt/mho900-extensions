@@ -21,6 +21,8 @@ $nativeArgs = @()
 if ($NativeTestLibrary) { $nativeArgs = @((Resolve-Path -LiteralPath $NativeTestLibrary).Path) }
 & (Join-Path $jdkBin 'java.exe') -Xcheck:jni -cp "$classes;$tests" DecodeMenuTest @nativeArgs
 if ($LASTEXITCODE -ne 0) { throw 'Decode menu test failed' }
+& (Join-Path $jdkBin 'java.exe') -cp "$classes;$tests" RecordGateTest
+if ($LASTEXITCODE -ne 0) { throw 'Live record gate test failed' }
 if ($TraceDirectory) {
     & (Join-Path $jdkBin 'java.exe') -Xcheck:jni -cp "$classes;$tests" RecordedTraceTest $TraceDirectory @nativeArgs
     if ($LASTEXITCODE -ne 0) { throw 'Recorded trace test failed' }

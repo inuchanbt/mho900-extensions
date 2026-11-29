@@ -1,0 +1,425 @@
+{
+  "installed": true,
+  "pid": 14077,
+  "selfTest": "GoodCRC header=0x0241 CRC=OK frames=1 source=synthetic",
+  "slots": [
+    {
+      "slot": 1,
+      "selected": true,
+      "stockType": "Decode_Parallel",
+      "stockOn": false
+    },
+    {
+      "slot": 2,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false
+    },
+    {
+      "slot": 3,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false
+    },
+    {
+      "slot": 4,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false
+    }
+  ],
+  "views": [
+    {
+      "text": "Decode",
+      "id": 2131364241,
+      "enabled": true,
+      "bounds": [
+        2,
+        1,
+        846,
+        30
+      ]
+    },
+    {
+      "text": "Bus Type",
+      "id": 2131362672,
+      "enabled": true,
+      "bounds": [
+        26,
+        87,
+        56,
+        19
+      ]
+    },
+    {
+      "text": "USB PD",
+      "id": 2131362673,
+      "enabled": true,
+      "bounds": [
+        102,
+        79,
+        110,
+        35
+      ]
+    },
+    {
+      "text": "Bus Status",
+      "id": 2131362558,
+      "enabled": true,
+      "bounds": [
+        300,
+        87,
+        68,
+        19
+      ]
+    },
+    {
+      "text": "Format",
+      "id": 2131362485,
+      "enabled": true,
+      "bounds": [
+        36,
+        356,
+        46,
+        19
+      ]
+    },
+    {
+      "text": "Hex",
+      "id": 2131362486,
+      "enabled": false,
+      "bounds": [
+        102,
+        348,
+        110,
+        35
+      ]
+    },
+    {
+      "text": "Label",
+      "id": 2131362532,
+      "enabled": true,
+      "bounds": [
+        334,
+        356,
+        34,
+        19
+      ]
+    },
+    {
+      "text": "Event Table",
+      "id": 2131362466,
+      "enabled": true,
+      "bounds": [
+        574,
+        356,
+        71,
+        19
+      ]
+    },
+    {
+      "text": "Export",
+      "id": 2131362462,
+      "enabled": false,
+      "bounds": [
+        102,
+        395,
+        110,
+        35
+      ]
+    },
+    {
+      "text": "Capture CC",
+      "id": -1,
+      "enabled": false,
+      "bounds": [
+        12,
+        127,
+        155,
+        48
+      ]
+    },
+    {
+      "text": "Stop Live",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        167,
+        127,
+        140,
+        48
+      ]
+    },
+    {
+      "text": "LIVE AUTO | R5 | 0 CRC OK",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        307,
+        127,
+        535,
+        48
+      ]
+    },
+    {
+      "text": "Latest record #5 | CC1: 0 edges | CC2: 0 edges\nRecent packets (record / trigger-relative time):\nNo USB PD packets observed yet.",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        12,
+        175,
+        830,
+        48
+      ]
+    },
+    {
+      "text": "Decode1",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        40,
+        40,
+        84,
+        19
+      ]
+    },
+    {
+      "text": "Decode2",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        200,
+        40,
+        84,
+        19
+      ]
+    },
+    {
+      "text": "Decode3",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        360,
+        40,
+        84,
+        19
+      ]
+    },
+    {
+      "text": "Decode4",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        520,
+        40,
+        84,
+        19
+      ]
+    }
+  ],
+  "errors": [],
+  "javaMethodHooks": 0,
+  "listeners": 3,
+  "observer": true,
+  "capturePhase": "LIVE",
+  "captureBusy": true,
+  "captureReport": {
+    "sequence": 2,
+    "source": "device-native-LA",
+    "mode": "continuous",
+    "before": {
+      ":LA:ENAB?": "0",
+      ":LA:POD1:THR?": "0.000000",
+      ":TIM:SCAL?": "2.000000E-6",
+      ":TIM:OFFS?": "0.000000",
+      ":TIM:ROLL?": "1",
+      ":TIM:MODE?": "MAIN",
+      ":ACQ:MDEP?": "1.0000E+04",
+      ":TRIG:MODE?": "EDGE",
+      ":TRIG:EDGE:SOUR?": "CHAN1",
+      ":TRIG:EDGE:SLOP?": "POS",
+      ":TRIG:SWE?": "AUTO",
+      ":TRIG:STAT?": "TD",
+      ":TRIG:PULS:SOUR?": "CHAN1",
+      ":TRIG:PULS:POL?": "POS",
+      ":TRIG:PULS:UWID?": "2.000000E-6",
+      ":TRIG:PULS:LWID?": "1.000000E-6",
+      ":TRIG:PULS:WHEN?": "GRE",
+      ":TRIG:PULS:LEV?": "0.000000",
+      ":LA:DIG:ENAB? D0": "0",
+      ":LA:DIG:ENAB? D1": "0",
+      ":LA:DIG:ENAB? D2": "0",
+      ":LA:DIG:ENAB? D3": "0",
+      ":LA:DIG:ENAB? D4": "0",
+      ":LA:DIG:ENAB? D5": "0",
+      ":LA:DIG:ENAB? D6": "0",
+      ":LA:DIG:ENAB? D7": "0",
+      ":LA:DIG:ENAB? D8": "0",
+      ":LA:DIG:ENAB? D9": "0",
+      ":LA:DIG:ENAB? D10": "0",
+      ":LA:DIG:ENAB? D11": "0",
+      ":LA:DIG:ENAB? D12": "0",
+      ":LA:DIG:ENAB? D13": "0",
+      ":LA:DIG:ENAB? D14": "0",
+      ":LA:DIG:ENAB? D15": "0"
+    },
+    "configured": {
+      ":LA:ENAB?": "1",
+      ":LA:POD1:THR?": "8.000000E-1",
+      ":TIM:SCAL?": "2.000000E-2",
+      ":TIM:OFFS?": "5.000000E-2",
+      ":TIM:ROLL?": "0",
+      ":TIM:MODE?": "MAIN",
+      ":ACQ:MDEP?": "1.0000E+07",
+      ":TRIG:MODE?": "PULS",
+      ":TRIG:EDGE:SOUR?": "CHAN1",
+      ":TRIG:EDGE:SLOP?": "POS",
+      ":TRIG:SWE?": "AUTO",
+      ":TRIG:STAT?": "AUTO",
+      ":TRIG:PULS:SOUR?": "CHAN1",
+      ":TRIG:PULS:POL?": "NEG",
+      ":TRIG:PULS:UWID?": "4.500000E-6",
+      ":TRIG:PULS:LWID?": "1.000000E-6",
+      ":TRIG:PULS:WHEN?": "GLES",
+      ":TRIG:PULS:LEV?": "0.000000",
+      ":LA:DIG:ENAB? D0": "1",
+      ":LA:DIG:ENAB? D1": "1",
+      ":LA:DIG:ENAB? D2": "1",
+      ":LA:DIG:ENAB? D3": "1",
+      ":LA:DIG:ENAB? D4": "1",
+      ":LA:DIG:ENAB? D5": "1",
+      ":LA:DIG:ENAB? D6": "1",
+      ":LA:DIG:ENAB? D7": "1",
+      ":LA:DIG:ENAB? D8": "1",
+      ":LA:DIG:ENAB? D9": "1",
+      ":LA:DIG:ENAB? D10": "1",
+      ":LA:DIG:ENAB? D11": "1",
+      ":LA:DIG:ENAB? D12": "1",
+      ":LA:DIG:ENAB? D13": "1",
+      ":LA:DIG:ENAB? D14": "1",
+      ":LA:DIG:ENAB? D15": "1",
+      ":ACQ:SRAT?": "5.000000E+7"
+    },
+    "active": true,
+    "capture": {
+      "lanes": [
+        {
+          "channel": 0,
+          "rc": 0,
+          "samples": 1000000,
+          "start": 0,
+          "bytesPerSample": 2,
+          "hardwareSampleRate": "50000000",
+          "timeUnitSeconds": 1e-15,
+          "intervalSeconds": 2.0000000000000002e-07,
+          "originSeconds": -0.05,
+          "timeStamp": "239039",
+          "sampleTimeStamp": "72877101837802",
+          "flat": 0,
+          "zeros": 1000000,
+          "ones": 0,
+          "edges": 0
+        },
+        {
+          "channel": 1,
+          "rc": 0,
+          "samples": 1000000,
+          "start": 0,
+          "bytesPerSample": 2,
+          "hardwareSampleRate": "50000000",
+          "timeUnitSeconds": 1e-15,
+          "intervalSeconds": 2.0000000000000002e-07,
+          "originSeconds": -0.05,
+          "timeStamp": "239039",
+          "sampleTimeStamp": "72877101837802",
+          "flat": 1,
+          "zeros": 0,
+          "ones": 1000000,
+          "edges": 0
+        }
+      ],
+      "frames": [],
+      "validFrames": 0,
+      "fresh": true,
+      "displayRows": "CC1 / D0: 1,000,000 samples, 0 edges, 0 frames (0 CRC OK)\nCC2 / D1: 1,000,000 samples, 0 edges, 0 frames (0 CRC OK)\n",
+      "summary": "Captured CC1 / CC2: 0 frames, 0 CRC OK",
+      "recordNumber": 5,
+      "recordId": "72877101837802",
+      "runningBefore": true,
+      "runningAfter": true
+    },
+    "records": 5,
+    "duplicatePolls": 5,
+    "mismatchedPairs": 0,
+    "emptyPolls": 0,
+    "pausedPolls": 0,
+    "unsupportedPolls": 0,
+    "observedFrames": 0,
+    "observedCrcValidFrames": 0,
+    "elapsedSeconds": 2.859708245,
+    "recentRecords": [
+      {
+        "recordNumber": 1,
+        "recordId": "72864676443647",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 0.124355679
+      },
+      {
+        "recordNumber": 2,
+        "recordId": "72867415490757",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 1.018139394
+      },
+      {
+        "recordNumber": 3,
+        "recordId": "72871836479224",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 1.618222246
+      },
+      {
+        "recordNumber": 4,
+        "recordId": "72874527161947",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 2.210768013
+      },
+      {
+        "recordNumber": 5,
+        "recordId": "72877101837802",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 2.818792366
+      }
+    ],
+    "recentPacketCaptures": [],
+    "controlCommands": [
+      ":TIM:ROLL 0",
+      ":TIM:MODE MAIN",
+      ":LA:ENAB ON",
+      ":LA:DIG:ENAB D0,ON",
+      ":LA:DIG:ENAB D1,ON",
+      ":LA:POD1:THR 0.8",
+      ":ACQ:MDEP 10M",
+      ":TIM:SCAL 0.02",
+      ":TIM:OFFS 0.05",
+      ":TRIG:MODE PULS",
+      ":TRIG:PULS:POL NEG",
+      ":TRIG:PULS:WHEN GLES",
+      ":TRIG:PULS:UWID 0.0000045",
+      ":TRIG:PULS:LWID 0.000001",
+      ":TRIG:PULS:SOUR D1",
+      ":TRIG:PULS:LEV 0.8",
+      ":TRIG:SWE AUTO",
+      ":RUN",
+      "[LIVE_BEGIN]"
+    ]
+  }
+}

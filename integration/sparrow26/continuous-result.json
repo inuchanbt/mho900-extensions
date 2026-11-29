@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-28",
+  "status": "RUN_continuous_decode_display_stop_restart_active_detach_verified",
+  "source": "Copied native D0/D1 records decoded inside Sparrow while RUN remains active",
+  "recordDurationSeconds": 0.2,
+  "effectiveSampleRateHz": 5000000,
+  "samplesPerLane": 1000000,
+  "passed": true,
+  "records": 275,
+  "durationSeconds": 203.573908246,
+  "duplicatePolls": 275,
+  "mismatchedPairsDiscarded": 6,
+  "observedFrames": 64,
+  "observedCrcValidFrames": 64,
+  "normalStopRestored": true,
+  "restartAndActiveDetachRestored": true,
+  "noMeasurementMutationsDuringLive": true,
+  "sameSparrowProcess": true,
+  "apkAndBootFilesUnchanged": true,
+  "verifiedPacketRecords": [
+    {
+      "recordId": "72389009826118",
+      "recordNumber": 136,
+      "frames": 4,
+      "crcValidFrames": 4,
+      "binaries": [
+        {
+          "channel": 0,
+          "file": "capture-1.bin",
+          "sha256": "923b0ffd1a22207230ef2d9a76434d8c9aa6bdaa7ad9541abf0bf3b2fe32a987"
+        },
+        {
+          "channel": 1,
+          "file": "capture-2.bin",
+          "sha256": "36d35c2fa72aaa781573481a95f43385caea4b77f0803344bc3c6e0d00e717a0"
+        }
+      ]
+    },
+    {
+      "recordId": "72468288095754",
+      "recordNumber": 161,
+      "frames": 6,
+      "crcValidFrames": 6,
+      "binaries": [
+        {
+          "channel": 0,
+          "file": "capture-3.bin",
+          "sha256": "923b0ffd1a22207230ef2d9a76434d8c9aa6bdaa7ad9541abf0bf3b2fe32a987"
+        },
+        {
+          "channel": 1,
+          "file": "capture-4.bin",
+          "sha256": "d44b1908ba9d396276a6a75823e237a4e11dd9e88e18349e701f91e17528919f"
+        }
+      ]
+    }
+  ],
+  "hostDeviceDecodeMatch": true,
+  "independentCrc32": true,
+  "process": {
+    "pidBefore": 14077,
+    "pidAfter": 14077,
+    "startTicksBefore": "1169171",
+    "startTicksAfter": "1169171"
+  },
+  "sourceSha256": {
+    "integration\\sparrow26\\menu-extension.js": "a9581efcf9f375a14a5ca912d99ecde7d752a63c37db819d44f2bbca95b3e7cd",
+    "integration/sparrow26/RuntimeMenu.java": "c93412f8e71125254dc8e33c25bf998b76d4e68ebfc10e5ce80fb2f577a3d3fa",
+    "integration/sparrow26/RuntimeCapture.java": "e8de5687d97afc446ed9b6b7a50ae69fa58d748108dd5d33099869852e6d0ff3",
+    "src/mho984/pd/RecordGate.java": "43b3dd7e4605e66f35e9f7faddb5adbec8e40063ac37b7606a86ff5fccce99b6",
+    "build/menu-probe/runtime-dex/classes.dex": "54729ebb6b1454f19f09045f229ab1fb9319f6838de71ec46ba26071c6c4c2f0"
+  },
+  "tombstonesUnchanged": true,
+  "remainingFridaMaps": [],
+  "temporaryDirectoryRemoved": true,
+  "evidenceDirectory": "evidence/continuous",
+  "limits": [
+    "Refreshes completed acquisition records; capture dead time and records skipped between polls are not reconstructed.",
+    "Observed frame counts are per acquisition record, not a guarantee of unique wire transactions.",
+    "Latest four packet-bearing records / sixty displayed rows; polling history is bounded.",
+    "All packets observed in this test were on CC2/D1; CC1/D0 had no packets.",
+    "Stop Live restores the original measurement setup; use Stop Live before switching to a native bus.",
+    "Native waveform annotations and native Event Table are not connected."
+  ]
+}

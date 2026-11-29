@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-28",
+  "model": "MHO984",
+  "android_api": 25,
+  "reference_firmware": "GEL .26",
+  "passed_full_cycles": 3,
+  "selected_slots_tested": [
+    1,
+    2,
+    4
+  ],
+  "tab_navigation_tested": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "selected_menu_item": "USB PD",
+  "native_return_tested": "Parallel",
+  "teardown_with_selection_popup_open_tested": true,
+  "same_process_across_all_cycles": true,
+  "pid": 14077,
+  "proc_start_ticks": "1169171",
+  "java_method_replacements": 0,
+  "ui_errors": 0,
+  "new_native_crash_dumps": 0,
+  "original_apk_and_boot_files_unchanged": true,
+  "reference_sha256": {
+    "/data/app/com.rigol.scope-2/base.apk": "6a08d97ff903e97c1c99792b69eef9b0a3bec0b43fe348e4af93861673bbec6b",
+    "/rigol/shell/bootApp.sh": "58046343b65b32d0090008f9b2bc68f7ea3d91bd6bbc7d258579c15eeeb7c824",
+    "/rigol/shell/start_rigol_app.sh": "5f3d4e54cad39adcd5439ab04b13ccd14df707a8675d77303e9bfa293d98fac3",
+    "/init.rc": "8e7e7d00fad3b1796a28dff35022623c66da343b40e36ea0d33025fc296c5358"
+  },
+  "source_sha256": {
+    "integration/sparrow26/menu-extension.js": "148a38dc242de1bafaf7d43a0070233bbce5fb5a3001d416c060af4b9cad3afd",
+    "integration/sparrow26/RuntimeMenu.java": "c763fb2c005e09665eb8907ce7a74ad90fb6ffb680149a7a8269f45137e47bc3",
+    "build/menu-probe/runtime-dex/classes.dex": "e5f033e4e0aa4a1630aaac216a7e5a54e08295c56300c297f2bd989a8fda6fbc"
+  },
+  "frida_agent_maps_after_each_detach": [],
+  "temporary_device_files_removed": true,
+  "scope_scpi_responding_after_each_detach": true,
+  "post_detach_grace_seconds_each": 10,
+  "decoder_self_test": "GoodCRC header=0x0241 CRC=OK frames=1 source=synthetic",
+  "live_cc_capture_verified": false,
+  "prior_crash_analysis": {
+    "signal": "SIGSEGV",
+    "pid": 1190,
+    "time_device": "2026-11-28 18:04:19",
+    "evidence": "UI thread raw stack contains addresses in frida-agent-64.so during teardown",
+    "likely_mechanism": "Java hook callback/ART resource lifetime during script unload",
+    "exact_faulting_instruction_proven": false,
+    "upstream_report": "https://github.com/frida-packages/frida-java-bridge/pull/415",
+    "fix": "UI listeners and drawing observation run in ordinary DEX Java; remove listeners and observer on UI thread, then wait for a second UI queue turn before script unload",
+    "stack_excerpt": "evidence/unload-crash-stack-excerpt.txt"
+  },
+  "evidence": [
+    "evidence/unload-fixed-cycle-1.json",
+    "evidence/unload-fixed-cycle-2.json",
+    "evidence/unload-fixed-cycle-3.json"
+  ],
+  "post_detach_native_ui": {
+    "pid": 14077,
+    "start_ticks": "1169171",
+    "frida_server_running": false,
+    "native_bus_menu_opened": true,
+    "visible_native_choices": [
+      "Parallel",
+      "RS232",
+      "I2C",
+      "SPI",
+      "LIN",
+      "CAN",
+      "FlexRay",
+      "I2S",
+      "1553B"
+    ],
+    "usb_pd_choice_absent": true,
+    "evidence": "evidence/native-menu-after-detach.png"
+  }
+}

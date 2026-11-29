@@ -1,0 +1,64 @@
+{
+  "token": "16baef460ed24ede8191a637c772463f",
+  "remote_directory": "/data/local/tmp/mho984-pd-probe-16baef460ed24ede8191a637c772463f",
+  "loaded": true,
+  "sparrow_pid_before": 1190,
+  "selinux_before": "Disabled",
+  "hashes_before": {
+    "/data/app/com.rigol.scope-2/base.apk": "6a08d97ff903e97c1c99792b69eef9b0a3bec0b43fe348e4af93861673bbec6b",
+    "/rigol/shell/bootApp.sh": "58046343b65b32d0090008f9b2bc68f7ea3d91bd6bbc7d258579c15eeeb7c824",
+    "/rigol/shell/start_rigol_app.sh": "5f3d4e54cad39adcd5439ab04b13ccd14df707a8675d77303e9bfa293d98fac3",
+    "/init.rc": "8e7e7d00fad3b1796a28dff35022623c66da343b40e36ea0d33025fc296c5358"
+  },
+  "injector_version": "16.5.9",
+  "controller_active": false,
+  "cleanup_error": "script has been destroyed",
+  "temporary_directory_removed": true,
+  "injector_stopped": true,
+  "sparrow_pid_after": 14077,
+  "same_sparrow_process": false,
+  "hashes_after": {
+    "/data/app/com.rigol.scope-2/base.apk": "6a08d97ff903e97c1c99792b69eef9b0a3bec0b43fe348e4af93861673bbec6b",
+    "/rigol/shell/bootApp.sh": "58046343b65b32d0090008f9b2bc68f7ea3d91bd6bbc7d258579c15eeeb7c824",
+    "/rigol/shell/start_rigol_app.sh": "5f3d4e54cad39adcd5439ab04b13ccd14df707a8675d77303e9bfa293d98fac3",
+    "/init.rc": "8e7e7d00fad3b1796a28dff35022623c66da343b40e36ea0d33025fc296c5358"
+  },
+  "apk_and_boot_files_unchanged": true,
+  "remaining_extension_maps": [],
+  "selinux_after": "Disabled",
+  "scpi_after": {
+    "responsive": true,
+    "model": "MHO984",
+    "firmware": "00.01.00"
+  },
+  "recovery_complete": true,
+  "menu_selection_verified": true,
+  "clean_unload_verified": false,
+  "selection_event": {
+    "event": "USB_PD_SELECTED",
+    "token": "16baef460ed24ede8191a637c772463f",
+    "pid": 1190,
+    "slot": 1,
+    "key": "mho984.usb-pd",
+    "label": "USB PD",
+    "defaultChannel": "D0",
+    "captureConnected": false,
+    "stockType": "Decode_Parallel"
+  },
+  "synthetic_self_test": "GoodCRC header=0x0241 CRC=OK frames=1 source=synthetic",
+  "native_bus_return_test_passed": false,
+  "crash_signal": "SIGSEGV",
+  "status": "experimental; not left installed; unload stability unresolved",
+  "wiring_reported_by_user": {
+    "path": [
+      "Framework",
+      "Sumitomo",
+      "CY4500-EPR",
+      "ASD-PD31"
+    ],
+    "probe": "PLA2216",
+    "D0": "CC1",
+    "D1": "CC2",
+    "GND": "GND"
+  }
+}

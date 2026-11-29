@@ -1,0 +1,872 @@
+{
+  "token": "100ea3e72af749fd89efa38f6b6c37be",
+  "remote_directory": "/data/local/tmp/mho984-pd-probe-100ea3e72af749fd89efa38f6b6c37be",
+  "loaded": true,
+  "sparrow_pid_before": 14077,
+  "sparrow_start_ticks_before": "1169171",
+  "tombstones_before": "total 1152\r\n-rw------- 1 system system 588876 2026-11-28 18:04 tombstone_00",
+  "process_checks": [
+    {
+      "method": "install",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "open",
+      "args": [
+        1
+      ],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "choices",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "clickchoice",
+      "args": [
+        "USB PD"
+      ],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "live",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "screenshot",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "screenshot",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "screenshot",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "stoplive",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "live",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "screenshot",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    }
+  ],
+  "selinux_before": "Disabled",
+  "hashes_before": {
+    "/data/app/com.rigol.scope-2/base.apk": "6a08d97ff903e97c1c99792b69eef9b0a3bec0b43fe348e4af93861673bbec6b",
+    "/rigol/shell/bootApp.sh": "58046343b65b32d0090008f9b2bc68f7ea3d91bd6bbc7d258579c15eeeb7c824",
+    "/rigol/shell/start_rigol_app.sh": "5f3d4e54cad39adcd5439ab04b13ccd14df707a8675d77303e9bfa293d98fac3",
+    "/init.rc": "8e7e7d00fad3b1796a28dff35022623c66da343b40e36ea0d33025fc296c5358"
+  },
+  "source_sha256": {
+    "integration\\sparrow26\\menu-extension.js": "a9581efcf9f375a14a5ca912d99ecde7d752a63c37db819d44f2bbca95b3e7cd",
+    "integration/sparrow26/RuntimeMenu.java": "c93412f8e71125254dc8e33c25bf998b76d4e68ebfc10e5ce80fb2f577a3d3fa",
+    "integration/sparrow26/RuntimeCapture.java": "e8de5687d97afc446ed9b6b7a50ae69fa58d748108dd5d33099869852e6d0ff3",
+    "src/mho984/pd/RecordGate.java": "43b3dd7e4605e66f35e9f7faddb5adbec8e40063ac37b7606a86ff5fccce99b6",
+    "build/menu-probe/runtime-dex/classes.dex": "54729ebb6b1454f19f09045f229ab1fb9319f6838de71ec46ba26071c6c4c2f0"
+  },
+  "injector_version": "16.5.9",
+  "controller_active": false,
+  "menu_cleanup": {
+    "removed": true,
+    "listeners": 0,
+    "panels": 0,
+    "observer": false,
+    "errors": [],
+    "captureReport": {
+      "sequence": 2,
+      "source": "device-native-LA",
+      "mode": "continuous",
+      "before": {
+        ":LA:ENAB?": "0",
+        ":LA:POD1:THR?": "0.000000",
+        ":TIM:SCAL?": "2.000000E-6",
+        ":TIM:OFFS?": "0.000000",
+        ":TIM:ROLL?": "1",
+        ":TIM:MODE?": "MAIN",
+        ":ACQ:MDEP?": "1.0000E+04",
+        ":TRIG:MODE?": "EDGE",
+        ":TRIG:EDGE:SOUR?": "CHAN1",
+        ":TRIG:EDGE:SLOP?": "POS",
+        ":TRIG:SWE?": "AUTO",
+        ":TRIG:STAT?": "TD",
+        ":TRIG:PULS:SOUR?": "CHAN1",
+        ":TRIG:PULS:POL?": "POS",
+        ":TRIG:PULS:UWID?": "2.000000E-6",
+        ":TRIG:PULS:LWID?": "1.000000E-6",
+        ":TRIG:PULS:WHEN?": "GRE",
+        ":TRIG:PULS:LEV?": "0.000000",
+        ":LA:DIG:ENAB? D0": "0",
+        ":LA:DIG:ENAB? D1": "0",
+        ":LA:DIG:ENAB? D2": "0",
+        ":LA:DIG:ENAB? D3": "0",
+        ":LA:DIG:ENAB? D4": "0",
+        ":LA:DIG:ENAB? D5": "0",
+        ":LA:DIG:ENAB? D6": "0",
+        ":LA:DIG:ENAB? D7": "0",
+        ":LA:DIG:ENAB? D8": "0",
+        ":LA:DIG:ENAB? D9": "0",
+        ":LA:DIG:ENAB? D10": "0",
+        ":LA:DIG:ENAB? D11": "0",
+        ":LA:DIG:ENAB? D12": "0",
+        ":LA:DIG:ENAB? D13": "0",
+        ":LA:DIG:ENAB? D14": "0",
+        ":LA:DIG:ENAB? D15": "0"
+      },
+      "configured": {
+        ":LA:ENAB?": "1",
+        ":LA:POD1:THR?": "8.000000E-1",
+        ":TIM:SCAL?": "2.000000E-2",
+        ":TIM:OFFS?": "5.000000E-2",
+        ":TIM:ROLL?": "0",
+        ":TIM:MODE?": "MAIN",
+        ":ACQ:MDEP?": "1.0000E+07",
+        ":TRIG:MODE?": "PULS",
+        ":TRIG:EDGE:SOUR?": "CHAN1",
+        ":TRIG:EDGE:SLOP?": "POS",
+        ":TRIG:SWE?": "AUTO",
+        ":TRIG:STAT?": "AUTO",
+        ":TRIG:PULS:SOUR?": "CHAN1",
+        ":TRIG:PULS:POL?": "NEG",
+        ":TRIG:PULS:UWID?": "4.500000E-6",
+        ":TRIG:PULS:LWID?": "1.000000E-6",
+        ":TRIG:PULS:WHEN?": "GLES",
+        ":TRIG:PULS:LEV?": "0.000000",
+        ":LA:DIG:ENAB? D0": "1",
+        ":LA:DIG:ENAB? D1": "1",
+        ":LA:DIG:ENAB? D2": "1",
+        ":LA:DIG:ENAB? D3": "1",
+        ":LA:DIG:ENAB? D4": "1",
+        ":LA:DIG:ENAB? D5": "1",
+        ":LA:DIG:ENAB? D6": "1",
+        ":LA:DIG:ENAB? D7": "1",
+        ":LA:DIG:ENAB? D8": "1",
+        ":LA:DIG:ENAB? D9": "1",
+        ":LA:DIG:ENAB? D10": "1",
+        ":LA:DIG:ENAB? D11": "1",
+        ":LA:DIG:ENAB? D12": "1",
+        ":LA:DIG:ENAB? D13": "1",
+        ":LA:DIG:ENAB? D14": "1",
+        ":LA:DIG:ENAB? D15": "1",
+        ":ACQ:SRAT?": "5.000000E+7"
+      },
+      "active": false,
+      "capture": {
+        "lanes": [
+          {
+            "channel": 0,
+            "rc": 0,
+            "samples": 1000000,
+            "start": 0,
+            "bytesPerSample": 2,
+            "hardwareSampleRate": "50000000",
+            "timeUnitSeconds": 1e-15,
+            "intervalSeconds": 2.0000000000000002e-07,
+            "originSeconds": -0.05,
+            "timeStamp": "239042",
+            "sampleTimeStamp": "72885240039287",
+            "flat": 0,
+            "zeros": 1000000,
+            "ones": 0,
+            "edges": 0
+          },
+          {
+            "channel": 1,
+            "rc": 0,
+            "samples": 1000000,
+            "start": 0,
+            "bytesPerSample": 2,
+            "hardwareSampleRate": "50000000",
+            "timeUnitSeconds": 1e-15,
+            "intervalSeconds": 2.0000000000000002e-07,
+            "originSeconds": -0.05,
+            "timeStamp": "239042",
+            "sampleTimeStamp": "72885240039287",
+            "zeros": 8875,
+            "ones": 991125,
+            "edges": 1446
+          }
+        ],
+        "frames": [
+          {
+            "channel": 1,
+            "startSeconds": 0.0412526,
+            "endSeconds": 0.041675000000000004,
+            "address": "SOP",
+            "message": "Request",
+            "status": "OK",
+            "header": 6274,
+            "wireHex": "82183cd0425069c67a2c"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.04192459999999999,
+            "endSeconds": 0.0422038,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 2465,
+            "wireHex": "a109f327198f"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.04334539999999999,
+            "endSeconds": 0.043625,
+            "address": "SOP",
+            "message": "Accept",
+            "status": "OK",
+            "header": 419,
+            "wireHex": "a30143cdf4b3"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.04392979999999999,
+            "endSeconds": 0.0442168,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 129,
+            "wireHex": "8100f5bb4163"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.047013,
+            "endSeconds": 0.047292600000000004,
+            "address": "SOP",
+            "message": "PS_RDY",
+            "status": "OK",
+            "header": 934,
+            "wireHex": "a6032a588d20"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.0475974,
+            "endSeconds": 0.0478842,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 641,
+            "wireHex": "8102d9da4f8d"
+          }
+        ],
+        "validFrames": 6,
+        "fresh": true,
+        "displayRows": "CC1 / D0: 1,000,000 samples, 0 edges, 0 frames (0 CRC OK)\nCC2 / D1: 1,000,000 samples, 1,446 edges, 6 frames (6 CRC OK)\n  +41252.600 us  SOP  Request  ID4  OK\n  +41924.600 us  SOP  GoodCRC  ID4  OK\n  +43345.400 us  SOP  Accept  ID0  OK\n  +43929.800 us  SOP  GoodCRC  ID0  OK\n  +47013.000 us  SOP  PS_RDY  ID1  OK\n  +47597.400 us  SOP  GoodCRC  ID1  OK\n",
+        "summary": "Captured CC1 / CC2: 6 frames, 6 CRC OK",
+        "recordNumber": 8,
+        "recordId": "72885240039287",
+        "runningBefore": true,
+        "runningAfter": true
+      },
+      "records": 8,
+      "duplicatePolls": 9,
+      "mismatchedPairs": 0,
+      "emptyPolls": 0,
+      "pausedPolls": 0,
+      "unsupportedPolls": 0,
+      "observedFrames": 6,
+      "observedCrcValidFrames": 6,
+      "elapsedSeconds": 7.224141017,
+      "recentRecords": [
+        {
+          "recordNumber": 1,
+          "recordId": "72864676443647",
+          "runningBefore": true,
+          "runningAfter": true,
+          "validFrames": 0,
+          "elapsedSeconds": 0.124355679
+        },
+        {
+          "recordNumber": 2,
+          "recordId": "72867415490757",
+          "runningBefore": true,
+          "runningAfter": true,
+          "validFrames": 0,
+          "elapsedSeconds": 1.018139394
+        },
+        {
+          "recordNumber": 3,
+          "recordId": "72871836479224",
+          "runningBefore": true,
+          "runningAfter": true,
+          "validFrames": 0,
+          "elapsedSeconds": 1.618222246
+        },
+        {
+          "recordNumber": 4,
+          "recordId": "72874527161947",
+          "runningBefore": true,
+          "runningAfter": true,
+          "validFrames": 0,
+          "elapsedSeconds": 2.210768013
+        },
+        {
+          "recordNumber": 5,
+          "recordId": "72877101837802",
+          "runningBefore": true,
+          "runningAfter": true,
+          "validFrames": 0,
+          "elapsedSeconds": 2.818792366
+        },
+        {
+          "recordNumber": 6,
+          "recordId": "72879799486767",
+          "runningBefore": true,
+          "runningAfter": true,
+          "validFrames": 0,
+          "elapsedSeconds": 3.600129611
+        },
+        {
+          "recordNumber": 7,
+          "recordId": "72882429806443",
+          "runningBefore": true,
+          "runningAfter": true,
+          "validFrames": 0,
+          "elapsedSeconds": 4.183726878
+        },
+        {
+          "recordNumber": 8,
+          "recordId": "72885240039287",
+          "runningBefore": true,
+          "runningAfter": true,
+          "validFrames": 6,
+          "elapsedSeconds": 7.222104309
+        }
+      ],
+      "recentPacketCaptures": [
+        {
+          "lanes": [
+            {
+              "channel": 0,
+              "rc": 0,
+              "samples": 1000000,
+              "start": 0,
+              "bytesPerSample": 2,
+              "hardwareSampleRate": "50000000",
+              "timeUnitSeconds": 1e-15,
+              "intervalSeconds": 2.0000000000000002e-07,
+              "originSeconds": -0.05,
+              "timeStamp": "239042",
+              "sampleTimeStamp": "72885240039287",
+              "flat": 0,
+              "zeros": 1000000,
+              "ones": 0,
+              "edges": 0
+            },
+            {
+              "channel": 1,
+              "rc": 0,
+              "samples": 1000000,
+              "start": 0,
+              "bytesPerSample": 2,
+              "hardwareSampleRate": "50000000",
+              "timeUnitSeconds": 1e-15,
+              "intervalSeconds": 2.0000000000000002e-07,
+              "originSeconds": -0.05,
+              "timeStamp": "239042",
+              "sampleTimeStamp": "72885240039287",
+              "zeros": 8875,
+              "ones": 991125,
+              "edges": 1446
+            }
+          ],
+          "frames": [
+            {
+              "channel": 1,
+              "startSeconds": 0.0412526,
+              "endSeconds": 0.041675000000000004,
+              "address": "SOP",
+              "message": "Request",
+              "status": "OK",
+              "header": 6274,
+              "wireHex": "82183cd0425069c67a2c"
+            },
+            {
+              "channel": 1,
+              "startSeconds": 0.04192459999999999,
+              "endSeconds": 0.0422038,
+              "address": "SOP",
+              "message": "GoodCRC",
+              "status": "OK",
+              "header": 2465,
+              "wireHex": "a109f327198f"
+            },
+            {
+              "channel": 1,
+              "startSeconds": 0.04334539999999999,
+              "endSeconds": 0.043625,
+              "address": "SOP",
+              "message": "Accept",
+              "status": "OK",
+              "header": 419,
+              "wireHex": "a30143cdf4b3"
+            },
+            {
+              "channel": 1,
+              "startSeconds": 0.04392979999999999,
+              "endSeconds": 0.0442168,
+              "address": "SOP",
+              "message": "GoodCRC",
+              "status": "OK",
+              "header": 129,
+              "wireHex": "8100f5bb4163"
+            },
+            {
+              "channel": 1,
+              "startSeconds": 0.047013,
+              "endSeconds": 0.047292600000000004,
+              "address": "SOP",
+              "message": "PS_RDY",
+              "status": "OK",
+              "header": 934,
+              "wireHex": "a6032a588d20"
+            },
+            {
+              "channel": 1,
+              "startSeconds": 0.0475974,
+              "endSeconds": 0.0478842,
+              "address": "SOP",
+              "message": "GoodCRC",
+              "status": "OK",
+              "header": 641,
+              "wireHex": "8102d9da4f8d"
+            }
+          ],
+          "validFrames": 6,
+          "fresh": true,
+          "displayRows": "CC1 / D0: 1,000,000 samples, 0 edges, 0 frames (0 CRC OK)\nCC2 / D1: 1,000,000 samples, 1,446 edges, 6 frames (6 CRC OK)\n  +41252.600 us  SOP  Request  ID4  OK\n  +41924.600 us  SOP  GoodCRC  ID4  OK\n  +43345.400 us  SOP  Accept  ID0  OK\n  +43929.800 us  SOP  GoodCRC  ID0  OK\n  +47013.000 us  SOP  PS_RDY  ID1  OK\n  +47597.400 us  SOP  GoodCRC  ID1  OK\n",
+          "summary": "Captured CC1 / CC2: 6 frames, 6 CRC OK",
+          "recordNumber": 8,
+          "recordId": "72885240039287",
+          "runningBefore": true,
+          "runningAfter": true
+        }
+      ],
+      "controlCommands": [
+        ":TIM:ROLL 0",
+        ":TIM:MODE MAIN",
+        ":LA:ENAB ON",
+        ":LA:DIG:ENAB D0,ON",
+        ":LA:DIG:ENAB D1,ON",
+        ":LA:POD1:THR 0.8",
+        ":ACQ:MDEP 10M",
+        ":TIM:SCAL 0.02",
+        ":TIM:OFFS 0.05",
+        ":TRIG:MODE PULS",
+        ":TRIG:PULS:POL NEG",
+        ":TRIG:PULS:WHEN GLES",
+        ":TRIG:PULS:UWID 0.0000045",
+        ":TRIG:PULS:LWID 0.000001",
+        ":TRIG:PULS:SOUR D1",
+        ":TRIG:PULS:LEV 0.8",
+        ":TRIG:SWE AUTO",
+        ":RUN",
+        "[LIVE_BEGIN]",
+        "[LIVE_END]",
+        ":STOP",
+        ":TRIG:PULS:WHEN GLES",
+        ":TRIG:PULS:SOUR CHAN1",
+        ":TRIG:PULS:POL POS",
+        ":TRIG:PULS:UWID 2.000000E-6",
+        ":TRIG:PULS:LWID 1.000000E-6",
+        ":TRIG:PULS:WHEN GRE",
+        ":TRIG:PULS:LEV 0.000000",
+        ":TRIG:MODE EDGE",
+        ":TRIG:EDGE:SOUR CHAN1",
+        ":TRIG:EDGE:SLOP POS",
+        ":TRIG:SWE AUTO",
+        ":TIM:SCAL 2.000000E-6",
+        ":TIM:OFFS 0.000000",
+        ":TIM:ROLL 1",
+        ":TIM:MODE MAIN",
+        ":ACQ:MDEP 10k",
+        ":LA:POD1:THR 0.000000",
+        ":LA:DIG:ENAB D0,0",
+        ":LA:DIG:ENAB D1,0",
+        ":LA:DIG:ENAB D2,0",
+        ":LA:DIG:ENAB D3,0",
+        ":LA:DIG:ENAB D4,0",
+        ":LA:DIG:ENAB D5,0",
+        ":LA:DIG:ENAB D6,0",
+        ":LA:DIG:ENAB D7,0",
+        ":LA:DIG:ENAB D8,0",
+        ":LA:DIG:ENAB D9,0",
+        ":LA:DIG:ENAB D10,0",
+        ":LA:DIG:ENAB D11,0",
+        ":LA:DIG:ENAB D12,0",
+        ":LA:DIG:ENAB D13,0",
+        ":LA:DIG:ENAB D14,0",
+        ":LA:DIG:ENAB D15,0",
+        ":LA:ENAB 0",
+        ":RUN"
+      ],
+      "cancelled": true,
+      "after": {
+        ":LA:ENAB?": "0",
+        ":LA:POD1:THR?": "0.000000",
+        ":TIM:SCAL?": "2.000000E-6",
+        ":TIM:OFFS?": "0.000000",
+        ":TIM:ROLL?": "1",
+        ":TIM:MODE?": "MAIN",
+        ":ACQ:MDEP?": "1.0000E+04",
+        ":TRIG:MODE?": "EDGE",
+        ":TRIG:EDGE:SOUR?": "CHAN1",
+        ":TRIG:EDGE:SLOP?": "POS",
+        ":TRIG:SWE?": "AUTO",
+        ":TRIG:STAT?": "AUTO",
+        ":TRIG:PULS:SOUR?": "CHAN1",
+        ":TRIG:PULS:POL?": "POS",
+        ":TRIG:PULS:UWID?": "2.000000E-6",
+        ":TRIG:PULS:LWID?": "1.000000E-6",
+        ":TRIG:PULS:WHEN?": "GRE",
+        ":TRIG:PULS:LEV?": "0.000000",
+        ":LA:DIG:ENAB? D0": "0",
+        ":LA:DIG:ENAB? D1": "0",
+        ":LA:DIG:ENAB? D2": "0",
+        ":LA:DIG:ENAB? D3": "0",
+        ":LA:DIG:ENAB? D4": "0",
+        ":LA:DIG:ENAB? D5": "0",
+        ":LA:DIG:ENAB? D6": "0",
+        ":LA:DIG:ENAB? D7": "0",
+        ":LA:DIG:ENAB? D8": "0",
+        ":LA:DIG:ENAB? D9": "0",
+        ":LA:DIG:ENAB? D10": "0",
+        ":LA:DIG:ENAB? D11": "0",
+        ":LA:DIG:ENAB? D12": "0",
+        ":LA:DIG:ENAB? D13": "0",
+        ":LA:DIG:ENAB? D14": "0",
+        ":LA:DIG:ENAB? D15": "0"
+      },
+      "measurementSettingsRestored": true
+    },
+    "uiBarrierCompleted": true
+  },
+  "injector_exit": 0,
+  "post_detach_observation_seconds": 10,
+  "same_sparrow_process": true,
+  "sparrow_pid_after": 14077,
+  "sparrow_start_ticks_after": "1169171",
+  "hashes_after": {
+    "/data/app/com.rigol.scope-2/base.apk": "6a08d97ff903e97c1c99792b69eef9b0a3bec0b43fe348e4af93861673bbec6b",
+    "/rigol/shell/bootApp.sh": "58046343b65b32d0090008f9b2bc68f7ea3d91bd6bbc7d258579c15eeeb7c824",
+    "/rigol/shell/start_rigol_app.sh": "5f3d4e54cad39adcd5439ab04b13ccd14df707a8675d77303e9bfa293d98fac3",
+    "/init.rc": "8e7e7d00fad3b1796a28dff35022623c66da343b40e36ea0d33025fc296c5358"
+  },
+  "apk_and_boot_files_unchanged": true,
+  "selinux_after": "Disabled",
+  "remaining_agent_maps": [],
+  "tombstones_after": "total 1152\r\n-rw------- 1 system system 588876 2026-11-28 18:04 tombstone_00",
+  "tombstones_unchanged": true,
+  "scpi_identity_unchanged": true,
+  "temporary_directory_removed": true
+}

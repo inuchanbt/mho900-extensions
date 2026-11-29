@@ -1,0 +1,75 @@
+Prior crash: Android tombstone_00, Sparrow PID 1190, 2026-11-28 18:04:19
+Full local tombstone SHA-256: 42e981c421164982ae7e5f8b62212432dae343affdd6057edd3d35d87f63d00d
+
+[original lines 1-10]
+*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+Build fingerprint: 'Android/rk3399_rigol/rk3399_rigol:7.1.2/NHG47K/sn039609190957:userdebug/dev-keys'
+Revision: '0'
+ABI: 'arm64'
+pid: 1190, tid: 1190, name: com.rigol.scope  >>> com.rigol.scope <<<
+signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x357f6a9025ff8
+    x0   0000000000000000  x1   00000000000004a6  x2   000000000000000b  x3   0000007a26568da0
+    x4   8080808080000000  x5   0000008080808080  x6   0000008080808080  x7   0000000000000000
+    x8   00000000000000f0  x9   bff10e082d742321  x10  ffffffffffffffff  x11  0000000000000000
+    x12  0000000000000018  x13  000000006b0a9913  x14  001f7621aea070d3  x15  00002335d5e61a05
+
+[original lines 34-80]
+backtrace:
+    #00 pc 0000000000066040  /system/bin/linker64 (__dl_syscall+32)
+    #01 pc 000000000000718c  /system/bin/linker64 (__dl__ZL24debuggerd_signal_handleriP7siginfoPv+1128)
+    #02 pc 0000000000002a50  /system/bin/app_process64 (InvokeUserSignalHandler+300)
+    #03 pc 00000000000d10a4  /system/lib64/libart.so (offset 0xbd000)
+
+stack:
+         0000007a26568760  000000000000000b
+         0000007a26568768  0000000000000000
+         0000007a26568770  0000007a265687d0  [anon:thread signal stack]
+         0000007a26568778  0000007a265d4e94  /system/bin/linker64 (__dl_signal+84)
+         0000007a26568780  0000007a26568750  [anon:thread signal stack]
+         0000007a26568788  0000007a48000004
+         0000007a26568790  000000797a2924b0  /memfd:frida-agent-64.so (deleted)
+         0000007a26568798  0000000000000000
+         0000007a265687a0  000000797e3b4880
+         0000007a265687a8  bff10e082d742321
+         0000007a265687b0  0000000000000058
+         0000007a265687b8  00000000000004a6
+         0000007a265687c0  0000007a26568da0  [anon:thread signal stack]
+         0000007a265687c8  000000000000000b
+         0000007a265687d0  0000007a265688e0  [anon:thread signal stack]
+         0000007a265687d8  0000007a2657314c  /system/bin/linker64 (__dl__ZL24debuggerd_signal_handleriP7siginfoPv+1064)
+    #00  0000007a265687e0  0000007a26568888  [anon:thread signal stack]
+         ........  ........
+    #01  0000007a265687e0  0000007a26568888  [anon:thread signal stack]
+         0000007a265687e8  000004a600000000
+         0000007a265687f0  0000000000000000
+         0000007a265687f8  0000000000000001
+         0000007a26568800  0000000000000000
+         0000007a26568808  0000000000000000
+         0000007a26568810  0000000000000000
+         0000007a26568818  0000000000000000
+         0000007a26568820  0000000000000000
+         0000007a26568828  0000000000000000
+         0000007a26568830  0000000000000000
+         0000007a26568838  0000000000000000
+         0000007a26568840  0000000000000000
+         0000007a26568848  0000000000000000
+         0000007a26568850  0003000000000000
+         0000007a26568858  0000007a26568a20  [anon:thread signal stack]
+         ........  ........
+    #02  0000007a265688f0  000000797a2a3e2c  /memfd:frida-agent-64.so (deleted)
+         0000007a265688f8  0000000000001204
+         0000007a26568900  0000007a26568940  [anon:thread signal stack]
+         0000007a26568908  bff10e082d742321
+         0000007a26568910  0000007a2269af00  [anon:libc_malloc]
+
+[original lines 611-619]
+    00000079'79764000-00000079'79764fff ---         0      1000  [anon:thread stack guard page]
+    00000079'79765000-00000079'79860fff rw-         0     fc000
+    00000079'79861000-00000079'7a27bfff r--         0    a1b000  /memfd:frida-agent-64.so (deleted)
+    00000079'7a27c000-00000079'7a27cfff ---         0      1000
+    00000079'7a27d000-00000079'7afacfff r-x    a1b000    d30000  /memfd:frida-agent-64.so (deleted)
+    00000079'7afad000-00000079'7b07dfff r--   174a000     d1000  /memfd:frida-agent-64.so (deleted)
+    00000079'7b07e000-00000079'7b07efff ---         0      1000
+    00000079'7b07f000-00000079'7b09afff rw-   181b000     1c000  /memfd:frida-agent-64.so (deleted)
+    00000079'7b09b000-00000079'7b102fff rw-         0     68000  [anon:.bss]
+

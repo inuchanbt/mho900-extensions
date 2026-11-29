@@ -1,0 +1,601 @@
+{
+  "installed": true,
+  "pid": 14077,
+  "selfTest": "GoodCRC header=0x0241 CRC=OK frames=1 source=synthetic",
+  "slots": [
+    {
+      "slot": 1,
+      "selected": true,
+      "stockType": "Decode_Parallel",
+      "stockOn": false
+    },
+    {
+      "slot": 2,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false
+    },
+    {
+      "slot": 3,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false
+    },
+    {
+      "slot": 4,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false
+    }
+  ],
+  "views": [
+    {
+      "text": "Decode",
+      "id": 2131364241,
+      "enabled": true,
+      "bounds": [
+        2,
+        1,
+        846,
+        30
+      ]
+    },
+    {
+      "text": "Bus Type",
+      "id": 2131362672,
+      "enabled": true,
+      "bounds": [
+        26,
+        87,
+        56,
+        19
+      ]
+    },
+    {
+      "text": "USB PD",
+      "id": 2131362673,
+      "enabled": true,
+      "bounds": [
+        102,
+        79,
+        110,
+        35
+      ]
+    },
+    {
+      "text": "Bus Status",
+      "id": 2131362558,
+      "enabled": true,
+      "bounds": [
+        300,
+        87,
+        68,
+        19
+      ]
+    },
+    {
+      "text": "Format",
+      "id": 2131362485,
+      "enabled": true,
+      "bounds": [
+        36,
+        356,
+        46,
+        19
+      ]
+    },
+    {
+      "text": "Hex",
+      "id": 2131362486,
+      "enabled": false,
+      "bounds": [
+        102,
+        348,
+        110,
+        35
+      ]
+    },
+    {
+      "text": "Label",
+      "id": 2131362532,
+      "enabled": true,
+      "bounds": [
+        334,
+        356,
+        34,
+        19
+      ]
+    },
+    {
+      "text": "Event Table",
+      "id": 2131362466,
+      "enabled": true,
+      "bounds": [
+        574,
+        356,
+        71,
+        19
+      ]
+    },
+    {
+      "text": "Export",
+      "id": 2131362462,
+      "enabled": false,
+      "bounds": [
+        102,
+        395,
+        110,
+        35
+      ]
+    },
+    {
+      "text": "Capture CC",
+      "id": -1,
+      "enabled": false,
+      "bounds": [
+        12,
+        127,
+        155,
+        48
+      ]
+    },
+    {
+      "text": "Stop Live",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        167,
+        127,
+        140,
+        48
+      ]
+    },
+    {
+      "text": "LIVE RUN | R138 | 4 CRC OK",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        307,
+        127,
+        535,
+        48
+      ]
+    },
+    {
+      "text": "Latest record #138 | CC1: 0 edges | CC2: 0 edges\nRecent packets (record / trigger-relative time):\nR136 CC2 +212.6 us  SOP  Request  OK\nR136 CC2 +884.4 us  SOP  GoodCRC  OK\nR136 CC2 +2286.2 us  SOP  Accept  OK\nR136 CC2 +2870.4 us  SOP  GoodCRC  OK\n",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        12,
+        175,
+        830,
+        109
+      ]
+    },
+    {
+      "text": "Decode1",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        40,
+        40,
+        84,
+        19
+      ]
+    },
+    {
+      "text": "Decode2",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        200,
+        40,
+        84,
+        19
+      ]
+    },
+    {
+      "text": "Decode3",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        360,
+        40,
+        84,
+        19
+      ]
+    },
+    {
+      "text": "Decode4",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        520,
+        40,
+        84,
+        19
+      ]
+    }
+  ],
+  "errors": [],
+  "javaMethodHooks": 0,
+  "listeners": 3,
+  "observer": true,
+  "capturePhase": "",
+  "captureBusy": true,
+  "captureReport": {
+    "sequence": 1,
+    "source": "device-native-LA",
+    "mode": "continuous",
+    "before": {
+      ":LA:ENAB?": "0",
+      ":LA:POD1:THR?": "0.000000",
+      ":TIM:SCAL?": "2.000000E-6",
+      ":TIM:OFFS?": "0.000000",
+      ":TIM:ROLL?": "1",
+      ":TIM:MODE?": "MAIN",
+      ":ACQ:MDEP?": "1.0000E+04",
+      ":TRIG:MODE?": "EDGE",
+      ":TRIG:EDGE:SOUR?": "CHAN1",
+      ":TRIG:EDGE:SLOP?": "POS",
+      ":TRIG:SWE?": "AUTO",
+      ":TRIG:STAT?": "AUTO",
+      ":TRIG:PULS:SOUR?": "CHAN1",
+      ":TRIG:PULS:POL?": "POS",
+      ":TRIG:PULS:UWID?": "2.000000E-6",
+      ":TRIG:PULS:LWID?": "1.000000E-6",
+      ":TRIG:PULS:WHEN?": "GRE",
+      ":TRIG:PULS:LEV?": "0.000000",
+      ":LA:DIG:ENAB? D0": "0",
+      ":LA:DIG:ENAB? D1": "0",
+      ":LA:DIG:ENAB? D2": "0",
+      ":LA:DIG:ENAB? D3": "0",
+      ":LA:DIG:ENAB? D4": "0",
+      ":LA:DIG:ENAB? D5": "0",
+      ":LA:DIG:ENAB? D6": "0",
+      ":LA:DIG:ENAB? D7": "0",
+      ":LA:DIG:ENAB? D8": "0",
+      ":LA:DIG:ENAB? D9": "0",
+      ":LA:DIG:ENAB? D10": "0",
+      ":LA:DIG:ENAB? D11": "0",
+      ":LA:DIG:ENAB? D12": "0",
+      ":LA:DIG:ENAB? D13": "0",
+      ":LA:DIG:ENAB? D14": "0",
+      ":LA:DIG:ENAB? D15": "0"
+    },
+    "configured": {
+      ":LA:ENAB?": "1",
+      ":LA:POD1:THR?": "8.000000E-1",
+      ":TIM:SCAL?": "2.000000E-2",
+      ":TIM:OFFS?": "5.000000E-2",
+      ":TIM:ROLL?": "0",
+      ":TIM:MODE?": "MAIN",
+      ":ACQ:MDEP?": "1.0000E+07",
+      ":TRIG:MODE?": "PULS",
+      ":TRIG:EDGE:SOUR?": "CHAN1",
+      ":TRIG:EDGE:SLOP?": "POS",
+      ":TRIG:SWE?": "AUTO",
+      ":TRIG:STAT?": "AUTO",
+      ":TRIG:PULS:SOUR?": "CHAN1",
+      ":TRIG:PULS:POL?": "NEG",
+      ":TRIG:PULS:UWID?": "4.500000E-6",
+      ":TRIG:PULS:LWID?": "1.000000E-6",
+      ":TRIG:PULS:WHEN?": "GLES",
+      ":TRIG:PULS:LEV?": "0.000000",
+      ":LA:DIG:ENAB? D0": "1",
+      ":LA:DIG:ENAB? D1": "1",
+      ":LA:DIG:ENAB? D2": "1",
+      ":LA:DIG:ENAB? D3": "1",
+      ":LA:DIG:ENAB? D4": "1",
+      ":LA:DIG:ENAB? D5": "1",
+      ":LA:DIG:ENAB? D6": "1",
+      ":LA:DIG:ENAB? D7": "1",
+      ":LA:DIG:ENAB? D8": "1",
+      ":LA:DIG:ENAB? D9": "1",
+      ":LA:DIG:ENAB? D10": "1",
+      ":LA:DIG:ENAB? D11": "1",
+      ":LA:DIG:ENAB? D12": "1",
+      ":LA:DIG:ENAB? D13": "1",
+      ":LA:DIG:ENAB? D14": "1",
+      ":LA:DIG:ENAB? D15": "1",
+      ":ACQ:SRAT?": "5.000000E+7"
+    },
+    "active": true,
+    "capture": {
+      "lanes": [
+        {
+          "channel": 0,
+          "rc": 0,
+          "samples": 1000000,
+          "start": 0,
+          "bytesPerSample": 2,
+          "hardwareSampleRate": "50000000",
+          "timeUnitSeconds": 1e-15,
+          "intervalSeconds": 2.0000000000000002e-07,
+          "originSeconds": -0.05,
+          "timeStamp": "238740",
+          "sampleTimeStamp": "72400049559846",
+          "flat": 0,
+          "zeros": 1000000,
+          "ones": 0,
+          "edges": 0
+        },
+        {
+          "channel": 1,
+          "rc": 0,
+          "samples": 1000000,
+          "start": 0,
+          "bytesPerSample": 2,
+          "hardwareSampleRate": "50000000",
+          "timeUnitSeconds": 1e-15,
+          "intervalSeconds": 2.0000000000000002e-07,
+          "originSeconds": -0.05,
+          "timeStamp": "238740",
+          "sampleTimeStamp": "72400049559846",
+          "flat": 1,
+          "zeros": 0,
+          "ones": 1000000,
+          "edges": 0
+        }
+      ],
+      "frames": [],
+      "validFrames": 0,
+      "fresh": true,
+      "displayRows": "CC1 / D0: 1,000,000 samples, 0 edges, 0 frames (0 CRC OK)\nCC2 / D1: 1,000,000 samples, 0 edges, 0 frames (0 CRC OK)\n",
+      "summary": "Captured CC1 / CC2: 0 frames, 0 CRC OK",
+      "recordNumber": 138,
+      "recordId": "72400049559846",
+      "runningBefore": true,
+      "runningAfter": true
+    },
+    "records": 138,
+    "duplicatePolls": 150,
+    "mismatchedPairs": 4,
+    "emptyPolls": 0,
+    "pausedPolls": 0,
+    "unsupportedPolls": 0,
+    "observedFrames": 4,
+    "observedCrcValidFrames": 4,
+    "elapsedSeconds": 95.761154705,
+    "recentRecords": [
+      {
+        "recordNumber": 123,
+        "recordId": "72352071101672",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 83.688996451
+      },
+      {
+        "recordNumber": 124,
+        "recordId": "72354863598762",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 84.296674387
+      },
+      {
+        "recordNumber": 125,
+        "recordId": "72357513139310",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 84.931186742
+      },
+      {
+        "recordNumber": 126,
+        "recordId": "72360291122659",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 85.652613815
+      },
+      {
+        "recordNumber": 127,
+        "recordId": "72363074130162",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 86.541127112
+      },
+      {
+        "recordNumber": 128,
+        "recordId": "72365833984430",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 87.147697298
+      },
+      {
+        "recordNumber": 129,
+        "recordId": "72368542521366",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 87.789694279
+      },
+      {
+        "recordNumber": 130,
+        "recordId": "72371259271164",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 88.439581845
+      },
+      {
+        "recordNumber": 131,
+        "recordId": "72374039614714",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 89.152312
+      },
+      {
+        "recordNumber": 132,
+        "recordId": "72376739206962",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 89.764584353
+      },
+      {
+        "recordNumber": 133,
+        "recordId": "72378986154784",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 90.640202691
+      },
+      {
+        "recordNumber": 134,
+        "recordId": "72382407160574",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 91.574693535
+      },
+      {
+        "recordNumber": 135,
+        "recordId": "72386206043499",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 92.205447181
+      },
+      {
+        "recordNumber": 136,
+        "recordId": "72389009826118",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 4,
+        "elapsedSeconds": 94.866088532
+      },
+      {
+        "recordNumber": 137,
+        "recordId": "72397392719638",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 95.160714187
+      },
+      {
+        "recordNumber": 138,
+        "recordId": "72400049559846",
+        "runningBefore": true,
+        "runningAfter": true,
+        "validFrames": 0,
+        "elapsedSeconds": 95.760708164
+      }
+    ],
+    "recentPacketCaptures": [
+      {
+        "lanes": [
+          {
+            "channel": 0,
+            "rc": 0,
+            "samples": 1000000,
+            "start": 0,
+            "bytesPerSample": 2,
+            "hardwareSampleRate": "50000000",
+            "timeUnitSeconds": 1e-15,
+            "intervalSeconds": 2.0000000000000002e-07,
+            "originSeconds": -0.05,
+            "timeStamp": "238736",
+            "sampleTimeStamp": "72389009826118",
+            "flat": 0,
+            "zeros": 1000000,
+            "ones": 0,
+            "edges": 0
+          },
+          {
+            "channel": 1,
+            "rc": 0,
+            "samples": 1000000,
+            "start": 0,
+            "bytesPerSample": 2,
+            "hardwareSampleRate": "50000000",
+            "timeUnitSeconds": 1e-15,
+            "intervalSeconds": 2.0000000000000002e-07,
+            "originSeconds": -0.05,
+            "timeStamp": "238736",
+            "sampleTimeStamp": "72389009826118",
+            "zeros": 6021,
+            "ones": 993979,
+            "edges": 984
+          }
+        ],
+        "frames": [
+          {
+            "channel": 1,
+            "startSeconds": 0.0002126000000000003,
+            "endSeconds": 0.000634599999999999,
+            "address": "SOP",
+            "message": "Request",
+            "status": "OK",
+            "header": 7810,
+            "wireHex": "821e3cd04250c9333aa3"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.0008844000000000005,
+            "endSeconds": 0.0011637999999999996,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 4001,
+            "wireHex": "a10fc6827a66"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.002286199999999995,
+            "endSeconds": 0.0025653999999999955,
+            "address": "SOP",
+            "message": "Accept",
+            "status": "OK",
+            "header": 3491,
+            "wireHex": "a30d688142ba"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.002870399999999995,
+            "endSeconds": 0.0031573999999999977,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 3201,
+            "wireHex": "810cdef7f76a"
+          }
+        ],
+        "validFrames": 4,
+        "fresh": true,
+        "displayRows": "CC1 / D0: 1,000,000 samples, 0 edges, 0 frames (0 CRC OK)\nCC2 / D1: 1,000,000 samples, 984 edges, 4 frames (4 CRC OK)\n  +212.600 us  SOP  Request  ID7  OK\n  +884.400 us  SOP  GoodCRC  ID7  OK\n  +2286.200 us  SOP  Accept  ID6  OK\n  +2870.400 us  SOP  GoodCRC  ID6  OK\n",
+        "summary": "Captured CC1 / CC2: 4 frames, 4 CRC OK",
+        "recordNumber": 136,
+        "recordId": "72389009826118",
+        "runningBefore": true,
+        "runningAfter": true
+      }
+    ],
+    "controlCommands": [
+      ":TIM:ROLL 0",
+      ":TIM:MODE MAIN",
+      ":LA:ENAB ON",
+      ":LA:DIG:ENAB D0,ON",
+      ":LA:DIG:ENAB D1,ON",
+      ":LA:POD1:THR 0.8",
+      ":ACQ:MDEP 10M",
+      ":TIM:SCAL 0.02",
+      ":TIM:OFFS 0.05",
+      ":TRIG:MODE PULS",
+      ":TRIG:PULS:POL NEG",
+      ":TRIG:PULS:WHEN GLES",
+      ":TRIG:PULS:UWID 0.0000045",
+      ":TRIG:PULS:LWID 0.000001",
+      ":TRIG:PULS:SOUR D1",
+      ":TRIG:PULS:LEV 0.8",
+      ":TRIG:SWE AUTO",
+      ":RUN",
+      "[LIVE_BEGIN]"
+    ]
+  }
+}

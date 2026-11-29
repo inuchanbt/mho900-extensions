@@ -1,0 +1,307 @@
+{
+  "token": "aac87577e6d443b598894a879f1a5bca",
+  "remote_directory": "/data/local/tmp/mho984-pd-probe-aac87577e6d443b598894a879f1a5bca",
+  "loaded": true,
+  "sparrow_pid_before": 14077,
+  "sparrow_start_ticks_before": "1169171",
+  "tombstones_before": "total 1152\r\n-rw------- 1 system system 588876 2026-11-28 18:04 tombstone_00",
+  "process_checks": [
+    {
+      "method": "install",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "open",
+      "args": [
+        1
+      ],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "choices",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "clickchoice",
+      "args": [
+        "USB PD"
+      ],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "capturereport",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "capture",
+      "args": [
+        120,
+        1
+      ],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "screenshot",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "choices",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "clickchoice",
+      "args": [
+        "Parallel"
+      ],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "screenshot",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "choices",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "clickchoice",
+      "args": [
+        "USB PD"
+      ],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 14077,
+      "start_ticks": "1169171",
+      "unchanged": true
+    }
+  ],
+  "selinux_before": "Disabled",
+  "hashes_before": {
+    "/data/app/com.rigol.scope-2/base.apk": "6a08d97ff903e97c1c99792b69eef9b0a3bec0b43fe348e4af93861673bbec6b",
+    "/rigol/shell/bootApp.sh": "58046343b65b32d0090008f9b2bc68f7ea3d91bd6bbc7d258579c15eeeb7c824",
+    "/rigol/shell/start_rigol_app.sh": "5f3d4e54cad39adcd5439ab04b13ccd14df707a8675d77303e9bfa293d98fac3",
+    "/init.rc": "8e7e7d00fad3b1796a28dff35022623c66da343b40e36ea0d33025fc296c5358"
+  },
+  "source_sha256": {
+    "integration\\sparrow26\\menu-extension.js": "cd9be3b813b724478a7e9b73fec24f29e9c6e72893e83ac9d7d445a1f89ff01f",
+    "integration/sparrow26/RuntimeMenu.java": "d86a444241988d59c56260929ef2248d12d197bc2af11cd525405683c7f43f18",
+    "integration/sparrow26/RuntimeCapture.java": "121dcdd5d489cd3996daa07509e6ce7aa88dc3ffe66581461900ca6110b2d1d2",
+    "build/menu-probe/runtime-dex/classes.dex": "74ef8f3caf2db33dc6a5ff0cca71b37149b6079f524248f78a0480507494965c"
+  },
+  "injector_version": "16.5.9",
+  "controller_active": false,
+  "menu_cleanup": {
+    "removed": true,
+    "listeners": 0,
+    "panels": 0,
+    "observer": false,
+    "errors": [],
+    "uiBarrierCompleted": true
+  },
+  "injector_exit": 0,
+  "post_detach_observation_seconds": 10,
+  "same_sparrow_process": true,
+  "sparrow_pid_after": 14077,
+  "sparrow_start_ticks_after": "1169171",
+  "hashes_after": {
+    "/data/app/com.rigol.scope-2/base.apk": "6a08d97ff903e97c1c99792b69eef9b0a3bec0b43fe348e4af93861673bbec6b",
+    "/rigol/shell/bootApp.sh": "58046343b65b32d0090008f9b2bc68f7ea3d91bd6bbc7d258579c15eeeb7c824",
+    "/rigol/shell/start_rigol_app.sh": "5f3d4e54cad39adcd5439ab04b13ccd14df707a8675d77303e9bfa293d98fac3",
+    "/init.rc": "8e7e7d00fad3b1796a28dff35022623c66da343b40e36ea0d33025fc296c5358"
+  },
+  "apk_and_boot_files_unchanged": true,
+  "selinux_after": "Disabled",
+  "remaining_agent_maps": [],
+  "tombstones_after": "total 1152\r\n-rw------- 1 system system 588876 2026-11-28 18:04 tombstone_00",
+  "tombstones_unchanged": true,
+  "scpi_identity_unchanged": true,
+  "temporary_directory_removed": true
+}

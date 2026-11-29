@@ -1,10 +1,10 @@
 # MHO984 本体向け USB PD デコーダー
 
-MHO984 の `Decode → Bus Type → USB PD` 向けのバス登録、CC 入力、復号イベントのインターフェースです。`build/mho984-usb-pd.jar` にメニューの拡張側と復号部、`build/arm64-v8a/libmho984_pd_input.a` に本体の C++ から Java にロジック波形を渡す JNI アダプターが入っています。純正 Sparrow への呼び出しの組み込みと実機表示は未完了です。
+MHO984 の `Decode → Bus Type → USB PD` 向けのバス登録、CC 入力、復号イベントのインターフェースです。`build/mho984-usb-pd.jar` にメニューの拡張側と復号部、`build/arm64-v8a/libmho984_pd_input.a` に本体の C++ から Java にロジック波形を渡す JNI アダプターが入っています。2026-11-28、取り外し時のクラッシュを避ける構成に修正し、実機で一時ロード・メニュー選択・純正項目への復帰・解除を3サイクル確認しました。全サイクルで Sparrow は再起動せず、元 APK と起動関連ファイルも不変でした。その後、D0/CC1・D1/CC2 の実波形を本体内で復号し、Decode の USB PD パネルへ表示する試験も通過しました。単発取得に続き、RUN 中の連続更新も確認しました。約204秒で275件の新しい記録を処理し、CC2の64件がCRC一致。Stop Live、再開、動作中の解除まで再起動なしで確認済みです。
 
 ## 提供ファームウェアで確認した箇所
 
-対象はメーカー提供の `MHO900(ARM)Update v00.01.00.00.26` です。実機の SCPI 識別応答と RIGOL Web Control の Firmware Revision 表示はいずれも `00.01.00` です。これらの表示から末尾のビルド番号までは確定できません。
+対象はメーカー提供の `MHO900(ARM)Update v00.01.00.00.26` です。実機の SCPI 識別応答と RIGOL Web Control の Firmware Revision 表示はいずれも `00.01.00` です。2026-11-28 に実機から使用中の Sparrow APK を読み取り、配布版 .26 の APK と全バイトが一致することを確認しました。比較対象は Sparrow APK です。
 
 | 箇所 | 確認できた内容 |
 | --- | --- |
@@ -19,7 +19,7 @@ MHO984 の `Decode → Bus Type → USB PD` 向けのバス登録、CC 入力、
 
 上記は提供版の静的確認です。今回の登録キー `mho984.usb-pd` は拡張側で所有します。純正の enum 値との対応を仮定していません。対象版の本体アプリをビルドできる環境では、バス選択リストの構築、取り込み完了、描画の3か所から下記の API を呼びます。JAR と静的ライブラリはアプリのビルド入力です。
 
-2026-11-27 の実機照会では、トリガー状態は `AUTO`、LA の有効状態は `0`（OFF）でした。`:LA:ACT?` は応答せず、個別の有効チャンネルは確認できませんでした。ユーザー確認では CC は未配線です。実機で行ったのは照会のみで、本体へのインストールと CC の実機復号は未実施です。
+2026-11-27 の実機照会では、トリガー状態は `AUTO`、LA の有効状態は `0`（OFF）でした。`:LA:ACT?` は応答せず、個別の有効チャンネルは確認できませんでした。2026-11-28 のユーザー申告では、接続順は Framework → Sumitomo → CY4500-EPR → ASD-PD31。CY4500-EPR の breakout から PLA2216 の D0 に CC1、D1 に CC2、GND に GND を接続済みです。後続の実波形試験では CC2/D1 に通信を確認し、しきい値 0.8 V、復号用サンプル間隔 200 ns（5 MSa/s）で6フレームを本体表示しました。変更版 APK のインストールは行っていません。
 
 ## 配布版 .26 の Sparrow の更新と起動
 
@@ -46,7 +46,131 @@ MHO984 の `Decode → Bus Type → USB PD` 向けのバス登録、CC 入力、
 
 署名者証明書は全バイトが一致しました。共通の**証明書**の SHA-256 は `f48e7189aac174df7fd19acf58b6d15832760fcf25ac0a6d4bcd5fc1974d4c03` です。
 
-この版の Sparrow を API 25 の通常のパッケージ更新で置き換えるには、パッケージ名と共有 UID を維持し、変更後の APK に同じ署名者の有効な署名が必要です。配布 APK から得られる公開証明書で署名を検証できます。新しい APK に署名を付ける処理には対応する秘密鍵が必要です。実機にインストール済みの APK の証明書と更新の成否は未確認です。[Android の共有 UID](https://developer.android.com/guide/topics/manifest/manifest-element#uid)・[APK 署名スキーム v2](https://source.android.com/docs/security/features/apksigning/v2)
+この版の Sparrow を API 25 の通常のパッケージ更新で置き換えるには、パッケージ名と共有 UID を維持し、変更後の APK に同じ署名者の有効な署名が必要です。配布 APK から得られる公開証明書で署名を検証できます。新しい APK に署名を付ける処理には対応する秘密鍵が必要です。実機にインストール済みの Sparrow の署名者証明書は配布版と一致しました。変更版 APK の更新と起動は未検証です。[Android の共有 UID](https://developer.android.com/guide/topics/manifest/manifest-element#uid)・[APK 署名スキーム v2](https://source.android.com/docs/security/features/apksigning/v2)
+
+### 実機の Sparrow との照合
+
+2026-11-28 に USB 接続機器と LAN 上の SCPI 応答の機種名・シリアル番号を照合し、同一の MHO984 と確認しました。ユーザーの許可に基づき既存の LAN ADB でパッケージ情報を照会し、使用中の `/data/app/com.rigol.scope-2/base.apk` を PC に取得しました。実機の Android API は 25、パッケージは `com.rigol.scope`、共有 UID は `android.uid.system` でした。
+
+| 項目 | 実機と GEL .26 の照合結果 |
+| --- | --- |
+| versionCode | `1008000`、一致 |
+| 署名者証明書 SHA-256 | `f48e7189aac174df7fd19acf58b6d15832760fcf25ac0a6d4bcd5fc1974d4c03`、DER 全バイトも一致 |
+| APK 全体の SHA-256 | `6a08d97ff903e97c1c99792b69eef9b0a3bec0b43fe348e4af93861673bbec6b`、APK 全バイトも一致 |
+| apksig 8.7.3 による API 25 の検証 | 両 APK で検証成功、v2 有効、署名者 1 名 |
+
+ADB の通常のシェルは UID 2000 です。既存の `su` で実行した `id` は UID 0 を返しました。この権限で Sparrow のマッピング情報を読み取れました。アプリ用の展開済みネイティブライブラリディレクトリは空で、使用中の APK がプロセスにマップされています。この APK 照合時に行った操作は情報の照会と APK の読み出しです。
+
+最小プローブに続き、PD 復号部の DEX ロードとバス選択、実機 CC 波形の取得・復号・専用パネル表示を確認しました。汎用 JNI アダプターと純正波形上の注釈描画への接続は未検証です。既存の PD 復号・バス選択・描画部品は PC 上の試験を再実行し、すべて通過しました。APK と照合記録は Git 対象外の `build/inspection/` に保存しています。
+
+### 最小拡張の一時ロード（実機確認）
+
+2026-11-28、Android 7.1.2 / API 25 / arm64 の MHO984 で、実行中の `com.rigol.scope`（PID 1190）へ `integration/sparrow26/load-probe.js` を読み込みました。プローブは自身の PID とプロセス名を照合し、`liblog.so` の `__android_log_write` を呼びます。Android の logcat から次の行を回収しました。時刻は実機が付けた値です。
+
+```text
+11-28 16:58:00.060  1190 10043 I MHO984_PD_PROBE: LOAD_OK token=ef5e11d1949a4ca9bca176806dff8db8 pid=1190 process=com.rigol.scope arch=arm64
+```
+
+ロードには公式 Frida 16.5.9 の Android arm64 サーバーと同版の Python クライアントを使いました。既存の `su` でサーバーを実行し、本体の loopback のみで待ち受け、ADB のポート転送経由で接続しました。スクリプトは QuickJS で実行しています。新しい APK のインストール、起動スクリプトの変更、SELinux 設定の変更は行っていません。SELinux は試験前後とも既存の `Disabled` でした。
+
+試験後はスクリプトを unload、セッションを detach、サーバーを終了し、作成した一時ディレクトリと ADB のポート転送を回収しました。Sparrow の PID と `/proc/<pid>/stat` の起動時刻が同じで、メモリーマップから Frida エージェントが消えたことを確認しました。使用中の APK、`/rigol/shell/bootApp.sh`、`/rigol/shell/start_rigol_app.sh`、`/init.rc` の SHA-256 は試験前後で一致し、回収後も SCPI の識別照会に応答しました。
+
+Frida 17.28.1 はこの環境で `Unable to find libdl.so in the target process` を返しました。16.5.9 での初期プローブは NUL 区切りの `/proc/self/cmdline` をテキストとして読んで失敗したため、最終版ではバイト列として読みます。
+
+この最小プローブ試験では、実行中の Sparrow 内で追加コードを一時実行し、ログを出して取り外す経路を確認しました。生ログ、前後のハッシュ、試験用コントローラーはローカルの `build/runtime-probe/` にあります。結果の写しは `integration/sparrow26/runtime-probe-result.json` に保存しています。Frida のバイナリーと純正 APK は Git に含めません。
+
+### USB PD デコーダーとメニューの一時ロード試験
+
+2026-11-28、既存 Java デコーダーを API 25 向け DEX に変換し、実機 Sparrow の専用 `DexClassLoader` で読み込みました。既知の**合成波形**で GoodCRC、ヘッダー `0x0241`、CRC 一致、1フレームを確認しています。現在の自己テストは CC の実波形を入力していません。
+
+初回の方式は、メニュー選択後のスクリプト unload で PID 1190 が SIGSEGV を起こしました。記録は [初回結果](integration/sparrow26/menu-probe-result.json) と [障害ログ](integration/sparrow26/evidence/unload-crash.txt) に保存しています。純正の起動経路で PID 14077 に復帰した後、この解除処理を修正しました。
+
+墓石ログの UI スレッドの生スタックには `frida-agent-64.so` 内のアドレスが残っていました。原因候補は、Java フック実行中の unload によるコールバック・ART 参照の寿命競合です。同種の問題は [Frida Java bridge の未マージ修正 PR #415](https://github.com/frida-packages/frida-java-bridge/pull/415) にも報告されています。ただし同 PR の試験対象は Android 13 / Frida 17.26.2 であり、本機の Android 7.1.2 / Frida 16.5.9 の障害と同一の命令に原因があると断定したものではありません。今回、Frida 自体へのパッチ適用は行っていません。
+
+修正版の `RuntimeMenu.java` は、クリックと描画通知を自作 DEX 内の通常の Java リスナーで処理します。この時点の `menu-extension.js` はロードと操作要求を担当し、Java メソッドの差し替えと Frida から UI スレッドへ渡すコールバックを廃止しました。解除時は UI スレッドで選択を解除し、元のリスナー・表示・有効状態を復元し、描画通知を解除します。次の UI キュー処理まで待ってからスクリプトを unload し、Frida を detach します。DEX のメモリーを強制解放せず、不要になった Java オブジェクトの回収は ART に任せます。
+
+併せて、ポップアップの再表示時に描画通知を登録し直し、画面から外れた古いビューを選択対象から除外しました。純正アダプターは行の生成時にクリック先を保持するため、USB PD を追加した際に全行の ViewHolder を作り直し、純正項目への復帰も同じ選択処理に通しています。
+
+実機で同じ最終 DEX を使い、次の3サイクルを確認しました。各サイクルはロード → USB PD 選択 → 別タブ → 元タブ → Parallel へ復帰 → USB PD 再選択 → 解除です。選択は表示されたメニュー行の `performClick()` を通し、状態と実機スクリーンショットを照合しました。
+
+| サイクル | 選択スロット / 移動先 | 解除時の状態 | 結果 |
+| --- | --- | --- | --- |
+| 1 | Decode1 / Decode2 | USB PD 選択中 | 成功 |
+| 2 | Decode2 / Decode3 | USB PD 選択中 | 成功 |
+| 3 | Decode4 / Decode1 | USB PD 選択中、バス一覧も表示中 | 成功 |
+
+全操作と解除後で PID は `14077`、`/proc/PID/stat` の開始 tick は `1169171` のままでした。UI エラーと新規のネイティブクラッシュダンプは0件です。各解除後に10秒待ってから SCPI 応答、元 APK と起動関連3ファイルの SHA-256 を確認し、Frida マッピングが残っていないことと専用一時ディレクトリの削除も確認しました。純正のバス種別は `Decode_Parallel`、Bus Status は OFF のままです。未定義のバス値を純正設定の保存処理へ渡していません。
+
+![修正版で USB PD を選択した実機画面](integration/sparrow26/evidence/usb-pd-selected-fixed.png)
+
+![修正版を解除した後の実機画面](integration/sparrow26/evidence/usb-pd-removed-fixed.png)
+
+[修正後の結果](integration/sparrow26/unload-fix-result.json) に、使用したソース / DEX のハッシュと各サイクルの証拠ファイルをまとめています。Frida 解除後にも通常のタップで Bus Type を開き、[純正9項目に戻った画面](integration/sparrow26/evidence/native-menu-after-detach.png) を確認しました。初回のクラッシュ記録は上書きしていません。今回の3サイクルはこの本体・APK に対する開発試験であり、長時間動作は未検証です。後続の実 CC 入力試験は次節に記録しています。試験終了時に一時メニューは解除しています。
+
+再ビルドには JDK 17、公式 R8 8.7.18、Android API 25 の `android.jar` を用います。RIGOL / AndroidX のコンパイル専用インターフェース宣言は生成しますが、出力 DEX に含めません。自作コードだけを `build/menu-probe/runtime-dex/classes.dex` に出力します。使用した [AOSP API 25 android.jar](https://android.googlesource.com/platform/prebuilts/sdk/+/refs/heads/main/25/public/android.jar) の SHA-256 は `74edee3a14e30ceafae591bf1e45c22bec76ebe3b3e8c556203d4cbe0fa1863d` です。
+
+```powershell
+.\integration\sparrow26\build-runtime.ps1 -R8Jar <R8のJAR> -AndroidJar <API25のandroid.jar>
+python integration/sparrow26/run-menu-session.py --experimental
+# CONTROLLER_READY の後、別のシェルから実行
+python integration/sparrow26/check-menu-cycle.py --slot 1
+```
+
+`check-menu-cycle.py` は全 Decode スロットが Parallel / OFF の試験前提を確認し、成功・失敗のどちらでもコントローラーへ終了処理を要求します。個別操作には `menu-control.py` の `install`、`open 1`、`choices`、`clickchoice`、`status`、`stop` を使えます。デコーダーだけの切り分け試験は `install true` です。`--experimental` は本機・照合済み APK で試験した一時拡張であり、純正の常設機能ではないことを示します。実機コントローラーには Frida 16.5.9 と同版の Python バインディング、既存 ADB ツールと照合済み APK が必要です。自動起動登録や APK のインストールは行いません。
+
+### D0 / D1 の実波形・本体表示・解除（実機確認）
+
+2026-11-28、[実機の結果](integration/sparrow26/live-capture-result.json) を確認しました。`Decode → Bus Type → USB PD → Capture CC` のクリックから、Sparrow 内のワーカーがローカル SCPI で取得を設定し、停止した LA 記録をコピーし、同じプロセスの Java デコーダーへ渡します。PC は一時ロード・試験操作・証拠保存・解除を担当します。表示データを PC で生成して送信する方式ではありません。
+
+| 入力 | サンプル / 記録時間 | エッジ | 復号結果 |
+| --- | --- | --- | --- |
+| D0 / CC1 | 1,000,000 / 200 ms | 0 | 0フレーム |
+| D1 / CC2 | 1,000,000 / 200 ms | 1,446 | Request、GoodCRC、Accept、GoodCRC、PS_RDY、GoodCRC。6件とも CRC OK |
+
+![CC 実波形を Sparrow 内で復号した画面](integration/sparrow26/evidence/usb-pd-live-decoded.png)
+
+- `DrvWaveform_GetTrace(Chan, CScopeWfm&, WaveView, traceType)` の D0=9 / D1=10、WaveView=0、traceType=5 を使用します。独立した `CScopeWfm` の構築・深いコピー・破棄を各呼び出しで行い、純正所有のポインターは保持・解放しません。範囲・バイト数・0/1値・両入力の記録時刻を検査します。Java メソッド置換、native hook、Frida から UI に入るコールバックはありません。
+- 今回の native 属性の sample rate は 50 MSa/s ですが、復号用キャッシュの実間隔は 200 ns、実効値は 5 MSa/s です。`getlltInc × CMathReal.toDouble` を使用し、属性値だけから時間を計算しません。長い時間軸の100万点への間引きと Auto ROLL を確認したため、取得を200 msにし、Auto ROLLを一時無効にします。
+- 取得設定は LA、D0/D1、POD1=0.8 V、10 Mpts、20 ms/div、offset=50 ms、負パルス幅 1〜4.5 µs。全変更値を保存し、成功・エラー・終了要求時に復元します。試験では最初の single-trigger 後のコピーが0点だったため、AUTO再取得で得た新しい記録を復号しました。取り込み完了とキャッシュ公開のタイミングにはこの再取得経路を使用しています。
+- 表示は取得済み記録のスクロール可能な表です。測定設定を戻した後も、その記録を明示して保持します。純正の連続 Decode、主波形への注釈、純正 Event Table の接続は未実装です。Source_Capabilities は今回の記録に含まれず、VBUS電圧と実電流は測定していません。
+
+[元波形と本体復号記録](integration/sparrow26/evidence/live-capture.json)、[解除の検証](integration/sparrow26/evidence/live-session.json)、[ホスト再復号と独立 CRC32 検算](integration/sparrow26/evidence/live-verification.json) を保存しています。入力ビット列は `evidence/cc1-live.bits.gz` / `cc2-live.bits.gz`（bit 7 が先頭サンプル）です。全6件の内容・時刻がホスト再復号と一致しました。Parallelへの復帰、USB PD再選択、解除後10秒の観察で PID=14077 / start ticks=1169171 が継続し、元APK・起動関連3ファイル、測定設定、tombstone一覧が一致しました。残存Fridaマッピングと一時ディレクトリはありません。
+
+```powershell
+python integration/sparrow26/run-menu-session.py --experimental
+# CONTROLLER_READY後、別シェル。待機中に同じ向きで再接続して通信を発生させる。
+python integration/sparrow26/check-live-cycle.py --wait-seconds 120 --first-channel 1
+# コントローラーの解除完了後、出力されたsessionディレクトリを指定。
+python integration/sparrow26/verify-live-capture.py build/menu-probe/session-<token>
+```
+
+通常は本体の Capture CC ボタンでD0、D1を順に待機します。個別試験には `menu-control.py capture 120 1`、結果取得には `capturereport` を使用できます。`check-live-cycle.py` はCRC一致フレームがなければ失敗し、成功・失敗のいずれでも解除を要求します（無通信を意図した試験のみ `--allow-idle`）。
+
+### RUN 中の連続取得・画面更新（実機確認）
+
+[連続モードの結果](integration/sparrow26/continuous-result.json)。本体の `Decode → USB PD → Start Live` で開始し、`Stop Live` で終了・測定設定を復元します。単発の Capture CC も残しています。ライブ中は本体の取得をRUNのまま維持し、取得処理の中にSTOPやSINGLEを挟みません。他の純正バスへ切り替える前に Stop Live で終了します。
+
+![RUN中の複数記録を復号した画面](integration/sparrow26/evidence/continuous/live-packets-2.png)
+
+2026-11-28の実機試験では、203.57秒で275件の新しい取得記録を処理しました。CC2/D1で64件を復号し、すべてCRC一致、CC1/D0はパケットなしでした。別々の記録 R136（4件）と R161（6件）が画面に追加されることを確認し、保存ビット列のホスト再復号と独立したCRC32検算でも全10件の内容・時刻が一致しました。全64件の別実装検算を行ったという意味ではありません。
+
+- D0/D1はドライバーロック内で個別に深くコピーし、コピー後の記録ID、点数、時刻原点、間隔が一致する組だけを処理します。不一致の6組は破棄しました。RUN状態はコピー前後とも確認します。
+- 記録IDを64ビット整数の文字列として扱い、275回の同一記録通知を再復号せずに除外しました。ホストテストには2^53を超える隣接ID、異なる記録の混在、低サンプルレートを含めています。
+- 一定レベルの入力はコピー済みバッファをnative memcmpで全量照合します。無通信時の100万点のJavaScript走査と文字列転送を省き、最初の約4.24秒で7記録の更新を確認しました。通信を含む記録の処理時間は長くなります。
+- 最近のパケット付き4記録、表示60行、最近の取得情報16件を上限として保持します。画面にはR番号とトリガー相対時刻を付け、無通信の新しい記録へ移っても直前のパケットを残します。
+- 表示は完成した取得記録を順次読む方式です。オシロ本体の取得間隔やポーリング間に読めなかった記録を補完する機能はなく、全通信の無欠落収集は未検証です。各記録のフレーム観測数を合計しており、重なる記録間の同一通信を一意化した件数ではありません。純正主波形への注釈と純正Event Tableへの接続は未実装です。
+
+`Stop Live`で元の設定へ復帰した後に再開し、3件以上の新しい記録を処理中に拡張を解除しました。ワーカー停止・設定復元・UIリスナー解除・UIキュー境界の通過を待ってからdetachします。PID=14077、start ticks=1169171が継続し、元APK・起動関連3ファイルのハッシュ、tombstone一覧が一致。解除後のFridaマッピングと専用一時ディレクトリは残っていません。[詳細な検証](integration/sparrow26/evidence/continuous/continuous-verification.json)と[解除記録](integration/sparrow26/evidence/continuous/result.json)を保存しています。
+
+```powershell
+python integration/sparrow26/run-menu-session.py --experimental
+# CONTROLLER_READY後、別シェル。RUN中にPD通信を2回発生させる。
+python integration/sparrow26/check-continuous-cycle.py
+# 解除完了後に、そのsessionディレクトリを指定する。
+python integration/sparrow26/verify-continuous.py build/menu-probe/session-<token>
+```
+
+個別操作には `menu-control.py live`、`stoplive`、`capturereport` を使用します。コントローラー自体の終了は `menu-control.py stop` です。連続モードのために起動スクリプトやAPKを更新する操作はありません。
 
 ### 純正の保守機能から確認できる情報
 
@@ -138,7 +262,7 @@ Windows 版 Android NDK を使う再ビルド用の入口は `.\build-android.ps
 
 このテストは両 CC 入力を1本ずつ MSB 先頭形式に変換し、登録済みの USB PD を2つのスロットで動かします。全フレームのバイト列、SOP 種別、状態、開始・終了サンプルを16チャンネル入力経路と照合します。ホスト側 JNI を含めて再実行する場合は、JDK の `include` と `include/win32` を指定して `native/usb_pd_input.cpp` と `test/native_input.cpp` を Windows x64 の DLL にビルドし、`-NativeTestLibrary <DLLのパス>` を追加します。
 
-2026-11-27 の確認では、Windows x64 の JNI ブリッジを通した2記録の全62フレームで照合が通りました。ARM64 版はアーカイブ内の ELF64/AArch64 オブジェクトと公開関数を検査しました。実機の CC 取り込みと本体画面の確認はこれからです。
+2026-11-27 の確認では、Windows x64 の JNI ブリッジを通した2記録の全62フレームで照合が通りました。ARM64 版はアーカイブ内の ELF64/AArch64 オブジェクトと公開関数を検査しました。この JNI アダプターを使った実機取り込みは未検証です。2026-11-28 に確認した実機の取り込み・本体表示は、前述の一時ロードによる native 波形コピーと Java 復号の経路です。
 
 | 測定記録 | 取得レート | CRC 一致 | Source_Capabilities と Request の対応から読んだ要求電圧 |
 | --- | --- | --- | --- |

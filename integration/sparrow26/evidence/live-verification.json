@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "record": 1,
+  "frames": 6,
+  "crcValidFrames": 6,
+  "hostDeviceDecodeMatch": true,
+  "independentCrc32": true,
+  "measurementSettingsRestored": true,
+  "sameSparrowProcess": true,
+  "apkAndBootUnchanged": true,
+  "binaries": [
+    {
+      "channel": 0,
+      "file": "capture-1.bin",
+      "sha256": "923b0ffd1a22207230ef2d9a76434d8c9aa6bdaa7ad9541abf0bf3b2fe32a987"
+    },
+    {
+      "channel": 1,
+      "file": "capture-2.bin",
+      "sha256": "3ac910f409ab3f408f180f57dffa196fadbcc559ac5705e893439e612afea4a1"
+    }
+  ]
+}

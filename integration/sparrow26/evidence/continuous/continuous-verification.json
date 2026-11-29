@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "records": 275,
+  "durationSeconds": 203.573908246,
+  "duplicatePolls": 275,
+  "mismatchedPairsDiscarded": 6,
+  "observedFrames": 64,
+  "observedCrcValidFrames": 64,
+  "normalStopRestored": true,
+  "restartAndActiveDetachRestored": true,
+  "noMeasurementMutationsDuringLive": true,
+  "sameSparrowProcess": true,
+  "apkAndBootFilesUnchanged": true,
+  "verifiedPacketRecords": [
+    {
+      "recordId": "72389009826118",
+      "recordNumber": 136,
+      "frames": 4,
+      "crcValidFrames": 4,
+      "binaries": [
+        {
+          "channel": 0,
+          "file": "capture-1.bin",
+          "sha256": "923b0ffd1a22207230ef2d9a76434d8c9aa6bdaa7ad9541abf0bf3b2fe32a987"
+        },
+        {
+          "channel": 1,
+          "file": "capture-2.bin",
+          "sha256": "36d35c2fa72aaa781573481a95f43385caea4b77f0803344bc3c6e0d00e717a0"
+        }
+      ]
+    },
+    {
+      "recordId": "72468288095754",
+      "recordNumber": 161,
+      "frames": 6,
+      "crcValidFrames": 6,
+      "binaries": [
+        {
+          "channel": 0,
+          "file": "capture-3.bin",
+          "sha256": "923b0ffd1a22207230ef2d9a76434d8c9aa6bdaa7ad9541abf0bf3b2fe32a987"
+        },
+        {
+          "channel": 1,
+          "file": "capture-4.bin",
+          "sha256": "d44b1908ba9d396276a6a75823e237a4e11dd9e88e18349e701f91e17528919f"
+        }
+      ]
+    }
+  ],
+  "hostDeviceDecodeMatch": true,
+  "independentCrc32": true
+}
