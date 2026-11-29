@@ -29,6 +29,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Waveform annotation projection failed' }
 if ($LASTEXITCODE -ne 0) { throw 'Packet navigation checks failed' }
 & (Join-Path $jdkBin 'java.exe') -cp "$classes;$tests" PacketCsvTest
 if ($LASTEXITCODE -ne 0) { throw 'CSV serialization checks failed' }
+& (Join-Path $jdkBin 'java.exe') -cp "$classes;$tests" PacketHistoryTest
+if ($LASTEXITCODE -ne 0) { throw 'History concurrency and capacity checks failed' }
 if ($TraceDirectory) {
     & (Join-Path $jdkBin 'java.exe') -Xcheck:jni -cp "$classes;$tests" RecordedTraceTest $TraceDirectory @nativeArgs
     if ($LASTEXITCODE -ne 0) { throw 'Recorded trace test failed' }

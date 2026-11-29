@@ -18,17 +18,26 @@ public final class PacketCsv {
     }
     private PacketCsv() { }
     public static void write(Writer out,int slot,int channel,String recordId,String recordState,String format,double interval,List<Row> rows) throws IOException {
-        if(slot<1||slot>4||channel<0||channel>15||recordId==null||!recordId.matches("[0-9]+")
-                ||!(interval>0)||!Double.isFinite(interval))throw new IllegalArgumentException("Invalid record");
+        header(out);
+        append(out,slot,channel,recordId,recordState,format,interval,rows);
+    }
+    public static void header(Writer out) throws IOException {
         line(out,"decode_slot","channel","record_id","record_state_at_export","packet_index","start_s","end_s","duration_s",
                 "address","message","status","header_hex","wire_hex","format","display_data","sample_interval_s");
+    }
+    public static void append(Writer out,int slot,int channel,String recordId,String recordState,String format,double interval,List<Row> rows) throws IOException {
+        if(slot<1||slot>4||channel<0||channel>15||recordId==null||!recordId.matches("[0-9]+")
+                ||!(interval>0)||!Double.isFinite(interval))throw new IllegalArgumentException("Invalid record");
         int index=0;
         for(Row r:rows) {
-            line(out,Integer.toString(slot),"D"+channel,recordId,recordState,Integer.toString(index++),Double.toString(r.start),
+            appendRow(out,slot,channel,recordId,recordState,format,interval,index++,r);
+        }
+    }
+    static void appendRow(Writer out,int slot,int channel,String recordId,String recordState,String format,double interval,int index,Row r)throws IOException {
+            line(out,Integer.toString(slot),"D"+channel,recordId,recordState,Integer.toString(index),Double.toString(r.start),
                     Double.toString(r.end),Double.toString(r.end-r.start),r.address,r.message,r.status,
                     r.header<0?"":String.format(Locale.US,"0x%04X",r.header),"0x"+r.wireHex.toUpperCase(Locale.US),
                     format,format+": "+formatBytes(r.wireHex,format),Double.toString(interval));
-        }
     }
     public static String formatBytes(String hex,String format) {
         if(!hex.matches("(?:[0-9a-fA-F]{2})*"))throw new IllegalArgumentException("Invalid packet hex");

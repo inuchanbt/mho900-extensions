@@ -1,0 +1,244 @@
+{
+  "passed": true,
+  "elapsedSeconds": 1218.9302734000375,
+  "samples": 225,
+  "controlRounds": 19,
+  "exports": [
+    {
+      "label": "load-1",
+      "rows": 10,
+      "records": 1,
+      "crcVerified": 10,
+      "writerMillis": 30,
+      "writerThread": "USB-PD-CSV",
+      "sha256": "ee0477bde3c179c75cf261ae12ef3ed9e25fb0ac36ba9252c2950dd33eb5a7d1",
+      "devicePath": "/data/UserData/USBPD1_182405_0010.csv",
+      "bytes": 2630,
+      "historyFull": false,
+      "frozenSnapshotStable": true,
+      "uiQueueWhileWriting": [
+        0
+      ]
+    },
+    {
+      "label": "load-2",
+      "rows": 1036,
+      "records": 256,
+      "crcVerified": 1036,
+      "writerMillis": 1009,
+      "writerThread": "USB-PD-CSV",
+      "sha256": "207edac74b1c34687b58ca895955c9e2b7df10c5667e86e83a921cb934d55822",
+      "devicePath": "/data/UserData/USBPD1_182917_0020.csv",
+      "bytes": 240309,
+      "historyFull": true,
+      "frozenSnapshotStable": true,
+      "uiQueueWhileWriting": [
+        8,
+        22
+      ]
+    },
+    {
+      "label": "load-3",
+      "rows": 1036,
+      "records": 256,
+      "crcVerified": 1036,
+      "writerMillis": 1106,
+      "writerThread": "USB-PD-CSV",
+      "sha256": "9ab441a02c7e44a89f59010cbaa76f3ca3f565ca157c7932f2ab53c5737a3667",
+      "devicePath": "/data/UserData/USBPD1_183429_0030.csv",
+      "bytes": 290373,
+      "historyFull": true,
+      "frozenSnapshotStable": true,
+      "uiQueueWhileWriting": [
+        0,
+        5
+      ]
+    },
+    {
+      "label": "load-4",
+      "rows": 1036,
+      "records": 256,
+      "crcVerified": 1036,
+      "writerMillis": 855,
+      "writerThread": "USB-PD-CSV",
+      "sha256": "207edac74b1c34687b58ca895955c9e2b7df10c5667e86e83a921cb934d55822",
+      "devicePath": "/data/UserData/USBPD1_183945_0040.csv",
+      "bytes": 240309,
+      "historyFull": true,
+      "frozenSnapshotStable": true,
+      "uiQueueWhileWriting": [
+        1,
+        11
+      ]
+    },
+    {
+      "label": "final",
+      "rows": 1036,
+      "records": 256,
+      "crcVerified": 1036,
+      "writerMillis": 911,
+      "writerThread": "USB-PD-CSV",
+      "sha256": "207edac74b1c34687b58ca895955c9e2b7df10c5667e86e83a921cb934d55822",
+      "devicePath": "/data/UserData/USBPD1_184154_0050.csv",
+      "bytes": 240309,
+      "historyFull": true,
+      "frozenSnapshotStable": true,
+      "uiQueueWhileWriting": [
+        7,
+        12
+      ]
+    }
+  ],
+  "final": {
+    "pid": 2513,
+    "uiQueueMillis": 0,
+    "refreshCount": 3556,
+    "maxRefreshMillis": 244,
+    "maxRefreshQueueMillis": 328,
+    "logs": [
+      {
+        "slot": 1,
+        "channel": 1,
+        "packets": 1036,
+        "records": 256,
+        "full": true
+      },
+      {
+        "slot": 2,
+        "channel": 1,
+        "packets": 1036,
+        "records": 256,
+        "full": true
+      },
+      {
+        "slot": 3,
+        "channel": 0,
+        "packets": 0,
+        "records": 0,
+        "full": false
+      },
+      {
+        "slot": 4,
+        "channel": 1,
+        "packets": 1036,
+        "records": 256,
+        "full": true
+      }
+    ],
+    "errors": [],
+    "decodeError": "",
+    "export": {
+      "state": "save-dialog",
+      "slot": 1,
+      "channel": 1,
+      "format": "Hex",
+      "recordCount": 256,
+      "historyFull": true,
+      "rows": 1036,
+      "stagingFile": "/data/local/tmp/mho984-pd-probe-fe1787b43a9744d4a9a7a9c5968b87f8/oat/usb-pd-csv/USBPD1_184154_005.csv",
+      "sha256": "207edac74b1c34687b58ca895955c9e2b7df10c5667e86e83a921cb934d55822",
+      "bytes": 240309,
+      "prefix": "USBPD1_184154_005",
+      "writerThread": "USB-PD-CSV",
+      "writerMillis": 911,
+      "snapshotAcquisition": "immutable O(1) handle",
+      "savedFiles": [
+        {
+          "path": "/data/UserData/USBPD1_184154_0050.csv",
+          "bytes": 240309,
+          "sha256": "207edac74b1c34687b58ca895955c9e2b7df10c5667e86e83a921cb934d55822"
+        }
+      ],
+      "busy": false,
+      "exports": [
+        {
+          "state": "save-dialog",
+          "slot": 1,
+          "channel": 1,
+          "format": "Hex",
+          "recordCount": 1,
+          "historyFull": false,
+          "rows": 10,
+          "stagingFile": "/data/local/tmp/mho984-pd-probe-fe1787b43a9744d4a9a7a9c5968b87f8/oat/usb-pd-csv/USBPD1_182405_001.csv",
+          "sha256": "ee0477bde3c179c75cf261ae12ef3ed9e25fb0ac36ba9252c2950dd33eb5a7d1",
+          "bytes": 2630,
+          "prefix": "USBPD1_182405_001",
+          "writerThread": "USB-PD-CSV",
+          "writerMillis": 30,
+          "snapshotAcquisition": "immutable O(1) handle"
+        },
+        {
+          "state": "save-dialog",
+          "slot": 1,
+          "channel": 1,
+          "format": "Hex",
+          "recordCount": 256,
+          "historyFull": true,
+          "rows": 1036,
+          "stagingFile": "/data/local/tmp/mho984-pd-probe-fe1787b43a9744d4a9a7a9c5968b87f8/oat/usb-pd-csv/USBPD1_182917_002.csv",
+          "sha256": "207edac74b1c34687b58ca895955c9e2b7df10c5667e86e83a921cb934d55822",
+          "bytes": 240309,
+          "prefix": "USBPD1_182917_002",
+          "writerThread": "USB-PD-CSV",
+          "writerMillis": 1009,
+          "snapshotAcquisition": "immutable O(1) handle"
+        },
+        {
+          "state": "save-dialog",
+          "slot": 1,
+          "channel": 1,
+          "format": "Bin",
+          "recordCount": 256,
+          "historyFull": true,
+          "rows": 1036,
+          "stagingFile": "/data/local/tmp/mho984-pd-probe-fe1787b43a9744d4a9a7a9c5968b87f8/oat/usb-pd-csv/USBPD1_183429_003.csv",
+          "sha256": "9ab441a02c7e44a89f59010cbaa76f3ca3f565ca157c7932f2ab53c5737a3667",
+          "bytes": 290373,
+          "prefix": "USBPD1_183429_003",
+          "writerThread": "USB-PD-CSV",
+          "writerMillis": 1106,
+          "snapshotAcquisition": "immutable O(1) handle"
+        },
+        {
+          "state": "save-dialog",
+          "slot": 1,
+          "channel": 1,
+          "format": "Hex",
+          "recordCount": 256,
+          "historyFull": true,
+          "rows": 1036,
+          "stagingFile": "/data/local/tmp/mho984-pd-probe-fe1787b43a9744d4a9a7a9c5968b87f8/oat/usb-pd-csv/USBPD1_183945_004.csv",
+          "sha256": "207edac74b1c34687b58ca895955c9e2b7df10c5667e86e83a921cb934d55822",
+          "bytes": 240309,
+          "prefix": "USBPD1_183945_004",
+          "writerThread": "USB-PD-CSV",
+          "writerMillis": 855,
+          "snapshotAcquisition": "immutable O(1) handle"
+        },
+        {
+          "state": "save-dialog",
+          "slot": 1,
+          "channel": 1,
+          "format": "Hex",
+          "recordCount": 256,
+          "historyFull": true,
+          "rows": 1036,
+          "stagingFile": "/data/local/tmp/mho984-pd-probe-fe1787b43a9744d4a9a7a9c5968b87f8/oat/usb-pd-csv/USBPD1_184154_005.csv",
+          "sha256": "207edac74b1c34687b58ca895955c9e2b7df10c5667e86e83a921cb934d55822",
+          "bytes": 240309,
+          "prefix": "USBPD1_184154_005",
+          "writerThread": "USB-PD-CSV",
+          "writerMillis": 911,
+          "snapshotAcquisition": "immutable O(1) handle"
+        }
+      ],
+      "saveShowing": false,
+      "savePath": "/data/UserData",
+      "savePrefix": "USBPD1_184154_005",
+      "saveFileType": 6,
+      "saveFileProc": "FUNC_SAVE_DECDAT",
+      "decodeDataPath": "/data/local/tmp/mho984-pd-probe-fe1787b43a9744d4a9a7a9c5968b87f8/oat/usb-pd-csv/USBPD1_184154_005.csv"
+    }
+  },
+  "maxPingQueueMillis": 88
+}

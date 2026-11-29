@@ -1,0 +1,407 @@
+{
+  "installed": true,
+  "pid": 2513,
+  "selfTest": "GoodCRC header=0x0241 CRC=OK frames=1 source=synthetic",
+  "slots": [
+    {
+      "slot": 1,
+      "selected": true,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": true,
+      "source": 1,
+      "format": "Hex",
+      "label": true,
+      "eventTable": true
+    },
+    {
+      "slot": 2,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": false,
+      "source": 1,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    },
+    {
+      "slot": 3,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": false,
+      "source": 0,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    },
+    {
+      "slot": 4,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": false,
+      "source": 1,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    }
+  ],
+  "views": [
+    {
+      "text": "Decode1  USB PD  D1  |  No PD packets decoded in this view | Last 4 packets retained; 4 CRC OK | Log: 1036 / 256 records FULL",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        212,
+        905,
+        24
+      ]
+    },
+    {
+      "text": "Jump",
+      "id": -1,
+      "enabled": false,
+      "bounds": [
+        82,
+        236,
+        90,
+        40
+      ]
+    },
+    {
+      "text": "Decode1 D1  Select a packet",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        172,
+        247,
+        189,
+        17
+      ]
+    },
+    {
+      "text": "Decode1 D1 (held)  Time / SOP / Message / CRC / Data (Hex)",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        276,
+        538,
+        17
+      ]
+    },
+    {
+      "text": "    +212.600 us  SOP    Extended_Control OK    90 94 02 80 03 00 F8 B6 33 E8",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        293,
+        538,
+        32
+      ]
+    },
+    {
+      "text": "    +970.600 us  SOP    GoodCRC          OK    61 05 96 BC 55 4D",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        325,
+        538,
+        32
+      ]
+    },
+    {
+      "text": "   +4046.600 us  SOP    Extended_Control OK    B0 9B 02 80 04 00 D8 B2 8E 22",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        357,
+        538,
+        32
+      ]
+    },
+    {
+      "text": "   +4765.000 us  SOP    GoodCRC          OK    81 0A EB 52 94 83",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        389,
+        538,
+        32
+      ]
+    }
+  ],
+  "errors": [],
+  "javaMethodHooks": 0,
+  "listeners": 27,
+  "observer": false,
+  "capturePhase": "",
+  "captureBusy": false,
+  "captureReport": {},
+  "decodeReport": {
+    "mode": "decode",
+    "active": true,
+    "running": true,
+    "records": 1655,
+    "observedFrames": 5896,
+    "observedCrcValidFrames": 5893,
+    "mismatchedSnapshots": 0,
+    "controlCommands": [],
+    "channels": [
+      {
+        "channel": 1,
+        "rc": 0,
+        "samples": 1000,
+        "start": 0,
+        "bytesPerSample": 2,
+        "hardwareSampleRate": "50000000",
+        "timeUnitSeconds": 1e-15,
+        "intervalSeconds": 2e-08,
+        "originSeconds": -1e-05,
+        "timeStamp": "38319",
+        "sampleTimeStamp": "120387020518928",
+        "zeros": 380,
+        "ones": 620,
+        "edges": 6,
+        "frames": [],
+        "validFrames": 0,
+        "status": "No USB PD packets in this record",
+        "displayRevision": 1655
+      }
+    ],
+    "packetRecords": [
+      {
+        "channel": 1,
+        "rc": 0,
+        "samples": 1000000,
+        "start": 0,
+        "bytesPerSample": 2,
+        "hardwareSampleRate": "50000000",
+        "timeUnitSeconds": 1e-15,
+        "intervalSeconds": 2.0000000000000002e-07,
+        "originSeconds": -0.05,
+        "timeStamp": "38029",
+        "sampleTimeStamp": "120344975430992",
+        "zeros": 6435,
+        "ones": 993565,
+        "edges": 1054,
+        "frames": [
+          {
+            "channel": 1,
+            "startSeconds": 0.0002126000000000003,
+            "endSeconds": 0.0006344000000000002,
+            "address": "SOP",
+            "message": "Extended_Control",
+            "status": "OK",
+            "header": 38032,
+            "wireHex": "909402800300f8b633e8"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.0009705999999999951,
+            "endSeconds": 0.001252199999999995,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 1377,
+            "wireHex": "610596bc554d"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.004046599999999997,
+            "endSeconds": 0.004460399999999996,
+            "address": "SOP",
+            "message": "Extended_Control",
+            "status": "OK",
+            "header": 39856,
+            "wireHex": "b09b02800400d8b28e22"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.004764999999999998,
+            "endSeconds": 0.005051799999999995,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 2689,
+            "wireHex": "810aeb529483"
+          }
+        ],
+        "validFrames": 4,
+        "status": "4 packets / 4 CRC OK",
+        "displayRevision": 1630
+      }
+    ]
+  },
+  "busDisplayVisible": true,
+  "annotations": {
+    "mainViewClass": "com.rigol.scope.views.baseview.MainWaveformView",
+    "mode": "Horizontal_YT",
+    "running": true,
+    "scaleFemtoseconds": "2000000000",
+    "offsetFemtoseconds": "0",
+    "leftSeconds": -1.0000000000000003e-05,
+    "rightSeconds": 1.0000000000000003e-05,
+    "plot": [
+      12,
+      93,
+      1000,
+      415
+    ],
+    "slots": [
+      {
+        "slot": 1,
+        "channel": 1,
+        "current": true,
+        "observedRecordId": "120387020518928"
+      }
+    ],
+    "annotations": [],
+    "titles": [],
+    "observationAgeMillis": 47
+  },
+  "navigation": {
+    "slots": [
+      {
+        "slot": 1,
+        "unavailable": "Select a packet",
+        "jumpEnabled": false
+      },
+      {
+        "slot": 2,
+        "unavailable": "Enable USB PD and Event Table",
+        "jumpEnabled": false
+      },
+      {
+        "slot": 3,
+        "unavailable": "Enable USB PD and Event Table",
+        "jumpEnabled": false
+      },
+      {
+        "slot": 4,
+        "unavailable": "Enable USB PD and Event Table",
+        "jumpEnabled": false
+      }
+    ],
+    "history": []
+  },
+  "export": {
+    "state": "save-dialog",
+    "slot": 1,
+    "channel": 1,
+    "format": "Hex",
+    "recordCount": 256,
+    "historyFull": true,
+    "rows": 1036,
+    "stagingFile": "/data/local/tmp/mho984-pd-probe-fe1787b43a9744d4a9a7a9c5968b87f8/oat/usb-pd-csv/USBPD1_184154_005.csv",
+    "sha256": "207edac74b1c34687b58ca895955c9e2b7df10c5667e86e83a921cb934d55822",
+    "bytes": 240309,
+    "prefix": "USBPD1_184154_005",
+    "writerThread": "USB-PD-CSV",
+    "writerMillis": 911,
+    "snapshotAcquisition": "immutable O(1) handle",
+    "savedFiles": [
+      {
+        "path": "/data/UserData/USBPD1_184154_0050.csv",
+        "bytes": 240309,
+        "sha256": "207edac74b1c34687b58ca895955c9e2b7df10c5667e86e83a921cb934d55822"
+      }
+    ],
+    "busy": false,
+    "exports": [
+      {
+        "state": "save-dialog",
+        "slot": 1,
+        "channel": 1,
+        "format": "Hex",
+        "recordCount": 1,
+        "historyFull": false,
+        "rows": 10,
+        "stagingFile": "/data/local/tmp/mho984-pd-probe-fe1787b43a9744d4a9a7a9c5968b87f8/oat/usb-pd-csv/USBPD1_182405_001.csv",
+        "sha256": "ee0477bde3c179c75cf261ae12ef3ed9e25fb0ac36ba9252c2950dd33eb5a7d1",
+        "bytes": 2630,
+        "prefix": "USBPD1_182405_001",
+        "writerThread": "USB-PD-CSV",
+        "writerMillis": 30,
+        "snapshotAcquisition": "immutable O(1) handle"
+      },
+      {
+        "state": "save-dialog",
+        "slot": 1,
+        "channel": 1,
+        "format": "Hex",
+        "recordCount": 256,
+        "historyFull": true,
+        "rows": 1036,
+        "stagingFile": "/data/local/tmp/mho984-pd-probe-fe1787b43a9744d4a9a7a9c5968b87f8/oat/usb-pd-csv/USBPD1_182917_002.csv",
+        "sha256": "207edac74b1c34687b58ca895955c9e2b7df10c5667e86e83a921cb934d55822",
+        "bytes": 240309,
+        "prefix": "USBPD1_182917_002",
+        "writerThread": "USB-PD-CSV",
+        "writerMillis": 1009,
+        "snapshotAcquisition": "immutable O(1) handle"
+      },
+      {
+        "state": "save-dialog",
+        "slot": 1,
+        "channel": 1,
+        "format": "Bin",
+        "recordCount": 256,
+        "historyFull": true,
+        "rows": 1036,
+        "stagingFile": "/data/local/tmp/mho984-pd-probe-fe1787b43a9744d4a9a7a9c5968b87f8/oat/usb-pd-csv/USBPD1_183429_003.csv",
+        "sha256": "9ab441a02c7e44a89f59010cbaa76f3ca3f565ca157c7932f2ab53c5737a3667",
+        "bytes": 290373,
+        "prefix": "USBPD1_183429_003",
+        "writerThread": "USB-PD-CSV",
+        "writerMillis": 1106,
+        "snapshotAcquisition": "immutable O(1) handle"
+      },
+      {
+        "state": "save-dialog",
+        "slot": 1,
+        "channel": 1,
+        "format": "Hex",
+        "recordCount": 256,
+        "historyFull": true,
+        "rows": 1036,
+        "stagingFile": "/data/local/tmp/mho984-pd-probe-fe1787b43a9744d4a9a7a9c5968b87f8/oat/usb-pd-csv/USBPD1_183945_004.csv",
+        "sha256": "207edac74b1c34687b58ca895955c9e2b7df10c5667e86e83a921cb934d55822",
+        "bytes": 240309,
+        "prefix": "USBPD1_183945_004",
+        "writerThread": "USB-PD-CSV",
+        "writerMillis": 855,
+        "snapshotAcquisition": "immutable O(1) handle"
+      },
+      {
+        "state": "save-dialog",
+        "slot": 1,
+        "channel": 1,
+        "format": "Hex",
+        "recordCount": 256,
+        "historyFull": true,
+        "rows": 1036,
+        "stagingFile": "/data/local/tmp/mho984-pd-probe-fe1787b43a9744d4a9a7a9c5968b87f8/oat/usb-pd-csv/USBPD1_184154_005.csv",
+        "sha256": "207edac74b1c34687b58ca895955c9e2b7df10c5667e86e83a921cb934d55822",
+        "bytes": 240309,
+        "prefix": "USBPD1_184154_005",
+        "writerThread": "USB-PD-CSV",
+        "writerMillis": 911,
+        "snapshotAcquisition": "immutable O(1) handle"
+      }
+    ],
+    "saveShowing": false,
+    "savePath": "/data/UserData",
+    "savePrefix": "USBPD1_184154_005",
+    "saveFileType": 6,
+    "saveFileProc": "FUNC_SAVE_DECDAT",
+    "decodeDataPath": "/data/local/tmp/mho984-pd-probe-fe1787b43a9744d4a9a7a9c5968b87f8/oat/usb-pd-csv/USBPD1_184154_005.csv"
+  }
+}

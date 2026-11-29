@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "elapsedSeconds": 1218.9302734000375,
+  "uiSamples": 225,
+  "controlRounds": 19,
+  "maxUiPingQueueMillis": 88,
+  "maxRefreshMillis": 244,
+  "maxRefreshQueueMillis": 328,
+  "exports": [
+    {
+      "rows": 10,
+      "records": 1,
+      "writerMillis": 30,
+      "crcVerified": 10,
+      "sha256": "ee0477bde3c179c75cf261ae12ef3ed9e25fb0ac36ba9252c2950dd33eb5a7d1"
+    },
+    {
+      "rows": 1036,
+      "records": 256,
+      "writerMillis": 1009,
+      "crcVerified": 1036,
+      "sha256": "207edac74b1c34687b58ca895955c9e2b7df10c5667e86e83a921cb934d55822"
+    },
+    {
+      "rows": 1036,
+      "records": 256,
+      "writerMillis": 1106,
+      "crcVerified": 1036,
+      "sha256": "9ab441a02c7e44a89f59010cbaa76f3ca3f565ca157c7932f2ab53c5737a3667"
+    },
+    {
+      "rows": 1036,
+      "records": 256,
+      "writerMillis": 855,
+      "crcVerified": 1036,
+      "sha256": "207edac74b1c34687b58ca895955c9e2b7df10c5667e86e83a921cb934d55822"
+    },
+    {
+      "rows": 1036,
+      "records": 256,
+      "writerMillis": 911,
+      "crcVerified": 1036,
+      "sha256": "207edac74b1c34687b58ca895955c9e2b7df10c5667e86e83a921cb934d55822"
+    }
+  ],
+  "sameSparrowProcess": true,
+  "noNewAnrOrCrashEvents": true,
+  "apkAndBootFilesUnchanged": true,
+  "measurementSettingsRestored": true,
+  "workersStopped": true,
+  "temporaryFilesRemoved": true,
+  "pcAndIndependentAndroidCapacityStressPassed": true
+}

@@ -1,0 +1,1 @@
+The first auxiliary /proc sampler stopped after 11 samples on one ADB shell exit 255. A second sampler collected 13 late samples without errors. UI queue monitoring continued separately for the entire 20-minute test. Do not interpret the auxiliary memory samples as uninterrupted coverage.

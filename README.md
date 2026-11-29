@@ -14,7 +14,7 @@ MHO984 の `Decode → Bus Type → USB PD` 向けのバス登録、CC 入力、
 | Label | 現在の波形に合わせたパケット区間・メッセージ名・トリガー基準の時刻注釈を ON/OFF |
 | Event Table | メニューを閉じても結果を表示。最後にパケットを含んだ記録を保持し、現在の記録と異なる場合は `(held)` と明示 |
 | Jump | Event Tableの行を選び、表またはDecodeメニューのJumpでパケット中央へ移動。停止中の同じ記録だけが対象 |
-| Export | 表が保持する記録をCSVにし、純正Save画面で保存。選択行だけでなく記録内の全パケットが対象 |
+| Export | 一時ロード中に蓄積した複数記録のパケットをCSVにし、純正Save画面で保存 |
 | Decode1〜4 | 入力・ON/OFF・表示設定を各スロットで管理。純正バスに戻したスロットは復号対象から外す |
 
 通信のない最新記録に替わったときも、保持中の結果を併記します。例えば `Waiting for traffic | Last 16 packets retained; 16 CRC OK` は、現在は通信待ちで、以前の16件を表に保持している状態です。Decodeメニュー内も同じ内容を2行で表示します。まだ一度も取得していない場合は `No packets captured yet`、停止中は `Stopped: no PD packets in view` と区別します。入力不足・低サンプルレート・復号エラーは従来どおり明示し、通信待ちの表示で隠しません。
@@ -93,17 +93,17 @@ python integration/sparrow26/verify-packet-jump.py integration/sparrow26/evidenc
 
 ## 純正ExportからCSV保存（2026-11-29）
 
-`Decode → USB PD → Bus Status ON → Event Table ON`でパケットを取得し、純正の **Export** を押します。純正Save画面でFile NameとFile Pathを選び、**Save** で保存します。今回の実機保存先は **Local Disk**（`/data/UserData`）です。通信のない入力ではExportを無効にします。
+`Decode → USB PD → Bus Status ON → Event Table ON`でパケットを取得し、純正の **Export** を押します。純正Save画面でFile NameとFile Pathを選び、**Save** で保存します。今回の実機保存先は **Local Disk**（`/data/UserData`）です。対象入力でまだパケットを取得していない場合はExportを無効にします。
 
 ![純正Save画面でUSB PDのCSVを保存](integration/sparrow26/evidence/packet-export/save-dialog.png)
 
-Exportを押した時点のEvent Tableの記録とFormatを固定し、保存画面を開いた後にRUNで記録が更新されても出力は変わりません。保持済みの過去記録も保存でき、`record_state_at_export`に`held`を記録します。現在の記録と一致する場合は`current`、記録IDの観測が古く一致を確認できない場合は`unconfirmed`です。この判定はExport時点のもので、Saveを押す時点の波形との一致を意味しません。
+Exportを押した時点の蓄積データとFormatを固定し、保存画面を開いた後にRUNで記録が更新されても出力は変わりません。`record_state_at_export`には`accumulated`を記録します。以下の元の単一記録版の検証記録では`held`、`current`、`unconfirmed`を使用しています。
 
-CSVはUTF-8 BOM付き・CRLF改行です。表示の60行制限を適用せず、保持する記録の全パケットを出力します。
+CSVはUTF-8 BOM付き・CRLF改行です。表示の60行制限を適用せず、一時ロード中に蓄積したパケットを出力します。Event TableとJumpは引き続き1取得分の表示で、CSVの蓄積全体とは異なります。
 
 | 列 | 内容 |
 | --- | --- |
-| `decode_slot`, `channel`, `record_id`, `record_state_at_export` | Decode番号、D入力、取得記録ID、Export時点の記録状態 |
+| `decode_slot`, `channel`, `record_id`, `record_state_at_export` | Decode番号、D入力、取得記録ID、`accumulated` |
 | `packet_index` | 記録内の0始まりの番号 |
 | `start_s`, `end_s`, `duration_s`, `sample_interval_s` | トリガー基準の開始・終了時刻、区間長、復号サンプル周期。単位は秒。開始はSOPで、プリアンブルを含まない |
 | `address`, `message`, `status` | SOP種別、メッセージ名、CRC等の復号状態 |
@@ -125,9 +125,40 @@ Save画面は元の`SavePopupView`とSaveボタンを使います。拡張が一
 python integration/sparrow26/verify-packet-export.py integration/sparrow26/evidence/packet-export
 ```
 
-実機操作の再検証用は`check-packet-export.py`です。`setup`、`hex`、`empty`、`formats`、`frozen-save`、`held`、`detach`の順に進めます。各段階の取得条件・前提は`--help`を参照してください。セットアップ時は純正Decode1をOFFにしておく必要があります。通常のUSB PDの選択と同様、ONの純正バスは拡張から強制的に停止しません。
+上のオフライン検証は旧単一記録版の保存済み証拠用です。`check-packet-export.py`も旧単一記録版用で、複数記録版には未対応です。
 
-外付けUSBメモリへの保存、ファイル名・保存先の変更、ディスク満杯や取り外し時の異常系、4スロット同時のExportは実機未検証です。保存画面は純正ですが、今回検証した保存先はLocal Diskです。無欠落の通信ロガーではなく、Event Tableが保持している取得記録の書き出しです。元APKや起動設定は変更せず、電源OFFで一時拡張は消えます。
+外付けUSBメモリへの保存、ファイル名・保存先の変更、ディスク満杯や取り外し時の異常系、4スロット同時のExportは実機未検証です。保存画面は純正ですが、今回検証した保存先はLocal Diskです。元APKや起動設定は変更せず、電源OFFで一時拡張は消えます。
+
+### 複数取得の蓄積
+
+最初の蓄積試作版は長時間使用でANRを発生させました。18:06のスタックでは、UIスレッドが`RuntimeDecode.history → JSONObject`で蓄積全体を繰り返しコピーしていました。初回のCSV照合成功は操作の安定性を示す検証として不十分でした。失敗した版の記録は[accumulation-result.json](integration/sparrow26/accumulation-result.json)に残しています。
+
+修正版は`PacketHistory`に変更不能なパケットを蓄積し、UIは公開済みの参照と件数だけを読みます。参照の取得では行の走査、JSON化、ワーカーのロック待ちを行いません。Exportもボタンを押した時点の参照だけを渡し、行の取り出し・グループ化・CSV生成は`USB-PD-CSV`ワーカーで実行します。取得側の追加とExportの読み取りを同時に行っても、保存対象の内容は変わりません。重複した画面更新通知もキューに1件だけ残す構成です。
+
+入力ごとにパケットを最大256記録・10000件までメモリーに蓄積し、Decode画面の `Log: 件数 / 記録数` に表示します。上限到達時は `FULL` と表示します。256記録に達すると新しい記録IDを追加せず、10000件に達するとパケット追加を止めます。記録数だけが上限の場合、既存記録を別範囲で読み取った追加パケットは10000件まで保持できます。蓄積は一時ロードの解除・電源OFFで消えます。必要なデータは先にExportしてください。別のDecodeスロットでも同じ入力を選ぶと、その入力の蓄積を共有します。
+
+同じ記録IDの再読込では、SOP、復号状態、バイト列が一致し、開始時刻がサンプル周期2点以内の行を重複とみなします。異なる記録ID間は、同じバイト列でも別の行として残します。記録間で波形が重なる場合は重複が残り得ます。各`start_s`と`end_s`はその記録のトリガー基準であり、異なる記録間で直接比較できる共通時刻ではありません。`packet_index`も記録ごとに0から始まります。蓄積は取得順ですが、同一記録を異なる表示範囲で後から追加した行は時間順とは限りません。
+
+取得はポーリングで、見ていない取得記録や画面の範囲外のパケットは失われ得ます。無欠落・連続時間のロガーとしてCY4500-EPRと同等とは確認できていません。2026-11-29の実機試験ではSRCがPowerPi X240Cの接続状態で、10記録の86件を純正Saveから出力し、86件のCRCを独立に照合しました。実機CSVは`exports/`に保存しました。
+
+蓄積クラスの負荷試験は次のコマンドで実行できます。96MBのヒープで4入力をそれぞれ上限まで埋め、追加要求、公開参照の読み取り、CSV保存を同時に続けます。通常の`build.ps1`には、上限・重複排除・保存対象の固定・中断・書込み側のロックが読取りを妨げないことの確認も含めています。
+
+```powershell
+.\build.ps1
+java -Xmx96m -cp "build/classes;build/test-classes" PacketHistoryTest 120
+```
+
+実機検証用の`check-history-load.py`は、`setup`で純正OFFのスロットへ一時拡張を接続し、`watch --seconds 1200`でメニュー開閉・Format/Label操作・純正CSV保存・UI応答を監視します。取得条件は別途設定し、検証後に復元します。UI応答や画面更新が1秒以上遅れた場合は試験を失敗とし、一時拡張の解除を要求します。これらは本体のAPKや起動設定を変更しません。
+
+修正版の実機試験では20分19秒、256記録・1036件を蓄積した状態でメニュー操作19周・純正CSV保存5回を確認しました。UIへの確認要求225回の待ち時間は最大88ms、更新処理は最大244ms、更新通知の待ちは最大328msでした。CSV生成は別ワーカーで最大1106msかかりましたが、生成中にもUI応答を確認しています。保存した1036件は独立CRC32検算に一致しました。繰り返し保存したファイルは同じ1036件を含み、毎回新たな通信を1036件捕捉した意味ではありません。
+
+PCでは4入力×10000件・256記録を96MBで120秒、Androidの独立プロセスでは同条件で60秒、並行する読取り・追加・CSV生成を確認しています。Sparrow内に合成パケットを挿入した試験ではありません。本体の手動タッチもユーザーが確認し、解除後10秒を含めPID=2513 / start ticks=2790739が継続、新しいANR・tombstoneはなく、元APKと起動関連ファイルは不変でした。取得条件も保存値に戻しました。この20分間の確認は有限の検証であり、あらゆる負荷での無停止を保証するものではありません。
+
+[修正と負荷検証の結果](integration/sparrow26/history-load-result.json)、[ANRの元スタック](integration/sparrow26/evidence/history-load/original-anr-main-stack.txt)、[保存CSVと操作応答の照合結果](integration/sparrow26/evidence/history-load/history-load-verification.json)を保存しています。
+
+```powershell
+python integration/sparrow26/verify-history-load.py integration/sparrow26/evidence/history-load
+```
 
 ## 提供ファームウェアで確認した箇所
 

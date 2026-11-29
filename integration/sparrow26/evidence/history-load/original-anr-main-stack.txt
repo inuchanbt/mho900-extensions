@@ -1,0 +1,31 @@
+"main" prio=5 tid=1 Runnable
+  | group="main" sCount=0 dsCount=0 obj=0x75665000 self=0x77c8095a00
+  | sysTid=1193 nice=-10 cgrp=default sched=0/0 handle=0x77cc0cea98
+  | state=R schedstat=( 4763768792705 670375204483 12515130 ) utm=429614 stm=46761 core=4 HZ=100
+  | stack=0x7fc9dae000-0x7fc9db0000 stackSize=8MB
+  | held mutexes= "mutator lock"(shared held)
+  at java.lang.FloatingDecimal.readJavaFormatString(FloatingDecimal.java:1134)
+  at java.lang.Double.valueOf(Double.java:511)
+  at org.json.JSONTokener.readLiteral(JSONTokener.java:322)
+  at org.json.JSONTokener.nextValue(JSONTokener.java:111)
+  at org.json.JSONTokener.readObject(JSONTokener.java:384)
+  at org.json.JSONTokener.nextValue(JSONTokener.java:100)
+  at org.json.JSONTokener.readArray(JSONTokener.java:429)
+  at org.json.JSONTokener.nextValue(JSONTokener.java:103)
+  at org.json.JSONTokener.readObject(JSONTokener.java:384)
+  at org.json.JSONTokener.nextValue(JSONTokener.java:100)
+  at org.json.JSONObject.<init>(JSONObject.java:156)
+  at org.json.JSONObject.<init>(JSONObject.java:173)
+  at mho984.pd.RuntimeDecode.history(RuntimeDecode.java:49)
+  - locked <0x05b52eca> (a mho984.pd.RuntimeDecode)
+  at mho984.pd.RuntimeMenu.decodeStatus(RuntimeMenu.java:632)
+  at mho984.pd.RuntimeMenu.refreshDisplay(RuntimeMenu.java:646)
+  at mho984.pd.RuntimeMenu.lambda$new$2$mho984-pd-RuntimeMenu(RuntimeMenu.java:79)
+  at mho984.pd.RuntimeMenu$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+  at android.os.Handler.handleCallback(Handler.java:755)
+  at android.os.Handler.dispatchMessage(Handler.java:95)
+  at android.os.Looper.loop(Looper.java:154)
+  at android.app.ActivityThread.main(ActivityThread.java:6157)
+  at java.lang.reflect.Method.invoke!(Native method)
+  at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:912)
+  at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:802)

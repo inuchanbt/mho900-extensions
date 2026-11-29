@@ -74,7 +74,7 @@ final class RuntimeAnnotations extends View implements ViewTreeObserver.OnPreDra
             int channel=source.channel(i);JSONObject data=decoder.latest(channel);
             signature.append('/').append(source.enabled(i)).append('/').append(channel).append('/').append(ids==null?"":ids.optString(""+channel));
             signature.append('/').append(source.selection(i));
-            if(data!=null)signature.append('/').append(data.optString("sampleTimeStamp")).append('/').append(data.optString("timeStamp")).append('/').append(data.optJSONArray("frames"));
+            if(data!=null)signature.append('/').append(data.optString("sampleTimeStamp")).append('/').append(data.optString("timeStamp")).append('/').append(data.optLong("displayRevision"));
         }
         if(key.equals(signature.toString()))return;key=signature.toString();plot=nextPlot;
         WaveformTimeline axis=new WaveformTimeline(scale*1e-15,offset*1e-15,plot.width());

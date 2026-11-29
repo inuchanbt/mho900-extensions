@@ -219,6 +219,7 @@ rpc.exports = {
     cancelexport() { return invoke('cancelExport'); },
     capturereport() { return invoke('captureReport'); },
     status() { return Menu ? invoke('status') : {installed:false}; },
+    health() { return invoke('health'); },
     async cleanup() {
         if(pollTimer) {clearInterval(pollTimer);pollTimer=null;}
         if(pollWork) await pollWork;

@@ -46,35 +46,31 @@ final class RuntimeExport {
         manager=call(type("com.rigol.scope.utilities.PopupViewManager"),"getInstance");
         popup=(PopupWindow)call(manager,"get",type("com.rigol.scope.views.save.SavePopupView"));
     }
-    void begin(int slot,int channel,String format,JSONObject packetRecord,String recordState)throws Exception {
+    void beginHistory(int slot,int channel,String format,PacketHistory.Snapshot frozen)throws Exception {
         if(closed||busy)throw new IllegalStateException("Export is busy");
         initSave();
         if(popup.isShowing())throw new IllegalStateException("Close the Save dialog before exporting again");
         restoreParam();
-        if(packetRecord==null||packetRecord.getJSONArray("frames").length()==0)throw new IllegalStateException("No packet record to export");
-        final JSONObject frozen=new JSONObject(packetRecord.toString());
+        if(frozen==null||frozen.packets==0||frozen.channel!=channel)throw new IllegalStateException("No packet record to export");
         if(!directory.isDirectory()&&!directory.mkdir())throw new IOException("Cannot create CSV staging directory");
         final String prefix=String.format(Locale.US,"USBPD%d_%s_%03d",slot,new SimpleDateFormat("HHmmss",Locale.US).format(new Date()),++sequence);
         final File part=new File(directory,prefix+".part"),csv=new File(directory,prefix+".csv");
         if(part.exists()||csv.exists())throw new IOException("Export name already exists");
         scratch.add(part);scratch.add(csv);busy=true;
         report=new JSONObject().put("state","writing").put("slot",slot).put("channel",channel).put("format",format)
-                .put("recordId",frozen.getString("sampleTimeStamp")).put("recordState",recordState)
-                .put("rows",frozen.getJSONArray("frames").length()).put("stagingFile",csv.getPath());
+                .put("recordCount",frozen.records).put("historyFull",frozen.full)
+                .put("rows",frozen.packets).put("stagingFile",csv.getPath());
         worker=new Thread(()->{
             try {
-                List<PacketCsv.Row> rows=new ArrayList<>();JSONArray frames=frozen.getJSONArray("frames");
-                for(int i=0;i<frames.length();i++) {
-                    if(closed)throw new InterruptedIOException("Export cancelled");
-                    JSONObject f=frames.getJSONObject(i);rows.add(new PacketCsv.Row(f.getDouble("startSeconds"),f.getDouble("endSeconds"),
-                            f.getString("address"),f.getString("message"),f.getString("status"),f.getInt("header"),f.getString("wireHex")));
-                }
+                if(Looper.myLooper()==Looper.getMainLooper())throw new IllegalStateException("CSV traversal on UI thread");
+                long began=android.os.SystemClock.uptimeMillis();String writerThread=Thread.currentThread().getName();
                 try(Writer out=new BufferedWriter(new OutputStreamWriter(new FileOutputStream(part),StandardCharsets.UTF_8))) {
-                    out.write('\ufeff');PacketCsv.write(out,slot,channel,frozen.getString("sampleTimeStamp"),recordState,format,frozen.getDouble("intervalSeconds"),rows);
+                    out.write('\ufeff');frozen.writeCsv(out,slot,format,()->closed);
                 }
                 if(closed)throw new InterruptedIOException("Export cancelled");
                 if(!part.renameTo(csv))throw new IOException("Cannot finalize CSV");
                 final String sha=sha256(csv);
+                final long writerMillis=android.os.SystemClock.uptimeMillis()-began;
                 ui.post(()->{
                     if(closed)return;
                     try {
@@ -89,7 +85,8 @@ final class RuntimeExport {
                         Object kind=type("com.rigol.scope.cil.ServiceEnum$enFileType").getField("FILETYPE_CSV").get(null);
                         call(param,"setFileType",(Integer)field(kind,"value1"));call(param,"setPrefix",prefix);
                         call(manager,"show",popup.getClass());
-                        report=new JSONObject(report.toString()).put("state","save-dialog").put("sha256",sha).put("bytes",csv.length()).put("prefix",prefix);
+                        report=new JSONObject(report.toString()).put("state","save-dialog").put("sha256",sha).put("bytes",csv.length()).put("prefix",prefix)
+                                .put("writerThread",writerThread).put("writerMillis",writerMillis).put("snapshotAcquisition","immutable O(1) handle");
                         exports.put(new JSONObject(report.toString()));
                     }catch(Exception error){fail(error);}
                     finally {busy=false;changed.run();}

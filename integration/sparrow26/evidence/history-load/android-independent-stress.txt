@@ -1,0 +1,3 @@
+History caps, repeat/crop deduplication, 64-bit IDs, immutable exports, cancellation and lock-free reads passed
+
+{"stressSeconds":60,"channels":4,"packetsPerChannel":10000,"recordsPerChannel":256,"snapshotReads":13500416,"concurrentCsvExports":12,"fullCapacityAppendAttempts":251192,"max4096ReadBatchMillis":79.529924,"passed":true}

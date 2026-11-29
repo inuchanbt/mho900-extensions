@@ -1,0 +1,17 @@
+{
+  "label": "load-2",
+  "rows": 1036,
+  "records": 256,
+  "crcVerified": 1036,
+  "writerMillis": 1009,
+  "writerThread": "USB-PD-CSV",
+  "sha256": "207edac74b1c34687b58ca895955c9e2b7df10c5667e86e83a921cb934d55822",
+  "devicePath": "/data/UserData/USBPD1_182917_0020.csv",
+  "bytes": 240309,
+  "historyFull": true,
+  "frozenSnapshotStable": true,
+  "uiQueueWhileWriting": [
+    8,
+    22
+  ]
+}

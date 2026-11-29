@@ -13,6 +13,8 @@ final class RuntimeDecode {
     private final Runnable changed;
     private final Map<Integer, JSONObject> latest = new HashMap<>();
     private final Map<Integer, JSONObject> packets = new HashMap<>();
+    private final PacketHistory history=new PacketHistory();
+    private long displayRevision;
     private volatile int[] channels = new int[0];
     private volatile long revision;
     private volatile boolean closed;
@@ -29,7 +31,7 @@ final class RuntimeDecode {
         for (int c : next) if (c < 0 || c > 15) throw new IllegalArgumentException("D0-D15 required");
         if (Arrays.equals(channels, next)) return;
         channels = next; revision++; latest.clear(); packets.clear();
-        try { report = new JSONObject(report.toString()).put("active", next.length > 0); } catch (Exception error) { throw new IllegalStateException(error); }
+        try { report = copyReport().put("active", next.length > 0); } catch (Exception error) { throw new IllegalStateException(error); }
         if ((worker == null || !worker.isAlive()) && next.length > 0) {
             worker = new Thread(this::run, "USB-PD-decode"); worker.start();
         }
@@ -41,6 +43,22 @@ final class RuntimeDecode {
     }
     synchronized JSONObject latest(int channel) { return latest.get(channel); }
     synchronized JSONObject packets(int channel) { return packets.get(channel); }
+    PacketHistory.Snapshot history(int channel) {return history.snapshot(channel);}
+    private void remember(JSONObject record)throws Exception {
+        // Called by decode worker outside RuntimeDecode's short UI-facing lock.
+        if(android.os.Looper.myLooper()==android.os.Looper.getMainLooper())throw new IllegalStateException("History append on UI thread");
+        List<PacketCsv.Row> rows=new ArrayList<>();JSONArray frames=record.getJSONArray("frames");
+        for(int i=0;i<frames.length();i++){
+            JSONObject f=frames.getJSONObject(i);rows.add(new PacketCsv.Row(f.getDouble("startSeconds"),f.getDouble("endSeconds"),
+                    f.getString("address"),f.getString("message"),f.getString("status"),f.getInt("header"),f.getString("wireHex")));
+        }
+        history.append(record.getInt("channel"),record.getString("sampleTimeStamp"),record.getDouble("intervalSeconds"),rows);
+    }
+    private JSONObject copyReport()throws Exception {
+        // Reports and their published lane objects are immutable after publication.
+        JSONObject source=report,copy=new JSONObject();Iterator<String> keys=source.keys();
+        while(keys.hasNext()){String key=keys.next();copy.put(key,source.get(key));}return copy;
+    }
     JSONObject report() { return report; }
     void observe(String value) throws Exception { observed = new JSONObject(value); observedAt = android.os.SystemClock.uptimeMillis(); }
     JSONObject observed() { return observed; }
@@ -51,7 +69,7 @@ final class RuntimeDecode {
         if (worker != null) { worker.interrupt(); worker.join(5000); }
         if (worker != null && worker.isAlive()) throw new IllegalStateException("Decode worker still running");
         synchronized (this) { latest.clear(); packets.clear(); channels = new int[0]; }
-        report = new JSONObject(report.toString()).put("active", false).put("workerStopped", true);
+        report = copyReport().put("active", false).put("workerStopped", true);
     }
     private void run() {
         int records = 0, frames = 0, valid = 0, mismatches = 0;
@@ -73,6 +91,9 @@ final class RuntimeDecode {
                 JSONArray lanes = value.optJSONArray("lanes");
                 if (lanes != null) for (int i = 0; i < lanes.length(); i++) {
                     JSONObject decoded = decode(lanes.getJSONObject(i));
+                    if(generation!=revision||closed)break;
+                    remember(decoded);
+                    decoded.put("displayRevision",++displayRevision);
                     synchronized (this) {
                         if (generation != revision || closed) break;
                         latest.put(decoded.getInt("channel"), decoded);

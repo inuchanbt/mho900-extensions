@@ -34,6 +34,7 @@ import java.util.Map;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Ordinary Android listeners own the UI lifetime. No callback enters Frida. */
 public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
@@ -69,15 +70,18 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
     private boolean observing;
     private ViewTreeObserver observedTree;
     private boolean attachListener;
+    private final Handler ui=new Handler(Looper.getMainLooper());
+    private final AtomicBoolean refreshPending=new AtomicBoolean();
+    private final Runnable refreshTask=this::refreshFromWorker;
+    private volatile long refreshEnqueuedAt;
+    private long refreshCount,maxRefreshMillis,maxRefreshQueueMillis;
 
     private RuntimeMenu(String token, boolean decoderOnly, String cacheDir) throws Exception {
         this.token = token;
         capture = new RuntimeCapture(token, () -> new Handler(Looper.getMainLooper()).post(() -> {
             if (active) for (Panel panel : panels.values()) panel.refresh();
         }));
-        decoder = new RuntimeDecode(() -> new Handler(Looper.getMainLooper()).post(() -> {
-            if (active) { for (Panel panel : panels.values()) panel.refresh(); refreshDisplay(); }
-        }));
+        decoder = new RuntimeDecode(this::requestRefresh);
         selfTest = RuntimeExtension.selfTest();
         Object manager = call(type("com.rigol.scope.utilities.PopupViewManager"), "getInstance");
         popup = (PopupWindow) call(manager, "get", type("com.rigol.scope.views.decode.DecodeNewPopupView"));
@@ -173,6 +177,35 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
 
     public static String status() throws Exception {
         return main(() -> current == null ? json("installed", false).toString() : current.snapshot().toString());
+    }
+    /** Small UI round trip for load monitoring; never traverses packet history. */
+    public static String health()throws Exception {
+        long sent=android.os.SystemClock.uptimeMillis();
+        return main(()->{
+            RuntimeMenu menu=require();JSONArray logs=new JSONArray();
+            for(int i=0;i<4;i++){
+                PacketHistory.Snapshot h=menu.decoder.history(menu.settings[i].source);
+                logs.put(json("slot",i+1,"channel",h.channel,"packets",h.packets,"records",h.records,"full",h.full));
+            }
+            return json("pid",android.os.Process.myPid(),"uiQueueMillis",android.os.SystemClock.uptimeMillis()-sent,
+                    "refreshCount",menu.refreshCount,"maxRefreshMillis",menu.maxRefreshMillis,"maxRefreshQueueMillis",menu.maxRefreshQueueMillis,
+                    "logs",logs,"errors",new JSONArray(menu.errors),"decodeError",menu.decoder.report().optString("error"),"export",menu.exporter.snapshot()).toString();
+        });
+    }
+    private void requestRefresh() {
+        if(refreshPending.compareAndSet(false,true)){
+            refreshEnqueuedAt=android.os.SystemClock.uptimeMillis();ui.post(refreshTask);
+        }
+    }
+    private void refreshFromWorker() {
+        long began=android.os.SystemClock.uptimeMillis();
+        try {
+            maxRefreshQueueMillis=Math.max(maxRefreshQueueMillis,began-refreshEnqueuedAt);
+            if(active){for(Panel panel:panels.values())panel.refresh();refreshDisplay();}
+        }finally {
+            maxRefreshMillis=Math.max(maxRefreshMillis,android.os.SystemClock.uptimeMillis()-began);refreshCount++;
+            refreshPending.set(false);
+        }
     }
 
     public static String cleanup() throws Exception {
@@ -514,6 +547,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
                 if (data != null) detail += String.format(Locale.US, "\nD%d   %.3f MSa/s   %,d samples   %,d edges\nRecord %s  |  %s", state.source,
                         1e-6 / data.optDouble("intervalSeconds"), data.optInt("samples"), data.optInt("edges"), data.optString("sampleTimeStamp"), report.optBoolean("running") ? "RUN" : "STOP");
                 if (report.has("error")) detail += "\n" + report.optString("error");
+                PacketHistory.Snapshot h=decoder.history(state.source);detail += "\nLog: "+h.packets+" packets / "+h.records+" records"+(h.full?" (FULL)":"");
                 setText(result, detail);
                 syncSwitch("decodeOnOffValue", state.on);
                 syncSwitch("decodeLabelValue", state.label);
@@ -554,15 +588,13 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
         AddedChoice(List<Object> list, Object item) { this.list = list; this.item = item; }
     }
     private boolean exportAvailable(int slot) {
-        Slot s=settings[slot-1];JSONObject data=decoder.packets(s.source);
-        return active && extension.isSelected(slot) && s.on && s.table && !exporter.busy()
-                && data!=null && data.optJSONArray("frames")!=null && data.optJSONArray("frames").length()>0;
+        try {Slot s=settings[slot-1];return active && extension.isSelected(slot) && s.on && s.table && !exporter.busy()
+                && decoder.history(s.source).packets>0;}catch(Exception error){record(error);return false;}
     }
     private void exportPackets(int slot)throws Exception {
         if(!exportAvailable(slot))return;
-        Slot s=settings[slot-1];JSONObject record=decoder.packets(s.source),ids=decoder.observed().optJSONObject("records");
-        String state=decoder.observationAge()>500 || ids==null?"unconfirmed":record.getString("sampleTimeStamp").equals(ids.optString(""+s.source))?"current":"held";
-        popup.dismiss();exporter.begin(slot,s.source,s.format,record,state);
+        Slot s=settings[slot-1];PacketHistory.Snapshot history=decoder.history(s.source);
+        popup.dismiss();exporter.beginHistory(slot,s.source,s.format,history);
     }
     private String jumpUnavailable(int slot) {
         try {
@@ -629,11 +661,13 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
         JSONArray saved=retained==null?null:retained.optJSONArray("frames");
         int savedCount=saved==null?0:saved.length();
         boolean same=latest!=null && retained!=null && latest.optString("sampleTimeStamp").equals(retained.optString("sampleTimeStamp"));
+        String accumulated="";
+        if(!separator.equals("\n")){PacketHistory.Snapshot h=decoder.history(channel);accumulated=separator+"Log: "+h.packets+" / "+h.records+" records"+(h.full?" FULL":"");}
         if(savedCount>0 && (error || !same || savedCount>count))
             return current+separator+(same?"Record retains ":"Last ")+savedCount+" packets"+(same?"":" retained")
-                    +"; "+retained.optInt("validFrames")+" CRC OK";
-        if(normal && count==0 && savedCount==0)return current+separator+"No packets captured yet";
-        return current;
+                    +"; "+retained.optInt("validFrames")+" CRC OK"+accumulated;
+        if(normal && count==0 && savedCount==0)return current+separator+"No packets captured yet"+accumulated;
+        return current+accumulated;
     }
     private void refreshDisplay() {
         if (busDisplay == null) return;
@@ -643,7 +677,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
                 Slot s = settings[i]; key.append(extension.isSelected(i + 1)).append(s.on).append(s.label).append(s.table).append(s.source).append(s.format);
                 JSONObject latest = decoder.latest(s.source), packets = decoder.packets(s.source);
                 key.append(decodeStatus(s.source, " | "));
-                if (packets != null) key.append(packets.optString("sampleTimeStamp")).append(packets.optJSONArray("frames"))
+                if (packets != null) key.append(packets.optString("sampleTimeStamp")).append(packets.optLong("displayRevision"))
                         .append(latest==null || !latest.optString("sampleTimeStamp").equals(packets.optString("sampleTimeStamp")));
                 key.append(selectedPackets[i]).append(jumpUnavailable(i+1));
             }
@@ -708,6 +742,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
     }
     private void close() throws Exception {
         active = false;
+        ui.removeCallbacks(refreshTask);refreshPending.set(false);
         exporter.close();
         tableRows.clear();jumpButtons.clear();eventScroll=null;
         java.util.Arrays.fill(selectedPackets,null);

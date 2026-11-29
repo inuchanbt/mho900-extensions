@@ -15,6 +15,12 @@ public final class PacketCsvTest {
         check(PacketCsv.formatBytes("00ff","Dec").equals("0 255"));
         check(PacketCsv.formatBytes("00ff","Bin").equals("00000000 11111111"));
         check(PacketCsv.formatBytes("001f207e7f","ASCII").equals(".. ~."));
+        StringWriter multi=new StringWriter();PacketCsv.header(multi);
+        PacketCsv.append(multi,1,1,"101","accumulated","Hex",2e-7,rows.subList(0,2));
+        PacketCsv.append(multi,1,1,"102","accumulated","Hex",2e-7,rows.subList(2,4));
+        String[] lines=multi.toString().split("\r\n");check(lines.length==5);
+        check(lines[1].contains("\"101\",\"accumulated\",\"0\""));
+        check(lines[3].contains("\"102\",\"accumulated\",\"0\""));
         try {PacketCsv.formatBytes("123","Hex");throw new AssertionError();}catch(IllegalArgumentException expected){}
         System.out.println("CSV quoting, signed time, 64-bit IDs, all rows and four data formats passed");
     }
