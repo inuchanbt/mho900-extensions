@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "snapshotCount": 10,
+  "coordinateTolerancePixels": 0.001,
+  "zoomPanAndClipping": true,
+  "nativeLabelAndBusSwitches": true,
+  "runWaitAnnotations": true,
+  "staleAnnotationsClearedOnNewRecord": true,
+  "eventTableRetainsSeparatePacketRecord": true,
+  "hostReplayAndIndependentCrc32": true,
+  "replayedViews": [
+    {
+      "channel": 1,
+      "recordId": "26155324180620",
+      "samples": 1000000,
+      "intervalSeconds": 1e-08,
+      "originSeconds": -0.0015,
+      "frames": 6,
+      "crcValidFrames": 6,
+      "file": "capture-1.bin",
+      "sha256": "17d18f000fe228f4c4caeda7978062e3ce1b07ee34d7f99a44619b6a32682384"
+    },
+    {
+      "channel": 1,
+      "recordId": "26193235533216",
+      "samples": 1000000,
+      "intervalSeconds": 2e-09,
+      "originSeconds": -0.0002,
+      "frames": 2,
+      "crcValidFrames": 2,
+      "file": "capture-4.bin",
+      "sha256": "51dde266fcebcdeb0516e9ec69a515f986b2ae6f6257a56053341091a5b8231d"
+    },
+    {
+      "channel": 1,
+      "recordId": "26193235533216",
+      "samples": 1000000,
+      "intervalSeconds": 2e-09,
+      "originSeconds": 0.002,
+      "frames": 2,
+      "crcValidFrames": 2,
+      "file": "capture-5.bin",
+      "sha256": "b634cf86569250c1b504ceef44e48fc06028d47c45f676908d837a8dce8d6c9c"
+    },
+    {
+      "channel": 1,
+      "recordId": "26193235533216",
+      "samples": 1000000,
+      "intervalSeconds": 1e-08,
+      "originSeconds": -0.0015,
+      "frames": 6,
+      "crcValidFrames": 6,
+      "file": "capture-6.bin",
+      "sha256": "17d18f000fe228f4c4caeda7978062e3ce1b07ee34d7f99a44619b6a32682384"
+    }
+  ],
+  "sameSparrowProcess": true,
+  "apkAndBootFilesUnchanged": true,
+  "annotationsRemoved": true,
+  "workerStopped": true,
+  "temporaryDirectoryRemoved": true,
+  "noRemainingFridaMaps": true,
+  "noNewTombstones": true,
+  "noAcquisitionWritesByDecoder": true
+}

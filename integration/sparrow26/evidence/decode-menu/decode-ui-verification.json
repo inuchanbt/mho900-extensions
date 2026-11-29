@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "nativeControls": true,
+  "formats": [
+    "Hex",
+    "Dec",
+    "Bin",
+    "ASCII"
+  ],
+  "twoSlots": true,
+  "nativeBusReturnStopsSlot": true,
+  "popupClosedDisplay": true,
+  "activeDetach": true,
+  "noAcquisitionWrites": true,
+  "sameSparrowProcess": true,
+  "apkAndBootFilesUnchanged": true,
+  "packetRecords": [
+    {
+      "channel": 1,
+      "recordId": "15237502956305",
+      "frames": 33,
+      "crcValidFrames": 33,
+      "file": "capture-1.bin",
+      "sha256": "466ed0d6c8fe29f2076ee26f00ac3ec0901e92f13a7bf70433f5bb07c22e1429"
+    }
+  ],
+  "hostReplayAndIndependentCrc32": true
+}

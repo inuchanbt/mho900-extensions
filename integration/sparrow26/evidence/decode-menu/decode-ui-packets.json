@@ -1,0 +1,467 @@
+{
+  "installed": true,
+  "pid": 1193,
+  "selfTest": "GoodCRC header=0x0241 CRC=OK frames=1 source=synthetic",
+  "slots": [
+    {
+      "slot": 1,
+      "selected": true,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": true,
+      "source": 1,
+      "format": "Hex",
+      "label": true,
+      "eventTable": true
+    },
+    {
+      "slot": 2,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": false,
+      "source": 0,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    },
+    {
+      "slot": 3,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": false,
+      "source": 0,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    },
+    {
+      "slot": 4,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": false,
+      "source": 1,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    }
+  ],
+  "views": [
+    {
+      "text": "Decode1  USB PD  D1  |  No USB PD packets in this record",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        310,
+        905,
+        24
+      ]
+    },
+    {
+      "text": "Decode1  USB PD  D1  |  Packet record 15237502956305 (held)\nTime (trigger-relative)  SOP    Message          CRC   Data (Hex)\n    +207.400 us  SOP'   Vendor_Defined   OK    8F 10 01 A8 00 FF 1C 14 11 7C\n    +855.800 us  SOP'   GoodCRC          OK    81 01 63 8B 46 14\n   +1384.600 us  SOP'   Vendor_Defined   OK    8F 51 41 A8 00 FF C2 20 60 1C 00 00 00 00 10 03 14 0A 43 26 0A 46 FC 08 83 76\n   +2543.800 us  SOP'   GoodCRC          OK    81 00 F5 BB 41 63\n   +3764.200 us  SOP    Source_Capabilities OK    A1 51 2C 91 91 0A 2C D1 12 00 2C B1 14 00 F4 41 16 00 F4 B1 04 E4 98 FD 7F 33\n   +5006.200 us  SOP    GoodCRC          OK    81 00 F5 BB 41 63\n  +10600.600 us  SOP    Request          OK    82 10 2C B1 44 10 36 9D 80 25\n  +11271.400 us  SOP    GoodCRC          OK    A1 01 C1 AF C2 81\n  +12663.800 us  SOP    Accept           OK    A3 03 6F AC FA 5D\n  +13247.600 us  SOP    GoodCRC          OK    81 02 D9 DA 4F 8D\n  +44340.200 us  SOP    PS_RDY           OK    A6 05 1F FD EE C9\n  +44924.200 us  SOP    GoodCRC          OK    81 04 EC 7F 2C 64\n  +51465.000 us  SOP    EPR_Mode         OK    8A 12 00 00 00 01 69 62 CE 63\n  +52136.200 us  SOP    GoodCRC          OK    A1 03 ED CE CC 6F\n  +53505.000 us  SOP    EPR_Mode         OK    AA 17 00 00 00 02 95 B9 8B 35\n  +54220.600 us  SOP    GoodCRC          OK    81 06 C0 1E 22 8A\n +106460.000 us  SOP'   Soft_Reset       OK    8D 00 F9 F4 F4 CF\n +106977.000 us  SOP'   GoodCRC          OK    81 01 63 8B 46 14\n +107505.800 us  SOP'   Accept           OK    83 01 E1 E9 70 26\n +108022.600 us  SOP'   GoodCRC          OK    81 00 F5 BB 41 63\n +109328.800 us  SOP'   Vendor_Defined   OK    8F 12 01 A8 00 FF 7C 47 D1 06\n +109977.400 us  SOP'   GoodCRC          OK    81 03 4F EA 48 FA\n +110506.000 us  SOP'   Vendor_Defined   OK    8F 53 41 A8 00 FF C2 20 60 1C 00 00 00 00 10 03 14 0A 43 26 0A 46 81 09 47 92\n +111665.200 us  SOP'   GoodCRC          OK    81 02 D9 DA 4F 8D\n +112719.000 us  SOP    EPR_Mode         OK    AA 19 00 00 00 03 62 37 BC FD\n +113434.200 us  SOP    GoodCRC          OK    81 08 C7 33 9A 6D\n +132357.000 us  SOP    EPR_Source_Capabilities OK    B1 FB 2C 80 2C 91 91 0A 2C D1 12 00 2C B1 14 00 F4 41 16 00 F4 B1 04 E4 00 00 00 00 00 00 30 10 F0 E5\n +133861.800 us  SOP    GoodCRC          OK    81 0A EB 52 94 83\n +139150.000 us  SOP    EPR_Source_Capabilities OK    91 94 00 8C 00 00 71 07 51 AB\n +139820.600 us  SOP    GoodCRC          OK    A1 05 D8 6B AF 86\n +140992.600 us  SOP    EPR_Source_Capabilities OK    B1 DD 2C 88 00 00 F4 C1 18 00 F4 41 1B 00 F4 01 1F 00 F0 96 C0 D7 66 42 3F 9D\n +142234.200 us  SOP    GoodCRC          OK    81 0C DE F7 F7 6A\n +149146.200 us  SOP    EPR_Request      OK    89 26 2C B1 44 10 2C 91 91 0A 65 CD 39 4A\n",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        334,
+        905,
+        150
+      ]
+    }
+  ],
+  "errors": [],
+  "javaMethodHooks": 0,
+  "listeners": 6,
+  "observer": false,
+  "capturePhase": "",
+  "captureBusy": false,
+  "captureReport": {},
+  "decodeReport": {
+    "mode": "decode",
+    "active": true,
+    "running": true,
+    "records": 114,
+    "observedFrames": 33,
+    "observedCrcValidFrames": 33,
+    "mismatchedSnapshots": 0,
+    "controlCommands": [],
+    "channels": [
+      {
+        "channel": 1,
+        "rc": 0,
+        "samples": 1000000,
+        "start": 0,
+        "bytesPerSample": 2,
+        "hardwareSampleRate": "50000000",
+        "timeUnitSeconds": 1e-15,
+        "intervalSeconds": 2.0000000000000002e-07,
+        "originSeconds": -0.05,
+        "timeStamp": "145379",
+        "sampleTimeStamp": "15246030177344",
+        "flat": 1,
+        "zeros": 0,
+        "ones": 1000000,
+        "edges": 0,
+        "frames": [],
+        "validFrames": 0,
+        "status": "No USB PD packets in this record"
+      }
+    ],
+    "packetRecords": [
+      {
+        "channel": 1,
+        "rc": 0,
+        "samples": 1000000,
+        "start": 0,
+        "bytesPerSample": 2,
+        "hardwareSampleRate": "50000000",
+        "timeUnitSeconds": 1e-15,
+        "intervalSeconds": 2.0000000000000002e-07,
+        "originSeconds": -0.05,
+        "timeStamp": "145376",
+        "sampleTimeStamp": "15237502956305",
+        "zeros": 60110,
+        "ones": 939890,
+        "edges": 10061,
+        "frames": [
+          {
+            "channel": 1,
+            "startSeconds": 0.00020739999999999648,
+            "endSeconds": 0.0006185999999999969,
+            "address": "SOP'",
+            "message": "Vendor_Defined",
+            "status": "OK",
+            "header": 4239,
+            "wireHex": "8f1001a800ff1c14117c"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.0008557999999999968,
+            "endSeconds": 0.0011271999999999949,
+            "address": "SOP'",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 385,
+            "wireHex": "8101638b4614"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.0013845999999999997,
+            "endSeconds": 0.0022939999999999974,
+            "address": "SOP'",
+            "message": "Vendor_Defined",
+            "status": "OK",
+            "header": 20879,
+            "wireHex": "8f5141a800ffc220601c000000001003140a43260a46fc088376"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.002543799999999999,
+            "endSeconds": 0.0028233999999999967,
+            "address": "SOP'",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 129,
+            "wireHex": "8100f5bb4163"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.0037641999999999953,
+            "endSeconds": 0.004702199999999997,
+            "address": "SOP",
+            "message": "Source_Capabilities",
+            "status": "OK",
+            "header": 20897,
+            "wireHex": "a1512c91910a2cd112002cb11400f4411600f4b104e498fd7f33"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.005006199999999995,
+            "endSeconds": 0.0052925999999999945,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 129,
+            "wireHex": "8100f5bb4163"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.010600599999999995,
+            "endSeconds": 0.011021799999999998,
+            "address": "SOP",
+            "message": "Request",
+            "status": "OK",
+            "header": 4226,
+            "wireHex": "82102cb14410369d8025"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.011271399999999994,
+            "endSeconds": 0.011551199999999998,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 417,
+            "wireHex": "a101c1afc281"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.012663800000000003,
+            "endSeconds": 0.012943399999999994,
+            "address": "SOP",
+            "message": "Accept",
+            "status": "OK",
+            "header": 931,
+            "wireHex": "a3036facfa5d"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.013247599999999998,
+            "endSeconds": 0.013533799999999999,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 641,
+            "wireHex": "8102d9da4f8d"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.044340199999999996,
+            "endSeconds": 0.0446202,
+            "address": "SOP",
+            "message": "PS_RDY",
+            "status": "OK",
+            "header": 1446,
+            "wireHex": "a6051ffdeec9"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.0449242,
+            "endSeconds": 0.0452104,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 1153,
+            "wireHex": "8104ec7f2c64"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.051465,
+            "endSeconds": 0.05188619999999999,
+            "address": "SOP",
+            "message": "EPR_Mode",
+            "status": "OK",
+            "header": 4746,
+            "wireHex": "8a12000000016962ce63"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.052136199999999994,
+            "endSeconds": 0.0524158,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 929,
+            "wireHex": "a103edcecc6f"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.053505,
+            "endSeconds": 0.053916599999999995,
+            "address": "SOP",
+            "message": "EPR_Mode",
+            "status": "OK",
+            "header": 6058,
+            "wireHex": "aa170000000295b98b35"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.054220599999999994,
+            "endSeconds": 0.0545066,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 1665,
+            "wireHex": "8106c01e228a"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.10645999999999999,
+            "endSeconds": 0.1067396,
+            "address": "SOP'",
+            "message": "Soft_Reset",
+            "status": "OK",
+            "header": 141,
+            "wireHex": "8d00f9f4f4cf"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.106977,
+            "endSeconds": 0.1072482,
+            "address": "SOP'",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 385,
+            "wireHex": "8101638b4614"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.1075058,
+            "endSeconds": 0.107777,
+            "address": "SOP'",
+            "message": "Accept",
+            "status": "OK",
+            "header": 387,
+            "wireHex": "8301e1e97026"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.10802260000000001,
+            "endSeconds": 0.1083022,
+            "address": "SOP'",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 129,
+            "wireHex": "8100f5bb4163"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.10932879999999999,
+            "endSeconds": 0.1097402,
+            "address": "SOP'",
+            "message": "Vendor_Defined",
+            "status": "OK",
+            "header": 4751,
+            "wireHex": "8f1201a800ff7c47d106"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.10997739999999999,
+            "endSeconds": 0.11024859999999999,
+            "address": "SOP'",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 897,
+            "wireHex": "81034fea48fa"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.11050600000000001,
+            "endSeconds": 0.11141539999999998,
+            "address": "SOP'",
+            "message": "Vendor_Defined",
+            "status": "OK",
+            "header": 21391,
+            "wireHex": "8f5341a800ffc220601c000000001003140a43260a4681094792"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.1116652,
+            "endSeconds": 0.1119448,
+            "address": "SOP'",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 641,
+            "wireHex": "8102d9da4f8d"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.112719,
+            "endSeconds": 0.1131302,
+            "address": "SOP",
+            "message": "EPR_Mode",
+            "status": "OK",
+            "header": 6570,
+            "wireHex": "aa19000000036237bcfd"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.1134342,
+            "endSeconds": 0.11372059999999999,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 2177,
+            "wireHex": "8108c7339a6d"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.132357,
+            "endSeconds": 0.1335576,
+            "address": "SOP",
+            "message": "EPR_Source_Capabilities",
+            "status": "OK",
+            "header": 64433,
+            "wireHex": "b1fb2c802c91910a2cd112002cb11400f4411600f4b104e40000000000003010f0e5"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.13386179999999998,
+            "endSeconds": 0.1341482,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 2689,
+            "wireHex": "810aeb529483"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.13915,
+            "endSeconds": 0.1395712,
+            "address": "SOP",
+            "message": "EPR_Source_Capabilities",
+            "status": "OK",
+            "header": 38033,
+            "wireHex": "9194008c0000710751ab"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.13982060000000002,
+            "endSeconds": 0.1401002,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 1441,
+            "wireHex": "a105d86baf86"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.14099260000000002,
+            "endSeconds": 0.1419302,
+            "address": "SOP",
+            "message": "EPR_Source_Capabilities",
+            "status": "OK",
+            "header": 56753,
+            "wireHex": "b1dd2c880000f4c11800f4411b00f4011f00f096c0d766423f9d"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.14223419999999998,
+            "endSeconds": 0.1425206,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 3201,
+            "wireHex": "810cdef7f76a"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.1491462,
+            "endSeconds": 0.1497022,
+            "address": "SOP",
+            "message": "EPR_Request",
+            "status": "OK",
+            "header": 9865,
+            "wireHex": "89262cb144102c91910a65cd394a"
+          }
+        ],
+        "validFrames": 33,
+        "status": "33 packets / 33 CRC OK"
+      }
+    ]
+  },
+  "busDisplayVisible": true
+}

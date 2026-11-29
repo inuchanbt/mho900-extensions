@@ -1,0 +1,140 @@
+package mho984.pd;
+
+import android.util.Base64;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.nio.ByteBuffer;
+import java.util.*;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+
+/** Decode the user's current records. This worker never writes acquisition settings. */
+final class RuntimeDecode {
+    private final Runnable changed;
+    private final Map<Integer, JSONObject> latest = new HashMap<>();
+    private final Map<Integer, JSONObject> packets = new HashMap<>();
+    private volatile int[] channels = new int[0];
+    private volatile long revision;
+    private volatile boolean closed;
+    private volatile String phase = "", response;
+    private volatile CountDownLatch pending;
+    private volatile JSONObject report = new JSONObject();
+    private volatile JSONObject observed = new JSONObject();
+    private volatile long observedAt;
+    private Thread worker;
+
+    RuntimeDecode(Runnable changed) { this.changed = changed; }
+    synchronized void channels(int[] values) {
+        int[] next = values.clone(); Arrays.sort(next);
+        for (int c : next) if (c < 0 || c > 15) throw new IllegalArgumentException("D0-D15 required");
+        if (Arrays.equals(channels, next)) return;
+        channels = next; revision++; latest.clear(); packets.clear();
+        try { report = new JSONObject(report.toString()).put("active", next.length > 0); } catch (Exception error) { throw new IllegalStateException(error); }
+        if ((worker == null || !worker.isAlive()) && next.length > 0) {
+            worker = new Thread(this::run, "USB-PD-decode"); worker.start();
+        }
+    }
+    String phase() { return phase; }
+    synchronized void accept(String value) {
+        if (pending == null || phase.isEmpty()) return;
+        response = value; phase = ""; pending.countDown();
+    }
+    synchronized JSONObject latest(int channel) { return latest.get(channel); }
+    synchronized JSONObject packets(int channel) { return packets.get(channel); }
+    JSONObject report() { return report; }
+    void observe(String value) throws Exception { observed = new JSONObject(value); observedAt = android.os.SystemClock.uptimeMillis(); }
+    JSONObject observed() { return observed; }
+    long observationAge() { return android.os.SystemClock.uptimeMillis() - observedAt; }
+    void shutdown() throws Exception {
+        closed = true; phase = "";
+        CountDownLatch latch = pending; if (latch != null) latch.countDown();
+        if (worker != null) { worker.interrupt(); worker.join(5000); }
+        if (worker != null && worker.isAlive()) throw new IllegalStateException("Decode worker still running");
+        synchronized (this) { latest.clear(); packets.clear(); channels = new int[0]; }
+        report = new JSONObject(report.toString()).put("active", false).put("workerStopped", true);
+    }
+    private void run() {
+        int records = 0, frames = 0, valid = 0, mismatches = 0;
+        try {
+            while (!closed) {
+                int[] wanted; long generation;
+                synchronized (this) { wanted = channels.clone(); generation = revision; }
+                if (wanted.length == 0) { Thread.sleep(150); continue; }
+                StringBuilder request = new StringBuilder("DECODE:").append(generation).append(":");
+                for (int i = 0; i < wanted.length; i++) { if (i > 0) request.append(','); request.append(wanted[i]); }
+                CountDownLatch latch = new CountDownLatch(1);
+                synchronized (this) { response = null; pending = latch; phase = request.toString(); }
+                if (!latch.await(10, TimeUnit.SECONDS)) throw new IllegalStateException("Native decode snapshot timed out");
+                if (closed) break;
+                JSONObject value = new JSONObject(response);
+                if (generation != revision) continue;
+                if (value.has("error")) throw new IllegalStateException(value.getString("error"));
+                if (value.optBoolean("mismatch")) mismatches++;
+                JSONArray lanes = value.optJSONArray("lanes");
+                if (lanes != null) for (int i = 0; i < lanes.length(); i++) {
+                    JSONObject decoded = decode(lanes.getJSONObject(i));
+                    synchronized (this) {
+                        if (generation != revision || closed) break;
+                        latest.put(decoded.getInt("channel"), decoded);
+                        if (decoded.getJSONArray("frames").length() > 0) packets.put(decoded.getInt("channel"), decoded);
+                    }
+                    records++; frames += decoded.getJSONArray("frames").length(); valid += decoded.getInt("validFrames");
+                }
+                JSONObject next = new JSONObject();
+                next.put("mode", "decode"); next.put("active", wanted.length > 0);
+                next.put("running", value.optBoolean("runningAfter")); next.put("records", records);
+                next.put("observedFrames", frames); next.put("observedCrcValidFrames", valid);
+                next.put("mismatchedSnapshots", mismatches); next.put("controlCommands", new JSONArray());
+                next.put("channels", new JSONArray());
+                next.put("packetRecords", new JSONArray());
+                synchronized (this) { for (int c : wanted) if (latest.containsKey(c)) next.getJSONArray("channels").put(latest.get(c)); }
+                synchronized (this) { for (int c : wanted) if (packets.containsKey(c)) next.getJSONArray("packetRecords").put(packets.get(c)); }
+                if (generation == revision) { report = next; changed.run(); }
+                Thread.sleep(250);
+            }
+        } catch (InterruptedException ignored) {
+        } catch (Exception error) {
+            try { report = new JSONObject().put("error", error.toString()).put("controlCommands", new JSONArray()); }
+            catch (Exception ignored) { }
+            if (!closed) changed.run();
+        } finally { phase = ""; pending = null; }
+    }
+    private static JSONObject decode(JSONObject lane) throws Exception {
+        int channel = lane.getInt("channel"), count = lane.getInt("samples");
+        double interval = lane.getDouble("intervalSeconds"), origin = lane.getDouble("originSeconds");
+        String encoded = lane.optString("packed"); lane.remove("packed");
+        JSONArray frames = new JSONArray(); int valid = 0;
+        lane.put("frames", frames); lane.put("validFrames", 0);
+        if (count == 0) { lane.put("status", "No LA record — enable the input in Logic"); return lane; }
+        if (!(interval > 0) || !Double.isFinite(interval) || !Double.isFinite(origin) || 1 / interval < 3000000) {
+            lane.put("status", "Sample rate too low — use at least 3 MSa/s"); return lane;
+        }
+        if (lane.has("flat")) {
+            int level = lane.getInt("flat");
+            if ((level != 0 && level != 1) || lane.getInt("edges") != 0
+                    || lane.getInt("zeros") != (level == 0 ? count : 0) || lane.getInt("ones") != (level == 1 ? count : 0))
+                throw new IllegalArgumentException("Invalid constant record");
+        } else {
+            byte[] bits = Base64.decode(encoded, Base64.DEFAULT);
+            if (count < 0 || count > 5000000 || bits.length != (count + 7) / 8) throw new IllegalArgumentException("Invalid record length");
+            List<UsbPdBus.Packet> packets = new ArrayList<>();
+            DigitalBus.Input input = new DigitalBus.Input(1, channel, 0, 1 / interval, 0, origin);
+            try (DigitalBus.Capture capture = new UsbPdBus().open(input, event -> packets.add((UsbPdBus.Packet) event))) {
+                capture.acceptChannelBits(channel, ByteBuffer.wrap(bits), 0, count, 0);
+            }
+            for (UsbPdBus.Packet packet : packets) {
+                UsbPdDecoder.Frame f = packet.frame;
+                if (f.status == UsbPdDecoder.Status.OK) valid++;
+                JSONObject row = new JSONObject(); row.put("channel", channel);
+                row.put("startSeconds", input.secondsAt(f.startSample)); row.put("endSeconds", input.secondsAt(f.endSample));
+                row.put("address", f.address.label); row.put("message", f.messageName());
+                row.put("status", f.status.name()); row.put("header", f.header());
+                StringBuilder wire = new StringBuilder(); for (byte b : f.wireBytes) wire.append(String.format(Locale.US, "%02x", b & 255));
+                row.put("wireHex", wire.toString()); frames.put(row);
+            }
+        }
+        lane.put("validFrames", valid);
+        lane.put("status", frames.length() == 0 ? "No USB PD packets in this record" : frames.length() + " packets / " + valid + " CRC OK");
+        return lane;
+    }
+}

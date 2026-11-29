@@ -36,10 +36,63 @@ const sampleStamp=fn('_ZN9CScopeWfm18getSampleTimeStampEv','uint64',['pointer'])
 const running=fn('_Z14API_GetRunningv','bool',[]);
 const compareBytes=new NativeFunction(Module.getExportByName('libc.so','memcmp'),'int',['pointer','pointer','ulong']);
 const clearBytes=new NativeFunction(Module.getExportByName('libc.so','memset'),'pointer',['pointer','int','ulong']);
+// Pure packing of caller-owned trace copies; no hooks or callbacks into vendor code.
+const packingModule=new CModule(`
+int pack16(const unsigned short *s, unsigned int n, unsigned char *bits, char *out, unsigned int *counts) {
+ const char alphabet[]="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+ unsigned int bytes=(n+7)/8,i,j=0;counts[0]=counts[1]=counts[2]=0;
+ for(i=0;i<bytes;i++)bits[i]=0;
+ for(i=0;i<n;i++) {
+  if(s[i]>1)return -1;
+  counts[s[i]]++;if(i && s[i]!=s[i-1])counts[2]++;
+  if(s[i])bits[i/8]|=1<<(7-(i%8));
+ }
+ for(i=0;i<bytes;i+=3) {
+  unsigned int a=bits[i],b=i+1<bytes?bits[i+1]:0,c=i+2<bytes?bits[i+2]:0;
+  out[j++]=alphabet[a>>2];out[j++]=alphabet[((a&3)<<4)|(b>>4)];
+  out[j++]=i+1<bytes?alphabet[((b&15)<<2)|(c>>6)]:'=';out[j++]=i+2<bytes?alphabet[c&63]:'=';
+ }
+ out[j]=0;return j;
+}
+`);
+const packNative=new NativeFunction(packingModule.pack16,'int',['pointer','uint','pointer','pointer','pointer']);
 let flatSize=0,flatZero=null,flatOne=null;
 // GetTrace locks the driver and deep-copies into these caller-owned objects.
 // A pair is published only when both copied records have identical identities/clocks.
 let liveRecord = null, liveEvidenceRecords = 0;
+let decodeRevision = '', decodeRecords = {}, decodeEvidence = 0;
+function decodeSnapshot(phase) {
+ const parts=phase.split(':'), channels=parts[2].split(',').map(Number);
+ if(channels.length<1 || channels.length>4 || channels.some(c=>!Number.isInteger(c)||c<0||c>15))throw new Error('Invalid decode inputs');
+ if(decodeRevision!==parts[1]) {decodeRevision=parts[1];decodeRecords={};decodeEvidence=0;}
+ const runningBefore=!!running(), copies=[];
+ try {
+  for(const channel of channels)copies.push(copyTrace(channel));
+  const runningAfter=!!running(), first=copies[0].result;
+  observeRecords(copies,runningAfter);
+  if(runningBefore!==runningAfter || copies.some(c=>c.result.sampleTimeStamp!==first.sampleTimeStamp))
+   return {mismatch:true,runningBefore,runningAfter};
+  const lanes=[];
+  for(const copy of copies) {
+   const r=copy.result, key=[r.sampleTimeStamp,r.samples,r.intervalSeconds,r.originSeconds].join('/');
+   if(decodeRecords[r.channel]===key)continue;
+   const data=packTrace(copy);decodeRecords[r.channel]=key;lanes.push(r);
+   if(data && r.edges>30 && decodeEvidence<8) {
+    decodeEvidence++;const info=Object.assign({},r);delete info.packed;
+    send({event:'USB_PD_DECODE_TRACE',format:'MSB-first packed bits',mode:'decode',runningBefore,runningAfter,...info},data);
+   }
+  }
+  // Packing/decoding must not authorize annotations for a superseded waveform.
+  const observed=[];
+  try {for(const channel of channels)observed.push(copyTrace(channel));observeRecords(observed,!!running());}
+  finally {for(const copy of observed)dtor(copy.wave);}
+  return {lanes,runningBefore,runningAfter};
+ } finally {for(const copy of copies)dtor(copy.wave);}
+}
+function observeRecords(copies,isRunning) {
+ const records={};for(const copy of copies)records[copy.result.channel]=copy.result.sampleTimeStamp;
+ Menu.observeRecords(JSON.stringify({running:isRunning,records}));
+}
 function copyTrace(channel) {
  const w=Memory.alloc(0x168); ctor(w);
  try {
@@ -67,20 +120,15 @@ function packTrace(copy) {
   // No sample-by-sample JavaScript/Java work for a verified constant input.
   return new Uint8Array(Math.ceil(n/8)).fill(level?255:0).buffer;
  }
- const values=new Uint16Array(source.readByteArray(n*2));
- const packed=new Uint8Array(Math.ceil(n/8));
- let zeros=0,ones=0,edges=0;
- for(let i=0;i<n;i++) {
-  if(values[i]===0)zeros++;
-  else if(values[i]===1){ones++;packed[i>>>3]|=1<<(7-(i&7));}
-  else throw new Error('Non-binary LA samples');
-  if(i && values[i]!==values[i-1])edges++;
- }
- Object.assign(r,{zeros,ones,edges});
- r.packed=encode64(packed);
- return packed.buffer;
+ const count=Math.ceil(n/8),packed=Memory.alloc(count),encoded=Memory.alloc(Math.ceil(count/3)*4+1),stats=Memory.alloc(12);
+ const bytes=packNative(source,n,packed,encoded,stats);
+ if(bytes<0)throw new Error('Non-binary LA samples');
+ Object.assign(r,{zeros:stats.readU32(),ones:stats.add(4).readU32(),edges:stats.add(8).readU32()});
+ r.packed=encoded.readUtf8String(bytes);
+ return packed.readByteArray(count);
 }
 function nativeSnapshot(phase) {
+ if(phase.startsWith('DECODE:'))return decodeSnapshot(phase);
  const live=phase==='LIVE', baseline=phase==='LIVE_BASELINE';
  const runningBefore=!!running();
  if(live && !runningBefore)return {paused:true};
@@ -162,6 +210,9 @@ rpc.exports = {
     capture(seconds = 4, channel = 0) { return invoke('capture', [seconds, channel]); },
     live() { return invoke('live'); },
     stoplive() { return invoke('stopLive'); },
+    control(name) { return invoke('control', [name]); },
+    pick(label) { return invoke('pick', [label]); },
+    hide() { return invoke('hide'); },
     capturereport() { return invoke('captureReport'); },
     status() { return Menu ? invoke('status') : {installed:false}; },
     async cleanup() {

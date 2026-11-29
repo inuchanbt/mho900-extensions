@@ -23,6 +23,8 @@ if ($NativeTestLibrary) { $nativeArgs = @((Resolve-Path -LiteralPath $NativeTest
 if ($LASTEXITCODE -ne 0) { throw 'Decode menu test failed' }
 & (Join-Path $jdkBin 'java.exe') -cp "$classes;$tests" RecordGateTest
 if ($LASTEXITCODE -ne 0) { throw 'Live record gate test failed' }
+& (Join-Path $jdkBin 'java.exe') -cp "$classes;$tests" WaveformTimelineTest
+if ($LASTEXITCODE -ne 0) { throw 'Waveform annotation projection failed' }
 if ($TraceDirectory) {
     & (Join-Path $jdkBin 'java.exe') -Xcheck:jni -cp "$classes;$tests" RecordedTraceTest $TraceDirectory @nativeArgs
     if ($LASTEXITCODE -ne 0) { throw 'Recorded trace test failed' }

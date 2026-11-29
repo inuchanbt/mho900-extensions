@@ -27,7 +27,7 @@ public interface OnItemClickListener {
 & (Join-Path $jdk 'javac.exe') --release 8 -cp $AndroidJar -d $stubClasses (Get-ChildItem $stubs -Filter '*.java').FullName
 if ($LASTEXITCODE -ne 0) { throw 'Compile-only signatures failed' }
 & (Join-Path $jdk 'javac.exe') --release 8 -encoding UTF-8 -cp "$(Join-Path $root 'build/classes');$stubClasses;$AndroidJar" -d $classes `
-    (Join-Path $PSScriptRoot 'RuntimeExtension.java') (Join-Path $PSScriptRoot 'RuntimeMenu.java') (Join-Path $PSScriptRoot 'RuntimeCapture.java')
+    (Join-Path $PSScriptRoot 'RuntimeExtension.java') (Join-Path $PSScriptRoot 'RuntimeMenu.java') (Join-Path $PSScriptRoot 'RuntimeCapture.java') (Join-Path $PSScriptRoot 'RuntimeDecode.java') (Join-Path $PSScriptRoot 'RuntimeAnnotations.java')
 if ($LASTEXITCODE -ne 0) { throw 'Runtime classes failed' }
 $jar = Join-Path $out 'runtime-extension.jar'
 & (Join-Path $jdk 'jar.exe') cf $jar -C $classes mho984/pd

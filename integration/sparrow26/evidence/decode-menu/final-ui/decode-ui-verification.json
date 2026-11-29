@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "nativeControls": true,
+  "formats": [
+    "Hex",
+    "Dec",
+    "Bin",
+    "ASCII"
+  ],
+  "twoSlots": true,
+  "nativeBusReturnStopsSlot": true,
+  "popupClosedDisplay": true,
+  "activeDetach": true,
+  "noAcquisitionWrites": true,
+  "sameSparrowProcess": true,
+  "apkAndBootFilesUnchanged": true,
+  "packetRecords": [],
+  "hostReplayAndIndependentCrc32": false
+}

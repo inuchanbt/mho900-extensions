@@ -1,0 +1,8 @@
+11-29 11:35:57.835  1193  1193 I MHO984_USB_PD: {"selfTest":"GoodCRC header=0x0241 CRC=OK frames=1 source=synthetic","javaMethodHooks":0,"decoderOnly":false,"event":"USB_PD_DECODER_LOADED","token":"7f192cc7327948b3bb080af97c4ecbd6","pid":1193}
+11-29 11:35:59.556  1193  1193 I MHO984_USB_PD: {"count":10,"event":"USB_PD_MENU_LIST","token":"7f192cc7327948b3bb080af97c4ecbd6","pid":1193}
+11-29 11:36:00.503  1193  1193 I MHO984_USB_PD: {"slot":1,"key":"mho984.usb-pd","captureConnected":true,"event":"USB_PD_SELECTED","token":"7f192cc7327948b3bb080af97c4ecbd6","pid":1193}
+11-29 11:36:21.247  1193  1193 I MHO984_USB_PD: {"count":10,"event":"USB_PD_MENU_LIST","token":"7f192cc7327948b3bb080af97c4ecbd6","pid":1193}
+11-29 11:36:22.232  1193  1193 I MHO984_USB_PD: {"slot":2,"key":"mho984.usb-pd","captureConnected":true,"event":"USB_PD_SELECTED","token":"7f192cc7327948b3bb080af97c4ecbd6","pid":1193}
+11-29 11:36:28.203  1193  1193 I MHO984_USB_PD: {"count":10,"event":"USB_PD_MENU_LIST","token":"7f192cc7327948b3bb080af97c4ecbd6","pid":1193}
+11-29 11:36:29.208  1193  1193 I MHO984_USB_PD: {"slot":2,"event":"USB_PD_DESELECTED","token":"7f192cc7327948b3bb080af97c4ecbd6","pid":1193}
+11-29 11:36:40.984  1193  1193 I MHO984_USB_PD: {"listeners":0,"observer":false,"event":"USB_PD_MENU_REMOVED","token":"7f192cc7327948b3bb080af97c4ecbd6","pid":1193}

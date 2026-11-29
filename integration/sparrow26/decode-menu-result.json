@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-29",
+  "status": "native_decode_controls_real_CC_packets_and_active_detach_verified",
+  "passed": true,
+  "nativeControls": true,
+  "formats": [
+    "Hex",
+    "Dec",
+    "Bin",
+    "ASCII"
+  ],
+  "twoSlots": true,
+  "nativeBusReturnStopsSlot": true,
+  "popupClosedDisplay": true,
+  "activeDetach": true,
+  "noAcquisitionWrites": true,
+  "sameSparrowProcess": true,
+  "apkAndBootFilesUnchanged": true,
+  "packetRecords": [
+    {
+      "channel": 1,
+      "recordId": "15237502956305",
+      "frames": 33,
+      "crcValidFrames": 33,
+      "file": "capture-1.bin",
+      "sha256": "466ed0d6c8fe29f2076ee26f00ac3ec0901e92f13a7bf70433f5bb07c22e1429"
+    }
+  ],
+  "hostReplayAndIndependentCrc32": true,
+  "observedFrames": 37,
+  "observedCrcValidFrames": 37,
+  "pidBefore": 1193,
+  "pidAfter": 1193,
+  "startTicksBefore": "3544",
+  "startTicksAfter": "3544",
+  "sourceSha256": {
+    "integration\\sparrow26\\menu-extension.js": "7c16ddd7cface1a561021a3030e2cf940d2660e0bbfbedd86696eeb0467fd62c",
+    "integration/sparrow26/RuntimeMenu.java": "9836228583e71d0969619335942e47c1dfcb119f21c025cc41b80b49ae9e3440",
+    "integration/sparrow26/RuntimeCapture.java": "e8de5687d97afc446ed9b6b7a50ae69fa58d748108dd5d33099869852e6d0ff3",
+    "integration/sparrow26/RuntimeDecode.java": "677234cfa57d606956338b2092014b23d2c493e28ba53a5b3b42fb0126c65aa1",
+    "src/mho984/pd/RecordGate.java": "43b3dd7e4605e66f35e9f7faddb5adbec8e40063ac37b7606a86ff5fccce99b6",
+    "build/menu-probe/runtime-dex/classes.dex": "57eeebf4e18d5ad8c6ecb7ac9031e89954ee9f333fc415579d0f653f8b41b73e"
+  },
+  "testMeasurementSettingsRestored": true,
+  "evidenceDirectory": "evidence/decode-menu",
+  "limits": [
+    "Temporary load; host controller and connection required.",
+    "Label is a status row, not time-aligned native waveform annotations.",
+    "Event table uses an extension-owned view; native Export, Jump, Copy Trigger and physical knob selection are not connected.",
+    "D0/D1 and two simultaneous slots verified; D2-D15 wiring and four-slot traffic unverified.",
+    "No guarantee of gap-free capture; held packet records are explicitly labeled."
+  ],
+  "stopRecordReadWithoutStartingAcquisition": true,
+  "resumedWhenScopeReturnedToRun": true,
+  "leftTemporarilyLoadedForUser": true,
+  "packetTestSourceSha256": {
+    "integration\\sparrow26\\menu-extension.js": "7c16ddd7cface1a561021a3030e2cf940d2660e0bbfbedd86696eeb0467fd62c",
+    "integration/sparrow26/RuntimeMenu.java": "4b140cd5e40fdd1f2e8d4a1d7e722a475bb9d6b0982f19c29cd2c5c6b0ac02a6",
+    "integration/sparrow26/RuntimeCapture.java": "e8de5687d97afc446ed9b6b7a50ae69fa58d748108dd5d33099869852e6d0ff3",
+    "integration/sparrow26/RuntimeDecode.java": "677234cfa57d606956338b2092014b23d2c493e28ba53a5b3b42fb0126c65aa1",
+    "src/mho984/pd/RecordGate.java": "43b3dd7e4605e66f35e9f7faddb5adbec8e40063ac37b7606a86ff5fccce99b6",
+    "build/menu-probe/runtime-dex/classes.dex": "7dff356f8a3ee75fc223ae6fdeb54a97d8b2865879fbb9620b6bb3fe5eed5803"
+  },
+  "finalUiVerification": "evidence/decode-menu/final-ui/decode-ui-verification.json",
+  "switchTrackStateVerifiedVisually": true
+}

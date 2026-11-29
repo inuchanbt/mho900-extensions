@@ -1,0 +1,403 @@
+{
+  "installed": true,
+  "pid": 1193,
+  "selfTest": "GoodCRC header=0x0241 CRC=OK frames=1 source=synthetic",
+  "slots": [
+    {
+      "slot": 1,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": false,
+      "source": 0,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    },
+    {
+      "slot": 2,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": false,
+      "source": 1,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    },
+    {
+      "slot": 3,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": false,
+      "source": 0,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    },
+    {
+      "slot": 4,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": false,
+      "source": 1,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    }
+  ],
+  "views": [
+    {
+      "text": "Decode",
+      "id": 2131364241,
+      "enabled": true,
+      "bounds": [
+        2,
+        1,
+        846,
+        30
+      ]
+    },
+    {
+      "text": "Bus Type",
+      "id": 2131362672,
+      "enabled": true,
+      "bounds": [
+        26,
+        87,
+        56,
+        19
+      ]
+    },
+    {
+      "text": "Parallel",
+      "id": 2131362673,
+      "enabled": true,
+      "bounds": [
+        102,
+        79,
+        110,
+        35
+      ]
+    },
+    {
+      "text": "Bus Status",
+      "id": 2131362558,
+      "enabled": true,
+      "bounds": [
+        300,
+        87,
+        68,
+        19
+      ]
+    },
+    {
+      "text": "CLK",
+      "id": 2131362565,
+      "enabled": true,
+      "bounds": [
+        56,
+        138,
+        26,
+        19
+      ]
+    },
+    {
+      "text": "OFF",
+      "id": 2131362566,
+      "enabled": true,
+      "bounds": [
+        102,
+        130,
+        110,
+        35
+      ]
+    },
+    {
+      "text": "BUS",
+      "id": 2131362561,
+      "enabled": true,
+      "bounds": [
+        56,
+        194,
+        26,
+        19
+      ]
+    },
+    {
+      "text": "CH1",
+      "id": 2131362562,
+      "enabled": true,
+      "bounds": [
+        102,
+        186,
+        110,
+        35
+      ]
+    },
+    {
+      "text": "Threshold",
+      "id": 2131362567,
+      "enabled": true,
+      "bounds": [
+        306,
+        194,
+        62,
+        19
+      ]
+    },
+    {
+      "text": "0.00V",
+      "id": 2131362568,
+      "enabled": true,
+      "bounds": [
+        388,
+        187,
+        110,
+        35
+      ]
+    },
+    {
+      "text": "Endian",
+      "id": 2131362570,
+      "enabled": true,
+      "bounds": [
+        548,
+        194,
+        43,
+        19
+      ]
+    },
+    {
+      "text": "Invert",
+      "id": 2131362572,
+      "enabled": true,
+      "bounds": [
+        611,
+        193,
+        95,
+        23
+      ]
+    },
+    {
+      "text": "Normal",
+      "id": 2131362574,
+      "enabled": true,
+      "bounds": [
+        706,
+        193,
+        105,
+        23
+      ]
+    },
+    {
+      "text": "Polarity",
+      "id": 2131362577,
+      "enabled": true,
+      "bounds": [
+        34,
+        238,
+        48,
+        19
+      ]
+    },
+    {
+      "text": "Positive",
+      "id": 2131362579,
+      "enabled": true,
+      "bounds": [
+        102,
+        236,
+        107,
+        23
+      ]
+    },
+    {
+      "text": "Negative",
+      "id": 2131362573,
+      "enabled": true,
+      "bounds": [
+        209,
+        236,
+        113,
+        23
+      ]
+    },
+    {
+      "text": "Bit X",
+      "id": 2131362560,
+      "enabled": false,
+      "bounds": [
+        339,
+        287,
+        29,
+        19
+      ]
+    },
+    {
+      "text": "1",
+      "id": 2131362438,
+      "enabled": false,
+      "bounds": [
+        102,
+        279,
+        110,
+        35
+      ]
+    },
+    {
+      "text": "Width",
+      "id": 2131362437,
+      "enabled": false,
+      "bounds": [
+        46,
+        287,
+        36,
+        19
+      ]
+    },
+    {
+      "text": "0",
+      "id": 2131362048,
+      "enabled": false,
+      "bounds": [
+        388,
+        280,
+        110,
+        35
+      ]
+    },
+    {
+      "text": "CH",
+      "id": 2131362435,
+      "enabled": false,
+      "bounds": [
+        626,
+        287,
+        19,
+        19
+      ]
+    },
+    {
+      "text": "CH1",
+      "id": 2131362436,
+      "enabled": false,
+      "bounds": [
+        665,
+        280,
+        110,
+        35
+      ]
+    },
+    {
+      "text": "Format",
+      "id": 2131362485,
+      "enabled": true,
+      "bounds": [
+        36,
+        338,
+        46,
+        19
+      ]
+    },
+    {
+      "text": "Hex",
+      "id": 2131362486,
+      "enabled": true,
+      "bounds": [
+        102,
+        331,
+        110,
+        35
+      ]
+    },
+    {
+      "text": "Label",
+      "id": 2131362532,
+      "enabled": true,
+      "bounds": [
+        334,
+        339,
+        34,
+        19
+      ]
+    },
+    {
+      "text": "Event Table",
+      "id": 2131362466,
+      "enabled": true,
+      "bounds": [
+        574,
+        340,
+        71,
+        19
+      ]
+    },
+    {
+      "text": "Export",
+      "id": 2131362462,
+      "enabled": false,
+      "bounds": [
+        102,
+        377,
+        110,
+        35
+      ]
+    },
+    {
+      "text": "Decode1",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        40,
+        40,
+        84,
+        19
+      ]
+    },
+    {
+      "text": "Decode2",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        200,
+        40,
+        84,
+        19
+      ]
+    },
+    {
+      "text": "Decode3",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        360,
+        40,
+        84,
+        19
+      ]
+    },
+    {
+      "text": "Decode4",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        520,
+        40,
+        84,
+        19
+      ]
+    }
+  ],
+  "errors": [],
+  "javaMethodHooks": 0,
+  "listeners": 1,
+  "observer": true,
+  "capturePhase": "",
+  "captureBusy": false,
+  "captureReport": {},
+  "decodeReport": {},
+  "busDisplayVisible": false
+}

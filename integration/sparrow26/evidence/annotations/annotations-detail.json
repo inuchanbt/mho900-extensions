@@ -1,0 +1,222 @@
+{
+  "installed": true,
+  "pid": 1193,
+  "selfTest": "GoodCRC header=0x0241 CRC=OK frames=1 source=synthetic",
+  "slots": [
+    {
+      "slot": 1,
+      "selected": true,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": true,
+      "source": 1,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    },
+    {
+      "slot": 2,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": false,
+      "source": 1,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    },
+    {
+      "slot": 3,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": false,
+      "source": 0,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    },
+    {
+      "slot": 4,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": false,
+      "source": 1,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    }
+  ],
+  "views": [],
+  "errors": [],
+  "javaMethodHooks": 0,
+  "listeners": 6,
+  "observer": false,
+  "capturePhase": "",
+  "captureBusy": false,
+  "captureReport": {},
+  "decodeReport": {
+    "mode": "decode",
+    "active": true,
+    "running": false,
+    "records": 4,
+    "observedFrames": 15,
+    "observedCrcValidFrames": 15,
+    "mismatchedSnapshots": 0,
+    "controlCommands": [],
+    "channels": [
+      {
+        "channel": 1,
+        "rc": 0,
+        "samples": 1000000,
+        "start": 0,
+        "bytesPerSample": 2,
+        "hardwareSampleRate": "1000000000",
+        "timeUnitSeconds": 1e-15,
+        "intervalSeconds": 2e-09,
+        "originSeconds": -0.0002,
+        "timeStamp": "149110",
+        "sampleTimeStamp": "26193235533216",
+        "zeros": 319158,
+        "ones": 680842,
+        "edges": 524,
+        "frames": [
+          {
+            "channel": 1,
+            "startSeconds": 0.00021248400000000006,
+            "endSeconds": 0.0006346600000000001,
+            "address": "SOP",
+            "message": "Request",
+            "status": "OK",
+            "header": 4738,
+            "wireHex": "82123cd04250c8deca66"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.0008843280000000001,
+            "endSeconds": 0.001163832,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 929,
+            "wireHex": "a103edcecc6f"
+          }
+        ],
+        "validFrames": 2,
+        "status": "2 packets / 2 CRC OK"
+      }
+    ],
+    "packetRecords": [
+      {
+        "channel": 1,
+        "rc": 0,
+        "samples": 1000000,
+        "start": 0,
+        "bytesPerSample": 2,
+        "hardwareSampleRate": "1000000000",
+        "timeUnitSeconds": 1e-15,
+        "intervalSeconds": 2e-09,
+        "originSeconds": -0.0002,
+        "timeStamp": "149110",
+        "sampleTimeStamp": "26193235533216",
+        "zeros": 319158,
+        "ones": 680842,
+        "edges": 524,
+        "frames": [
+          {
+            "channel": 1,
+            "startSeconds": 0.00021248400000000006,
+            "endSeconds": 0.0006346600000000001,
+            "address": "SOP",
+            "message": "Request",
+            "status": "OK",
+            "header": 4738,
+            "wireHex": "82123cd04250c8deca66"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.0008843280000000001,
+            "endSeconds": 0.001163832,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 929,
+            "wireHex": "a103edcecc6f"
+          }
+        ],
+        "validFrames": 2,
+        "status": "2 packets / 2 CRC OK"
+      }
+    ]
+  },
+  "busDisplayVisible": false,
+  "annotations": {
+    "mainViewClass": "com.rigol.scope.views.baseview.MainWaveformView",
+    "mode": "Horizontal_YT",
+    "running": false,
+    "scaleFemtoseconds": "200000000000",
+    "offsetFemtoseconds": "800000000000",
+    "leftSeconds": -0.00019999999999999998,
+    "rightSeconds": 0.0018,
+    "plot": [
+      12,
+      93,
+      1000,
+      415
+    ],
+    "slots": [
+      {
+        "slot": 1,
+        "channel": 1,
+        "current": true,
+        "observedRecordId": "26193235533216"
+      }
+    ],
+    "annotations": [
+      {
+        "slot": 1,
+        "channel": 1,
+        "recordId": "26193235533216",
+        "startSeconds": 0.00021248400000000006,
+        "endSeconds": 0.0006346600000000001,
+        "xStart": 218.24200439453125,
+        "xEnd": 429.3299865722656,
+        "y": 183,
+        "message": "Request",
+        "status": "OK",
+        "label": "Request @+212.484 us",
+        "labelVisible": true,
+        "labelLeft": 218.24200439453125,
+        "labelWidth": 135,
+        "labelRow": 0
+      },
+      {
+        "slot": 1,
+        "channel": 1,
+        "recordId": "26193235533216",
+        "startSeconds": 0.0008843280000000001,
+        "endSeconds": 0.001163832,
+        "xStart": 554.1640014648438,
+        "xEnd": 693.916015625,
+        "y": 183,
+        "message": "GoodCRC",
+        "status": "OK",
+        "label": "GoodCRC @+884.328 us",
+        "labelVisible": true,
+        "labelLeft": 554.1640014648438,
+        "labelWidth": 144,
+        "labelRow": 0
+      }
+    ],
+    "titles": [
+      {
+        "slot": 1,
+        "x": 17,
+        "y": 210,
+        "text": "USB PD1 D1  2 packets"
+      }
+    ],
+    "observationAgeMillis": 36
+  }
+}

@@ -14,6 +14,7 @@ import uuid
 parser = argparse.ArgumentParser(description='Temporary Sparrow .26 menu session with process/hash checks and cleanup.')
 parser.add_argument('--experimental', action='store_true', help='Run the experimental device session (not stable for measurement use).')
 parser.add_argument('--script', help='Workspace JavaScript RPC script; defaults to the menu extension.')
+parser.add_argument('--keep-loaded', action='store_true', help='Keep the temporary session until stop is requested or the device disconnects.')
 args = parser.parse_args()
 if not args.experimental:
     parser.error('Pass --experimental for the development device test. See README for the supported firmware and current limits.')
@@ -71,7 +72,18 @@ def read_remote(path, root=False):
 
 
 def fingerprint(paths):
-    return {path: hashlib.sha256(read_remote(path)).hexdigest() for path in paths}
+    names = list(paths)
+    output = shell('busybox sha256sum ' + shlex.join(names), check=False)
+    hashes = {}
+    for line in output.splitlines():
+        match = re.fullmatch(r'([0-9a-f]{64})\s+(/.*)', line)
+        if match:
+            hashes[match[2]] = match[1]
+    if set(hashes) == set(names):
+        result['fingerprint_method'] = 'existing device BusyBox sha256sum'
+        return hashes
+    result['fingerprint_method'] = 'host SHA-256 of complete APK/boot-file reads'
+    return {path: hashlib.sha256(read_remote(path)).hexdigest() for path in names}
 
 
 def sparrow_pid():
@@ -114,6 +126,9 @@ try:
                               for name in [str(script.relative_to(ROOT)),
                                            'integration/sparrow26/RuntimeMenu.java',
                                            'integration/sparrow26/RuntimeCapture.java',
+                                           'integration/sparrow26/RuntimeDecode.java',
+                                           'integration/sparrow26/RuntimeAnnotations.java',
+                                           'src/mho984/pd/WaveformTimeline.java',
                                            'src/mho984/pd/RecordGate.java',
                                            'build/menu-probe/runtime-dex/classes.dex']}
     (OUT / 'before.json').write_text(json.dumps(result, indent=2))
@@ -163,7 +178,7 @@ try:
     (OUT / 'result.json').write_text(json.dumps(result, indent=2))
     (ROOT / 'build/menu-probe/current-session.json').write_text(json.dumps({'directory': str(OUT)}))
     print('CONTROLLER_READY ' + str(OUT), flush=True)
-    deadline = time.monotonic() + 1800
+    deadline = float('inf') if args.keep_loaded else time.monotonic() + 1800
     while time.monotonic() < deadline and not (OUT / 'stop').exists():
         request_path = OUT / 'request.json'
         if request_path.exists():

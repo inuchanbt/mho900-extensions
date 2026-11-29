@@ -1,0 +1,112 @@
+{
+  "date": "2026-11-29",
+  "firmware": "Sparrow .26 (installed APK matches vendor release)",
+  "session": "b201efa5973b442f8d898511ca879ce6",
+  "sourceSha256": {
+    "integration\\sparrow26\\menu-extension.js": "12a93986c693564cbcdd54094b57a959184928529b60ca1db2ba4c03a30b1606",
+    "integration/sparrow26/RuntimeMenu.java": "70f7721270af45e977e354dbcf9ef92fc507ada86b64599d1207b51e363d062a",
+    "integration/sparrow26/RuntimeCapture.java": "e8de5687d97afc446ed9b6b7a50ae69fa58d748108dd5d33099869852e6d0ff3",
+    "integration/sparrow26/RuntimeDecode.java": "94403a48b52224ed51caa51629b23768bb4ccf7236b66cec861118940f0afff0",
+    "integration/sparrow26/RuntimeAnnotations.java": "7dc3673d97d6472fa39aa63423eb6a9598a456d99f050f0eb9acd17785ef68dc",
+    "src/mho984/pd/WaveformTimeline.java": "a15c75be55432835f73f4bbf5c6683e893726664534777855d4942de6ea58fde",
+    "src/mho984/pd/RecordGate.java": "43b3dd7e4605e66f35e9f7faddb5adbec8e40063ac37b7606a86ff5fccce99b6",
+    "build/menu-probe/runtime-dex/classes.dex": "58eb8486844915e8a0b758581584c82be1b963320ce4cde87faed185c60b4498"
+  },
+  "validation": {
+    "passed": true,
+    "snapshotCount": 10,
+    "coordinateTolerancePixels": 0.001,
+    "zoomPanAndClipping": true,
+    "nativeLabelAndBusSwitches": true,
+    "runWaitAnnotations": true,
+    "staleAnnotationsClearedOnNewRecord": true,
+    "eventTableRetainsSeparatePacketRecord": true,
+    "hostReplayAndIndependentCrc32": true,
+    "replayedViews": [
+      {
+        "channel": 1,
+        "recordId": "26155324180620",
+        "samples": 1000000,
+        "intervalSeconds": 1e-08,
+        "originSeconds": -0.0015,
+        "frames": 6,
+        "crcValidFrames": 6,
+        "file": "capture-1.bin",
+        "sha256": "17d18f000fe228f4c4caeda7978062e3ce1b07ee34d7f99a44619b6a32682384"
+      },
+      {
+        "channel": 1,
+        "recordId": "26193235533216",
+        "samples": 1000000,
+        "intervalSeconds": 2e-09,
+        "originSeconds": -0.0002,
+        "frames": 2,
+        "crcValidFrames": 2,
+        "file": "capture-4.bin",
+        "sha256": "51dde266fcebcdeb0516e9ec69a515f986b2ae6f6257a56053341091a5b8231d"
+      },
+      {
+        "channel": 1,
+        "recordId": "26193235533216",
+        "samples": 1000000,
+        "intervalSeconds": 2e-09,
+        "originSeconds": 0.002,
+        "frames": 2,
+        "crcValidFrames": 2,
+        "file": "capture-5.bin",
+        "sha256": "b634cf86569250c1b504ceef44e48fc06028d47c45f676908d837a8dce8d6c9c"
+      },
+      {
+        "channel": 1,
+        "recordId": "26193235533216",
+        "samples": 1000000,
+        "intervalSeconds": 1e-08,
+        "originSeconds": -0.0015,
+        "frames": 6,
+        "crcValidFrames": 6,
+        "file": "capture-6.bin",
+        "sha256": "17d18f000fe228f4c4caeda7978062e3ce1b07ee34d7f99a44619b6a32682384"
+      }
+    ],
+    "sameSparrowProcess": true,
+    "apkAndBootFilesUnchanged": true,
+    "annotationsRemoved": true,
+    "workerStopped": true,
+    "temporaryDirectoryRemoved": true,
+    "noRemainingFridaMaps": true,
+    "noNewTombstones": true,
+    "noAcquisitionWritesByDecoder": true
+  },
+  "measurementSettingsRestored": true,
+  "evidence": "evidence/annotations/",
+  "startTimeMeaning": "Start of the SOP ordered set, relative to trigger; preamble excluded.",
+  "limits": [
+    "Main YT only; split zoom/XY/ROLL hidden",
+    "Polled records: no guarantee of lossless acquisition or display latency",
+    "At most three label rows per slot; crowded labels omitted until zoomed",
+    "A cropped native trace may omit packet framing and cannot always be decoded",
+    "Not a replacement APK, persistent installation, or native event-table export"
+  ],
+  "leftLoadedAfterValidation": {
+    "temporary": true,
+    "controllerActiveAtCheck": true,
+    "session": "29f0db878dfb454787b3618a57e3f92d",
+    "sameVerifiedSourceAndDex": true,
+    "sameApkAndBootHashes": true,
+    "pid": 1193,
+    "startTicks": "3544",
+    "slot": {
+      "slot": 1,
+      "selected": true,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": true,
+      "source": 1,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    },
+    "running": true,
+    "startupRegistration": false
+  }
+}

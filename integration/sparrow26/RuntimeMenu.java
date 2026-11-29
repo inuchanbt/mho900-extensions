@@ -14,6 +14,11 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Button;
 import android.widget.Toast;
+import android.widget.CompoundButton;
+import android.widget.FrameLayout;
+import android.view.Gravity;
+import java.util.TreeSet;
+import java.util.Locale;
 import androidx.recyclerview.widget.RecyclerView;
 import com.rigol.scope.adapters.OnItemClickListener;
 import org.json.JSONArray;
@@ -37,6 +42,13 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
     private final String token, selfTest;
     private final RuntimeExtension extension = new RuntimeExtension();
     private final RuntimeCapture capture;
+    private final RuntimeDecode decoder;
+    private final Slot[] settings = {new Slot(0), new Slot(1), new Slot(0), new Slot(1)};
+    private PopupWindow optionPopup;
+    private ViewGroup waveform;
+    private LinearLayout busDisplay;
+    private RuntimeAnnotations annotations;
+    private String displayed = "";
     private final PopupWindow popup;
     private final View root;
     private final List<?> params;
@@ -57,6 +69,9 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
         capture = new RuntimeCapture(token, () -> new Handler(Looper.getMainLooper()).post(() -> {
             if (active) for (Panel panel : panels.values()) panel.refresh();
         }));
+        decoder = new RuntimeDecode(() -> new Handler(Looper.getMainLooper()).post(() -> {
+            if (active) { for (Panel panel : panels.values()) panel.refresh(); refreshDisplay(); }
+        }));
         selfTest = RuntimeExtension.selfTest();
         Object manager = call(type("com.rigol.scope.utilities.PopupViewManager"), "getInstance");
         popup = (PopupWindow) call(manager, "get", type("com.rigol.scope.views.decode.DecodeNewPopupView"));
@@ -71,6 +86,21 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
         active = true;
         if (!decoderOnly) {
             try {
+                Object activity = call(type("com.blankj.utilcode.util.ActivityUtils"), "getTopActivity");
+                View plot = (View) field(call(activity, "getBinding"), "waveform");
+                waveform = (ViewGroup) call(activity, "findViewById", android.R.id.content);
+                busDisplay = new LinearLayout(root.getContext()); busDisplay.setOrientation(LinearLayout.VERTICAL);
+                busDisplay.setPadding(8, 3, 8, 3); busDisplay.setBackgroundColor(0xe51d272d);
+                FrameLayout.LayoutParams displayLayout = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
+                int[] plotXY = new int[2], hostXY = new int[2]; plot.getLocationOnScreen(plotXY); waveform.getLocationOnScreen(hostXY);
+                displayLayout.leftMargin = plotXY[0] - hostXY[0] + 65;
+                displayLayout.rightMargin = waveform.getWidth() - displayLayout.leftMargin - plot.getWidth() + 85;
+                displayLayout.bottomMargin = waveform.getHeight() - (plotXY[1] - hostXY[1] + plot.getHeight()) + 24;
+                waveform.addView(busDisplay, displayLayout); busDisplay.setVisibility(View.GONE);
+                annotations = new RuntimeAnnotations(waveform, decoder, new RuntimeAnnotations.Source() {
+                    public boolean enabled(int slot) { return active && extension.isSelected(slot+1) && settings[slot].on && settings[slot].label; }
+                    public int channel(int slot) { return settings[slot].source; }
+                });
                 scan(root);
                 root.addOnAttachStateChangeListener(this);
                 attachListener = true;
@@ -138,7 +168,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
     }
 
     public static String cleanup() throws Exception {
-        if (current != null) current.capture.shutdown();
+        if (current != null) { current.decoder.shutdown(); current.capture.shutdown(); }
         return main(() -> {
             if (current == null) return json("removed", true, "listeners", 0).toString();
             RuntimeMenu menu = current;
@@ -146,19 +176,20 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
             current = null;
             return json("removed", true, "listeners", menu.buttons.size() + menu.items.size(),
                     "panels", menu.panels.size(), "observer", menu.observing, "errors", new JSONArray(menu.errors),
-                    "captureReport", menu.capture.report()).toString();
+                    "captureReport", menu.capture.report(), "decodeReport", menu.decoder.report(), "annotationsRemoved", menu.annotations==null).toString();
         });
     }
 
-    public static String capturePhase() { return current == null ? "" : current.capture.phase(); }
-    public static void acceptCapture(String value) { if (current != null) current.capture.accept(value); }
+    public static String capturePhase() { return current == null ? "" : !current.decoder.phase().isEmpty() ? current.decoder.phase() : current.capture.phase(); }
+    public static void acceptCapture(String value) { if (current != null) { if (!current.decoder.phase().isEmpty()) current.decoder.accept(value); else current.capture.accept(value); } }
+    public static void observeRecords(String value) throws Exception { if(current!=null)current.decoder.observe(value); }
     public static String captureReport() throws Exception { return require().capture.report().toString(); }
     public static String live() throws Exception {
         return main(() -> {
             RuntimeMenu menu = require();
             if (menu.capture.busy()) throw new IllegalStateException("Capture already running");
             for (Panel panel : menu.panels.values()) if (panel.container.isShown()) {
-                panel.live.performClick(); return json("started", true, "mode", "continuous").toString();
+                menu.capture.startLive(panel.slot); return json("started", true, "mode", "continuous").toString();
             }
             throw new IllegalStateException("Select USB PD first");
         });
@@ -167,7 +198,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
         return main(() -> {
             RuntimeMenu menu = require();
             for (Panel panel : menu.panels.values()) if (panel.container.isShown() && menu.capture.live()) {
-                panel.live.performClick(); return json("stopping", true).toString();
+                menu.capture.requestStop(); return json("stopping", true).toString();
             }
             throw new IllegalStateException("Live capture not visible/running");
         });
@@ -177,12 +208,43 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
             RuntimeMenu menu = require();
             menu.capture.configure(seconds, channel);
             for (Panel panel : menu.panels.values()) if (panel.container.isShown()) {
-                if (!panel.take.isEnabled()) throw new IllegalStateException("Capture already running");
-                panel.take.performClick(); return json("started", true, "slot", panel.slot).toString();
+                if (menu.capture.busy()) throw new IllegalStateException("Capture already running");
+                menu.capture.start(panel.slot); return json("started", true, "slot", panel.slot).toString();
             }
             throw new IllegalStateException("Select USB PD first");
         });
     }
+
+    /** Exercise the actual controls, including CompoundButton.performClick(). */
+    public static String control(String name) throws Exception {
+        return main(() -> {
+            RuntimeMenu menu = require(); menu.scan(menu.root);
+            Object binding = field(menu.visibleButton().owner, "binding"); Panel panel = menu.panels.get(binding);
+            if (panel == null) throw new IllegalStateException("Select USB PD first");
+            View view;
+            if (name.equals("source")) view = panel.source;
+            else {
+                String fieldName = name.equals("on") ? "decodeOnOffValue" : name.equals("label") ? "decodeLabelValue"
+                        : name.equals("table") ? "decodeEvtValue" : name.equals("format") ? "decodeFormatValue" : "";
+                if (fieldName.isEmpty()) throw new IllegalArgumentException("Unknown control");
+                view = (View) field(binding, fieldName);
+            }
+            if (!view.isEnabled() || !view.performClick()) throw new IllegalStateException("Control not available");
+            return menu.snapshot().toString();
+        });
+    }
+    public static String pick(String label) throws Exception {
+        return main(() -> {
+            RuntimeMenu menu = require();
+            if (menu.optionPopup == null || !menu.optionPopup.isShowing()) throw new IllegalStateException("Options closed");
+            View view = findText(menu.optionPopup.getContentView(), label);
+            if (view == null) throw new IllegalArgumentException("Missing option: " + label);
+            while (!view.isClickable() && view.getParent() instanceof View) view = (View) view.getParent();
+            if (!view.performClick()) throw new IllegalStateException("Option click rejected");
+            return menu.snapshot().toString();
+        });
+    }
+    public static String hide() throws Exception { return main(() -> { require().popup.dismiss(); return json("hidden", true).toString(); }); }
 
     /** A second UI queue turn proves the cleanup Runnable has returned. */
     public static void barrier() throws Exception { main(() -> null); }
@@ -305,6 +367,8 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
                     return;
                 }
                 if (extension.isSelected(slot)) {
+                    settings[slot - 1].on = false; updateInputs();
+                    if (capture.busy()) capture.requestStop();
                     extension.clear(slot); restoreSlot(slot);
                     event("USB_PD_DESELECTED", "slot", slot);
                     if (value == nativeValue(param)) {
@@ -317,60 +381,135 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
         }
     }
 
+    private static final class Slot {
+        int source; String format = "Hex"; boolean on, label = true, table;
+        Slot(int source) { this.source = source; }
+    }
+    private void updateInputs() {
+        TreeSet<Integer> inputs = new TreeSet<>();
+        for (int i = 0; i < 4; i++) if (extension.isSelected(i + 1) && settings[i].on) inputs.add(settings[i].source);
+        int[] channels = new int[inputs.size()]; int index = 0; for (int c : inputs) channels[index++] = c;
+        decoder.channels(channels); refreshDisplay();
+    }
+    private interface Selection { void select(String value) throws Exception; }
+    private void choose(View anchor, String[] labels, String selected, Selection action) throws Exception {
+        if (optionPopup != null) optionPopup.dismiss();
+        List<Object> values = new ArrayList<>();
+        for (int i = 0; i < labels.length; i++) {
+            Object value = type("com.rigol.scope.data.MappingObject").newInstance();
+            call(value, "setValue", i); call(value, "setStr", labels[i]); values.add(value);
+        }
+        Object adapter = type("com.rigol.scope.adapters.SpinnerAdapter").getConstructor(android.content.Context.class, List.class, int.class)
+                .newInstance(root.getContext(), values, 130);
+        call(adapter, "setCurrentItem", java.util.Arrays.asList(labels).indexOf(selected));
+        call(adapter, "setOnItemClickListener", (OnItemClickListener) (view, holder, position) -> {
+            if (!active) return;
+            try { action.select(labels[position]); optionPopup.dismiss(); for (Panel panel : panels.values()) panel.refresh(); refreshDisplay(); }
+            catch (Exception error) { record(error); }
+        });
+        optionPopup = (PopupWindow) type("com.rigol.scope.views.spinner.PopupSpinner").newInstance();
+        call(optionPopup, "setAdapter", adapter);
+        View activityAnchor = (View) field(visibleButton().owner, "anchorview");
+        call(optionPopup, "showAsDropDown", activityAnchor, anchor, 0, 5, Gravity.START);
+    }
+
     private final class Panel {
         final Object binding;
         final int slot, visibility;
         final View bus;
         final LinearLayout container;
-        final TextView label, result;
-        final Button take, live;
+        final TextView label, result, source;
+        final Slot state;
         final Map<View, Boolean> enabled = new IdentityHashMap<>();
+        final Map<View, View.OnClickListener> listeners = new IdentityHashMap<>();
+        final Map<CompoundButton, Boolean> checked = new IdentityHashMap<>();
+        final Map<CompoundButton, Boolean> appliedSwitches = new IdentityHashMap<>();
+        final Map<TextView, String> texts = new IdentityHashMap<>();
         Panel(Object binding, Object param) throws Exception {
-            this.binding = binding; slot = slot(param);
+            this.binding = binding; slot = slot(param); state = settings[slot - 1];
             bus = (View) field(binding, "decodeBusTypeView"); visibility = bus.getVisibility();
             container = new LinearLayout(bus.getContext()); container.setOrientation(LinearLayout.VERTICAL);
-            container.setPadding(10, 2, 10, 2); container.setBackgroundColor(Color.rgb(29, 39, 45));
+            container.setPadding(22, 8, 22, 6); container.setBackgroundColor(Color.rgb(41, 46, 49));
             LinearLayout header = new LinearLayout(bus.getContext());
-            take = new Button(bus.getContext()); take.setText("Capture CC"); take.setTextSize(14);
-            take.setOnClickListener(v -> { capture.start(slot); refresh(); });
-            header.addView(take,new LinearLayout.LayoutParams(155,48));
-            live = new Button(bus.getContext()); live.setTextSize(14);
-            live.setOnClickListener(v -> { if(capture.live())capture.requestStop();else capture.startLive(slot); refresh(); });
-            header.addView(live,new LinearLayout.LayoutParams(140,48));
+            TextView caption = new TextView(bus.getContext()); caption.setText("CC Input"); caption.setTextColor(Color.WHITE); caption.setTextSize(14); caption.setGravity(Gravity.CENTER_VERTICAL);
+            header.addView(caption, new LinearLayout.LayoutParams(90, 42));
+            source = new TextView(bus.getContext()); source.setTextSize(14); source.setTextColor(Color.WHITE); source.setGravity(Gravity.CENTER);
+            TextView template = (TextView) field(binding, "decodeFormatValue");
+            if (template.getBackground() != null) source.setBackground(template.getBackground().getConstantState().newDrawable());
+            source.setOnClickListener(v -> {
+                try {
+                    String[] labels = new String[16]; for (int i = 0; i < 16; i++) labels[i] = "D" + i;
+                    choose(source, labels, "D" + state.source, value -> { state.source = Integer.parseInt(value.substring(1)); updateInputs(); });
+                } catch (Exception error) { record(error); }
+            });
+            header.addView(source, new LinearLayout.LayoutParams(110, 42));
             label = new TextView(bus.getContext()); label.setTextColor(Color.WHITE); label.setTextSize(14);
-            label.setGravity(17); header.addView(label,new LinearLayout.LayoutParams(0,48,1));
+            label.setGravity(Gravity.CENTER); header.addView(label,new LinearLayout.LayoutParams(0,42,1));
             container.addView(header);
-            ScrollView scroll = new ScrollView(bus.getContext());
             result = new TextView(bus.getContext()); result.setTextColor(Color.WHITE); result.setTextSize(13);
-            result.setTypeface(android.graphics.Typeface.MONOSPACE);
-            scroll.addView(result); container.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
-            refresh();
+            result.setPadding(0, 12, 0, 0); container.addView(result, new LinearLayout.LayoutParams(-1, -2));
             Object old = bus.getLayoutParams();
             ViewGroup.LayoutParams layout = (ViewGroup.LayoutParams) old.getClass().getConstructor(old.getClass()).newInstance(old);
-            layout.height = 220;
+            layout.height = 175;
             for (String name : new String[]{"decodeOnOffValue","decodeLabelValue","decodeEvtValue","decodeCopyTrig",
                     "decodeEvtExport","decodeEvtJump","decodeFormatValue","decodeEvtFormatValue","decodeEvtViewValue"}) {
                 View view = (View) field(binding, name); enabled.put(view, view.isEnabled());
+                Object info = field(view, "mListenerInfo");
+                listeners.put(view, info == null ? null : (View.OnClickListener) field(info, "mOnClickListener"));
+                if (view instanceof CompoundButton) checked.put((CompoundButton) view, ((CompoundButton) view).isChecked());
+                else if (view instanceof TextView) texts.put((TextView) view, ((TextView) view).getText().toString());
+                view.setOnClickListener(v -> {
+                    if (!active) return;
+                    try {
+                        if (name.equals("decodeOnOffValue")) { state.on = ((CompoundButton) v).isChecked(); updateInputs(); }
+                        else if (name.equals("decodeLabelValue")) state.label = ((CompoundButton) v).isChecked();
+                        else if (name.equals("decodeEvtValue")) state.table = ((CompoundButton) v).isChecked();
+                        else if (name.equals("decodeFormatValue")) choose(v, new String[]{"Hex", "Dec", "Bin", "ASCII"}, state.format, value -> state.format = value);
+                        refresh(); refreshDisplay();
+                    } catch (Exception error) { record(error); }
+                });
             }
             ((ViewGroup) bus.getParent()).addView(container, layout);
+            refresh();
         }
         void refresh() {
-            setText(label,capture.message()); setText(result,capture.rows()); take.setEnabled(!capture.busy());
-            setText(live,capture.stopping()?"Stopping...":capture.live()?"Stop Live":"Start Live");
-            live.setEnabled(!capture.stopping() && (!capture.busy() || capture.live()));
+            try {
+                setText(source, "D" + state.source + "  ▾");
+                JSONObject data = decoder.latest(state.source), report = decoder.report();
+                setText(label, !state.on ? "Bus Status OFF" : report.has("error") ? "Decode error" : data == null ? "Waiting for input record..." : data.optString("status"));
+                String detail = "Input threshold: Logic / POD" + (state.source / 8 + 1) + "\nUses the current acquisition; RUN / STOP stays under front-panel control.";
+                if (data != null) detail += String.format(Locale.US, "\nD%d   %.3f MSa/s   %,d samples   %,d edges\nRecord %s  |  %s", state.source,
+                        1e-6 / data.optDouble("intervalSeconds"), data.optInt("samples"), data.optInt("edges"), data.optString("sampleTimeStamp"), report.optBoolean("running") ? "RUN" : "STOP");
+                if (report.has("error")) detail += "\n" + report.optString("error");
+                setText(result, detail);
+                syncSwitch("decodeOnOffValue", state.on);
+                syncSwitch("decodeLabelValue", state.label);
+                syncSwitch("decodeEvtValue", state.table);
+                setText((TextView) field(binding, "decodeFormatValue"), state.format);
+            } catch (Exception error) { record(error); }
+        }
+        void syncSwitch(String name, boolean value) throws Exception {
+            CompoundButton view = (CompoundButton) field(binding, name);
+            if (!Boolean.valueOf(value).equals(appliedSwitches.get(view)) || view.isChecked() != value) {
+                setSwitch(view, value); appliedSwitches.put(view, value);
+            }
         }
         void apply() throws Exception {
             refresh();
             bus.setVisibility(View.INVISIBLE);
             setText((TextView) field(binding, "decodeTypeValue"), "USB PD");
-            for (View view : enabled.keySet()) view.setEnabled(false);
+            for (View view : enabled.keySet()) view.setEnabled(view == field(binding, "decodeOnOffValue") || view == field(binding, "decodeLabelValue")
+                    || view == field(binding, "decodeEvtValue") || view == field(binding, "decodeFormatValue"));
         }
         void restore() throws Exception {
-            take.setOnClickListener(null);
-            live.setOnClickListener(null);
+            source.setOnClickListener(null);
+            if (optionPopup != null) optionPopup.dismiss();
             if (container.getParent() instanceof ViewGroup) ((ViewGroup) container.getParent()).removeView(container);
             bus.setVisibility(visibility);
             setText((TextView) field(binding, "decodeTypeValue"), nativeLabel(call(binding, "getParam")));
+            for (Map.Entry<CompoundButton, Boolean> entry : checked.entrySet()) setSwitch(entry.getKey(), entry.getValue());
+            for (Map.Entry<TextView, String> entry : texts.entrySet()) setText(entry.getKey(), entry.getValue());
+            for (Map.Entry<View, View.OnClickListener> entry : listeners.entrySet()) entry.getKey().setOnClickListener(entry.getValue());
             for (Map.Entry<View, Boolean> entry : enabled.entrySet()) entry.getKey().setEnabled(entry.getValue());
         }
     }
@@ -378,6 +517,67 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
     private static final class AddedChoice {
         final List<Object> list; final Object item;
         AddedChoice(List<Object> list, Object item) { this.list = list; this.item = item; }
+    }
+    private void refreshDisplay() {
+        if (busDisplay == null) return;
+        try {
+            StringBuilder key = new StringBuilder();
+            for (int i = 0; i < 4; i++) {
+                Slot s = settings[i]; key.append(extension.isSelected(i + 1)).append(s.on).append(s.label).append(s.table).append(s.source).append(s.format);
+                JSONObject latest = decoder.latest(s.source), packets = decoder.packets(s.source);
+                if (latest != null) key.append(latest.optString("sampleTimeStamp"));
+                if (packets != null) key.append(packets.optString("sampleTimeStamp"));
+            }
+            if (displayed.equals(key.toString())) return;
+            displayed = key.toString(); busDisplay.removeAllViews();
+            StringBuilder table = new StringBuilder();
+            int[] colors = {Color.rgb(255, 80, 80), Color.CYAN, Color.rgb(190, 120, 255), Color.rgb(255, 190, 80)};
+            for (int i = 0; i < 4; i++) {
+                Slot s = settings[i]; if (!extension.isSelected(i + 1) || !s.on) continue;
+                JSONObject latest = decoder.latest(s.source), record = decoder.packets(s.source);
+                if (s.table) {
+                    TextView line = new TextView(root.getContext()); line.setTextSize(13); line.setTextColor(colors[i]); line.setMaxLines(1);
+                    line.setText("Decode" + (i + 1) + "  USB PD  D" + s.source + "  |  " + (latest == null ? "Waiting for record" : latest.optString("status")));
+                    busDisplay.addView(line, new LinearLayout.LayoutParams(-1, 24));
+                }
+                if (s.table) {
+                    table.append("Decode").append(i + 1).append("  USB PD  D").append(s.source);
+                    if (record == null) { table.append(" — no packet record\n"); continue; }
+                    table.append("  |  Packet record ").append(record.getString("sampleTimeStamp"));
+                    if (latest != null && !latest.getString("sampleTimeStamp").equals(record.getString("sampleTimeStamp"))) table.append(" (held)");
+                    table.append("\nTime (trigger-relative)  SOP    Message          CRC   Data (").append(s.format).append(")\n");
+                    JSONArray frames = record.getJSONArray("frames");
+                    for (int j = 0; j < Math.min(60, frames.length()); j++) {
+                        JSONObject f = frames.getJSONObject(j);
+                        table.append(String.format(Locale.US, "%+12.3f us  %-5s  %-16s %-5s %s\n", f.getDouble("startSeconds") * 1e6,
+                                f.getString("address"), f.getString("message"), f.getString("status"), formatBytes(f.getString("wireHex"), s.format)));
+                    }
+                    if (frames.length() > 60) table.append("Showing first 60 packets\n");
+                }
+            }
+            if (table.length() > 0) {
+                ScrollView scroll = new ScrollView(root.getContext());
+                android.widget.HorizontalScrollView horizontal = new android.widget.HorizontalScrollView(root.getContext());
+                TextView text = new TextView(root.getContext()); text.setTextColor(Color.WHITE); text.setTextSize(12);
+                text.setTypeface(android.graphics.Typeface.MONOSPACE); text.setText(table.toString());
+                horizontal.addView(text); scroll.addView(horizontal); busDisplay.addView(scroll, new LinearLayout.LayoutParams(-1, 150));
+            }
+            busDisplay.setVisibility(busDisplay.getChildCount() == 0 ? View.GONE : View.VISIBLE);
+        } catch (Exception error) { record(error); }
+    }
+    private static String formatBytes(String hex, String format) {
+        StringBuilder text = new StringBuilder();
+        for (int i = 0; i + 1 < hex.length(); i += 2) {
+            int value = Integer.parseInt(hex.substring(i, i + 2), 16);
+            if (format.equals("ASCII")) text.append(value >= 32 && value <= 126 ? (char) value : '.');
+            else {
+                if (text.length() > 0) text.append(' ');
+                if (format.equals("Dec")) text.append(value);
+                else if (format.equals("Bin")) text.append(String.format(Locale.US, "%8s", Integer.toBinaryString(value)).replace(' ', '0'));
+                else text.append(hex.substring(i, i + 2).toUpperCase(Locale.US));
+            }
+        }
+        return text.toString();
     }
     private void showPanel(Object binding, Object param) throws Exception {
         Panel panel = panels.get(binding);
@@ -390,6 +590,9 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
     }
     private void close() throws Exception {
         active = false;
+        if(annotations!=null){annotations.close();annotations=null;}
+        if (optionPopup != null) { optionPopup.dismiss(); optionPopup = null; }
+        if (busDisplay != null) { waveform.removeView(busDisplay); busDisplay = null; }
         if (attachListener) { root.removeOnAttachStateChangeListener(this); attachListener = false; }
         unwatchTree();
         for (ItemHook hook : items.values()) {
@@ -412,16 +615,22 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
     private JSONObject snapshot() throws Exception {
         JSONArray slots = new JSONArray(), views = new JSONArray();
         for (int i = 0; i < params.size(); i++) slots.put(json("slot", i + 1, "selected", extension.isSelected(i + 1),
-                "stockType", call(params.get(i), "getType").toString(), "stockOn", call(params.get(i), "isOnOff")));
+                "stockType", call(params.get(i), "getType").toString(), "stockOn", call(params.get(i), "isOnOff"),
+                "usbPdOn", settings[i].on, "source", settings[i].source, "format", settings[i].format,
+                "label", settings[i].label, "eventTable", settings[i].table));
         collectViews(root, views);
         for (ItemHook item : items.values()) {
             PopupWindow spinner = (PopupWindow) field(item.owner, "popupSpinner");
             if (spinner != null && spinner.isShowing()) { collectViews(spinner.getContentView(), views); break; }
         }
+        if (optionPopup != null && optionPopup.isShowing()) collectViews(optionPopup.getContentView(), views);
+        if (busDisplay != null && !popup.isShowing()) collectViews(busDisplay, views);
         return json("installed", active, "pid", android.os.Process.myPid(), "selfTest", selfTest,
                 "slots", slots, "views", views, "errors", new JSONArray(errors), "javaMethodHooks", 0,
                 "listeners", buttons.size() + items.size(), "observer", observing,
-                "capturePhase", capture.phase(), "captureBusy", capture.busy(), "captureReport", capture.report());
+                "capturePhase", capture.phase(), "captureBusy", capture.busy(), "captureReport", capture.report(),
+                "decodeReport", decoder.report(), "busDisplayVisible", busDisplay != null && busDisplay.getVisibility() == View.VISIBLE,
+                "annotations", annotations==null?new JSONObject():annotations.snapshot());
     }
     private int slot(Object param) throws Exception {
         Object id = call(param, "getServiceId");
@@ -445,7 +654,9 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
         return null;
     }
     private void record(Exception error) {
-        String message = error.toString();
+        Throwable cause = error; while (cause.getCause() != null) cause = cause.getCause();
+        String message = cause.toString();
+        Log.e("MHO984_USB_PD", message, error);
         if (!errors.contains(message)) { errors.add(message); event("USB_PD_ERROR", "message", message); }
     }
     private void event(String event, Object... values) {
@@ -456,6 +667,12 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
     }
     private static RuntimeMenu require() { if (current == null) throw new IllegalStateException("Not installed"); return current; }
     private static void setText(TextView view, String text) { if (!String.valueOf(view.getText()).equals(text)) view.setText(text); }
+    private static void setSwitch(CompoundButton view, boolean checked) throws Exception {
+        if (view.isChecked() != checked) view.setChecked(checked);
+        // Sparrow's TextTrackDrawable stores selection separately from CompoundButton.
+        call(call(view, "getTrackDrawable"), "setSwitchChecked", checked);
+        view.jumpDrawablesToCurrentState();
+    }
     private static Class<?> type(String name) throws ClassNotFoundException { return Class.forName(name, true, RuntimeMenu.class.getClassLoader()); }
     private static Object field(Object object, String name) throws Exception {
         for (Class<?> c = object.getClass(); c != null; c = c.getSuperclass()) {

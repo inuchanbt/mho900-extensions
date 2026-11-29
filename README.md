@@ -2,6 +2,66 @@
 
 MHO984 の `Decode → Bus Type → USB PD` 向けのバス登録、CC 入力、復号イベントのインターフェースです。`build/mho984-usb-pd.jar` にメニューの拡張側と復号部、`build/arm64-v8a/libmho984_pd_input.a` に本体の C++ から Java にロジック波形を渡す JNI アダプターが入っています。2026-11-28、取り外し時のクラッシュを避ける構成に修正し、実機で一時ロード・メニュー選択・純正項目への復帰・解除を3サイクル確認しました。全サイクルで Sparrow は再起動せず、元 APK と起動関連ファイルも不変でした。その後、D0/CC1・D1/CC2 の実波形を本体内で復号し、Decode の USB PD パネルへ表示する試験も通過しました。単発取得に続き、RUN 中の連続更新も確認しました。約204秒で275件の新しい記録を処理し、CC2の64件がCRC一致。Stop Live、再開、動作中の解除まで再起動なしで確認済みです。
 
+## Decode メニューの通常操作への接続（2026-11-29）
+
+現在の一時拡張は、純正の **Bus Type → USB PD → Bus Status ON/OFF** から操作します。専用の Start Live ボタンは不要です。元 APK と起動設定を置き換えず、実行中の Sparrow に自作 DEX を一時ロードします。
+
+| 操作 | USB PD の動作 |
+| --- | --- |
+| CC Input | 純正と同じ選択リストで D0〜D15 を選択。実機確認した入力は D0/CC1 と D1/CC2 |
+| Bus Status | 現在の取得記録の復号を ON/OFF。本体の取得条件、RUN/STOP を書き換えない |
+| Format | Hex / Dec / Bin / ASCII。Event Table のパケットバイト列（ヘッダーと CRC を含む）の表示形式 |
+| Label | 現在の波形に合わせたパケット区間・メッセージ名・トリガー基準の時刻注釈を ON/OFF |
+| Event Table | メニューを閉じても結果を表示。最後にパケットを含んだ記録を保持し、現在の記録と異なる場合は `(held)` と明示 |
+| Decode1〜4 | 入力・ON/OFF・表示設定を各スロットで管理。純正バスに戻したスロットは復号対象から外す |
+
+これは現在の取得を読む方式です。しきい値は Logic の POD 設定を使います。実機試験では、別途取得条件を 0.8 V、20 ms/div、200 ms 記録、D1 の負パルストリガーへ設定しました。実効キャッシュは 5 MSa/s でした。USB PD の Bus Status を ON にするだけでこれらの値を変更する処理はありません。
+
+実機で4種類の Format、Label/Event Table、D1 と D0 の2スロット動作、純正 Parallel への復帰、ON/OFF、メニューを閉じた状態の表示、動作中の解除を確認しました。CC2 の33フレームを Event Table に表示し、保存ビット列のホスト再復号・独立 CRC32 検算も全33件一致しました。全セッションの本体観測数は37件（全件CRC一致）であり、独立検算の対象33件とは区別します。解除前後の PID=1193 / start ticks=3544、元APKと起動関連3ファイルのハッシュが一致し、新規tombstone・残存Fridaマッピングはありません。試験で変更した取得設定も保存値へ復元しました。
+
+![純正のBus Statusから使うUSB PD](integration/sparrow26/evidence/decode-menu/menu.png)
+
+![メニューを閉じた状態のUSB PD Event Table](integration/sparrow26/evidence/decode-menu/packets.png)
+
+結果は [通常操作の検証記録](integration/sparrow26/decode-menu-result.json) に保存しています。この初回試験のLabelは入力と復号状況だけでしたが、後述の更新で波形へ時刻を合わせた注釈になりました。Event Tableは自作の表示領域で、純正のEvent Table内部データ構造には書き込みません。Export、Jump、Copy Trigger、物理ノブによる入力・Format選択は未対応です。無欠落取得、4スロット同時の実通信、D2〜D15の実配線は未検証です。
+
+純正スイッチは checked 値とトラックの選択色を別々に保持するため、両方を同期し、解除時にも元へ戻します。この表示修正後に操作・動作中の解除を再検証しました。33フレームの検算時と最終版で `RuntimeDecode.java` は同一です。再ロード時には、STOP中の100万点記録を読んでも取得を開始しないこと、本体をRUNへ戻すと新規記録の処理を再開することも確認しています。
+
+```powershell
+.\integration\sparrow26\build-runtime.ps1
+python integration/sparrow26/run-menu-session.py --experimental
+# 別シェル。取得条件を整え、DECODE_UI_READY の後に実通信を発生させる。
+python integration/sparrow26/check-decode-menu.py --wait-packets 300
+python integration/sparrow26/verify-decode-menu.py build/menu-probe/session-<token>
+```
+
+操作を続ける場合はコントローラーに `--keep-loaded` を指定します。別シェルの `menu-control.py install` の後、本体の Decode メニューから USB PD を選びます。`menu-control.py stop` で解除できます。PC側コントローラーと本体への接続が必要です。起動登録は行わないため、電源OFFで一時拡張は消えます。以下の Start Live / Capture CC に関する記録は、前日の独立パネル方式の試験履歴です。
+
+## 波形上の時刻付き注釈（2026-11-29）
+
+`Decode → USB PD → Bus Status ON → Label ON` で、現在の入力記録に含まれるパケットを波形上へ表示します。メッセージ名、SOP開始のトリガー相対時刻、SOPからEOPまでの区間を描きます。時刻はプリアンブルの開始ではありません。Event TableをOFFにすると下部の表も消え、D0/D1の波形を確認できます。
+
+![実機の6パケットと時刻注釈](integration/sparrow26/evidence/annotations/zoom.png)
+
+純正MainWaveformViewの表示位置・幅、水平スケールとオフセットを読み、10目盛りの時間軸へ投影します。主時間軸の拡大・横移動に追従し、画面外の注釈は除きます。文字は最大3段に配置し、混雑時は区間マーカーを残して一部の文字を省略します。拡大すると省略された文字を確認できます。
+
+![200µs/divへ拡大したRequestとGoodCRC](integration/sparrow26/evidence/annotations/detail.png)
+
+Event Tableが保持する過去記録と、波形注釈に使う現在記録を分けています。現在のネイティブ記録IDとの一致を確認し、RUN中に観測が500ms以上更新されない場合は注釈を隠します。取得・描画はポーリングのため、更新遅延や取りこぼしがないことを保証する方式ではありません。元の波形バッファを自作オブジェクトへコピーしてから復号し、ビット詰め処理もそのコピーだけを使います。
+
+実機ではD1/CC2のRequest、GoodCRC、Accept、GoodCRC、PS_RDY、GoodCRCの6件を表示しました。1ms/div、200µs/div、横移動、純正LabelとBus StatusのOFF/ON、RUNの通常トリガー待機を確認しています。AUTOで新しい平坦な記録に替わると注釈は消え、Event Tableには以前の通信が `(held)` として残りました。保存した4つの表示範囲のビット列をホストで再復号し、内容・時刻・独立CRC32がすべて一致しました。この4範囲は同じ通信の拡大表示を含み、独立した4回の通信を意味しません。
+
+最終版の動作中に解除し、注釈View・リスナー・ワーカーの終了を確認しました。解除後10秒の観察を含め、SparrowのPID=1193、start ticks=3544が継続。元APKと起動関連3ファイルのSHA-256が一致し、新規tombstone・残存Fridaマッピングはありません。試験用の測定設定も保存値に戻しました。その後、ユーザーの希望に合わせ同じ版を再ロードしています。起動登録はありません。
+
+[検証結果と使用ソースのハッシュ](integration/sparrow26/annotations-result.json)、[解除記録](integration/sparrow26/evidence/annotations/result.json)、[表示・再復号の検証](integration/sparrow26/evidence/annotations/annotations-verification.json)を保存しています。証拠内の`.bin.gz`はMSB-firstのCC入力です。リポジトリ内の証拠だけで再検算できます。
+
+```powershell
+.\build.ps1
+python integration/sparrow26/verify-annotations.py integration/sparrow26/evidence/annotations
+```
+
+現在は主YT画面が対象です。分割Zoom、XY、ROLLでは注釈を表示しません。主時間軸の拡大とは異なる制限です。また、ネイティブの表示用キャッシュでパケットの先頭などが切れるほど拡大すると、その範囲からは復号できない場合があります。4スロット同時の注釈と長時間の負荷試験は未検証です。
+
 ## 提供ファームウェアで確認した箇所
 
 対象はメーカー提供の `MHO900(ARM)Update v00.01.00.00.26` です。実機の SCPI 識別応答と RIGOL Web Control の Firmware Revision 表示はいずれも `00.01.00` です。2026-11-28 に実機から使用中の Sparrow APK を読み取り、配布版 .26 の APK と全バイトが一致することを確認しました。比較対象は Sparrow APK です。
