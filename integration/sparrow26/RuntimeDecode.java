@@ -76,7 +76,12 @@ final class RuntimeDecode {
                     synchronized (this) {
                         if (generation != revision || closed) break;
                         latest.put(decoded.getInt("channel"), decoded);
-                        if (decoded.getJSONArray("frames").length() > 0) packets.put(decoded.getInt("channel"), decoded);
+                        JSONObject previous = packets.get(decoded.getInt("channel"));
+                        int count = decoded.getJSONArray("frames").length();
+                        // Panning a stopped record must not replace its wide event table with a small crop.
+                        if (count > 0 && (previous == null
+                                || !previous.getString("sampleTimeStamp").equals(decoded.getString("sampleTimeStamp"))
+                                || count > previous.getJSONArray("frames").length())) packets.put(decoded.getInt("channel"), decoded);
                     }
                     records++; frames += decoded.getJSONArray("frames").length(); valid += decoded.getInt("validFrames");
                 }

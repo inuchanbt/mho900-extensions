@@ -13,6 +13,7 @@ MHO984 の `Decode → Bus Type → USB PD` 向けのバス登録、CC 入力、
 | Format | Hex / Dec / Bin / ASCII。Event Table のパケットバイト列（ヘッダーと CRC を含む）の表示形式 |
 | Label | 現在の波形に合わせたパケット区間・メッセージ名・トリガー基準の時刻注釈を ON/OFF |
 | Event Table | メニューを閉じても結果を表示。最後にパケットを含んだ記録を保持し、現在の記録と異なる場合は `(held)` と明示 |
+| Jump | Event Tableの行を選び、表またはDecodeメニューのJumpでパケット中央へ移動。停止中の同じ記録だけが対象 |
 | Decode1〜4 | 入力・ON/OFF・表示設定を各スロットで管理。純正バスに戻したスロットは復号対象から外す |
 
 これは現在の取得を読む方式です。しきい値は Logic の POD 設定を使います。実機試験では、別途取得条件を 0.8 V、20 ms/div、200 ms 記録、D1 の負パルストリガーへ設定しました。実効キャッシュは 5 MSa/s でした。USB PD の Bus Status を ON にするだけでこれらの値を変更する処理はありません。
@@ -23,7 +24,7 @@ MHO984 の `Decode → Bus Type → USB PD` 向けのバス登録、CC 入力、
 
 ![メニューを閉じた状態のUSB PD Event Table](integration/sparrow26/evidence/decode-menu/packets.png)
 
-結果は [通常操作の検証記録](integration/sparrow26/decode-menu-result.json) に保存しています。この初回試験のLabelは入力と復号状況だけでしたが、後述の更新で波形へ時刻を合わせた注釈になりました。Event Tableは自作の表示領域で、純正のEvent Table内部データ構造には書き込みません。Export、Jump、Copy Trigger、物理ノブによる入力・Format選択は未対応です。無欠落取得、4スロット同時の実通信、D2〜D15の実配線は未検証です。
+結果は [通常操作の検証記録](integration/sparrow26/decode-menu-result.json) に保存しています。この初回試験のLabelは入力と復号状況だけでしたが、後述の更新で波形へ時刻を合わせた注釈になりました。Event Tableは自作の表示領域で、純正のEvent Table内部データ構造には書き込みません。Export、Copy Trigger、物理ノブによる入力・Format選択は未対応です。Jumpは後述の更新で接続しました。無欠落取得、4スロット同時の実通信、D2〜D15の実配線は未検証です。
 
 純正スイッチは checked 値とトラックの選択色を別々に保持するため、両方を同期し、解除時にも元へ戻します。この表示修正後に操作・動作中の解除を再検証しました。33フレームの検算時と最終版で `RuntimeDecode.java` は同一です。再ロード時には、STOP中の100万点記録を読んでも取得を開始しないこと、本体をRUNへ戻すと新規記録の処理を再開することも確認しています。
 
@@ -61,6 +62,29 @@ python integration/sparrow26/verify-annotations.py integration/sparrow26/evidenc
 ```
 
 現在は主YT画面が対象です。分割Zoom、XY、ROLLでは注釈を表示しません。主時間軸の拡大とは異なる制限です。また、ネイティブの表示用キャッシュでパケットの先頭などが切れるほど拡大すると、その範囲からは復号できない場合があります。4スロット同時の注釈と長時間の負荷試験は未検証です。
+
+## Event Tableから波形位置へJump（2026-11-29）
+
+取得をSTOPにして、`Event Table ON`で表を表示します。パケット行をタップして選択し、表の **Jump** または純正Decodeメニューの **Jump** を押すと、選択パケットの中央へ移動します。行と波形注釈を黄色で示します。変更するのは主時間軸のオフセットだけで、時間スケールやRUN/STOPは維持します。ジャンプ後に時間軸を拡大して詳細を確認できます。
+
+![Event Tableで選択したPS_RDYを中央へ移動](integration/sparrow26/evidence/packet-jump/PS_RDY.png)
+
+同じ停止記録を移動したときは、狭い表示範囲から復号した少数のパケットで元の広いEvent Tableを置き換えません。選択と表を保ったまま、別のパケットへ移動できます。表はD0/D1の下部波形を隠さない位置に移しています。RUN中は `Stop acquisition to jump`、選択した記録が現在の波形と異なる場合は `Waveform replaced; select a current packet` と表示し、Jumpを無効にします。保持済みの過去パケットから、上書きされた波形を復元する機能ではありません。
+
+実機でPS_RDYへは表のJump、Requestへは純正DecodeのJumpを使用しました。本体へのSCPI読み取りでオフセットがそれぞれ **+5.271080ms**、**+423.520µs** に一致し、選択区間の中央が画面のx=512へ移ることを確認しています。主時間スケールは1ms/div、取得はSTOPのままです。RUN中と記録更新後のSTOPではJumpが無効となり、オフセットも変化しませんでした。
+
+純正 `saveMainOffset` はドライバーへ非同期で反映されます。直後に `readMainOffset` を呼ぶと古い値をモデルへ戻してしまうため、受付値はモデルのgetterで確認し、実機検証では反映後のSCPI値を別に照合しています。復号元の6パケットも保存ビット列から再復号し、時刻・内容・独立CRC32を照合しました。
+
+動作中に解除し、表・注釈・ワーカーの終了、解除後10秒間を含むPID=1193 / start ticks=3544の継続、元APK・起動関連3ファイルのハッシュ一致、新規tombstoneと残存Fridaマッピングなしを確認しました。試験前の測定設定へ復元後、同じ版を一時ロード状態へ戻しています。
+
+[実機検証結果](integration/sparrow26/packet-jump-result.json)、[解除記録](integration/sparrow26/evidence/packet-jump/result.json)、[Jumpと再復号の照合結果](integration/sparrow26/evidence/packet-jump/jump-verification.json)を保存しています。保存した証拠だけの再検証は次のとおりです。
+
+```powershell
+.\build.ps1
+python integration/sparrow26/verify-packet-jump.py integration/sparrow26/evidence/packet-jump
+```
+
+実機操作の検証用には `check-packet-jump.py` を用意しています。既存の一時コントローラーに対する `setup`、`jump`、`run-reject`、`stale-reject`、`detach` の各段階を実行します。各段階の前提は同スクリプトの `--help` を参照してください。Jumpの対象は主YT画面の現在の停止記録です。4スロット同時の移動、分割Zoom・XY・ROLLは未検証または未対応です。
 
 ## 提供ファームウェアで確認した箇所
 

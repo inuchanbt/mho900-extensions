@@ -48,6 +48,11 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
     private ViewGroup waveform;
     private LinearLayout busDisplay;
     private RuntimeAnnotations annotations;
+    private final JSONObject[] selectedPackets = new JSONObject[4];
+    private final Map<String, View> tableRows = new HashMap<>();
+    private final Map<Integer, Button> jumpButtons = new HashMap<>();
+    private ScrollView eventScroll;
+    private JSONArray jumpHistory = new JSONArray();
     private String displayed = "";
     private final PopupWindow popup;
     private final View root;
@@ -95,11 +100,12 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
                 int[] plotXY = new int[2], hostXY = new int[2]; plot.getLocationOnScreen(plotXY); waveform.getLocationOnScreen(hostXY);
                 displayLayout.leftMargin = plotXY[0] - hostXY[0] + 65;
                 displayLayout.rightMargin = waveform.getWidth() - displayLayout.leftMargin - plot.getWidth() + 85;
-                displayLayout.bottomMargin = waveform.getHeight() - (plotXY[1] - hostXY[1] + plot.getHeight()) + 24;
+                displayLayout.bottomMargin = waveform.getHeight() - (plotXY[1] - hostXY[1] + plot.getHeight()) + 82;
                 waveform.addView(busDisplay, displayLayout); busDisplay.setVisibility(View.GONE);
                 annotations = new RuntimeAnnotations(waveform, decoder, new RuntimeAnnotations.Source() {
                     public boolean enabled(int slot) { return active && extension.isSelected(slot+1) && settings[slot].on && settings[slot].label; }
                     public int channel(int slot) { return settings[slot].source; }
+                    public JSONObject selection(int slot) { return selectedPackets[slot]; }
                 });
                 scan(root);
                 root.addOnAttachStateChangeListener(this);
@@ -176,7 +182,8 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
             current = null;
             return json("removed", true, "listeners", menu.buttons.size() + menu.items.size(),
                     "panels", menu.panels.size(), "observer", menu.observing, "errors", new JSONArray(menu.errors),
-                    "captureReport", menu.capture.report(), "decodeReport", menu.decoder.report(), "annotationsRemoved", menu.annotations==null).toString();
+                    "captureReport", menu.capture.report(), "decodeReport", menu.decoder.report(), "annotationsRemoved", menu.annotations==null,
+                    "tableRowsRemoved",menu.tableRows.isEmpty(),"jumpHistory",menu.jumpHistory).toString();
         });
     }
 
@@ -225,7 +232,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
             if (name.equals("source")) view = panel.source;
             else {
                 String fieldName = name.equals("on") ? "decodeOnOffValue" : name.equals("label") ? "decodeLabelValue"
-                        : name.equals("table") ? "decodeEvtValue" : name.equals("format") ? "decodeFormatValue" : "";
+                        : name.equals("table") ? "decodeEvtValue" : name.equals("format") ? "decodeFormatValue" : name.equals("jump") ? "decodeEvtJump" : "";
                 if (fieldName.isEmpty()) throw new IllegalArgumentException("Unknown control");
                 view = (View) field(binding, fieldName);
             }
@@ -245,6 +252,23 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
         });
     }
     public static String hide() throws Exception { return main(() -> { require().popup.dismiss(); return json("hidden", true).toString(); }); }
+    public static String tableRow(int slot,int row) throws Exception {
+        return main(() -> {
+            RuntimeMenu menu=require();View view=menu.tableRows.get(slot+"/"+row);
+            if(view==null || menu.popup.isShowing())throw new IllegalStateException("Close Decode menu and enable Event Table first");
+            view.requestRectangleOnScreen(new Rect(0,0,view.getWidth(),view.getHeight()),true);
+            if(!view.performClick())throw new IllegalStateException("Packet row click rejected");
+            return menu.snapshot().toString();
+        });
+    }
+    public static String tableJump(int slot) throws Exception {
+        return main(() -> {
+            RuntimeMenu menu=require();menu.refreshDisplay();Button button=menu.jumpButtons.get(slot);
+            if(button==null)throw new IllegalStateException("Event Table is not visible");
+            if(button.isEnabled())button.performClick();
+            return menu.snapshot().toString();
+        });
+    }
 
     /** A second UI queue turn proves the cleanup Runnable has returned. */
     public static void barrier() throws Exception { main(() -> null); }
@@ -387,6 +411,8 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
     }
     private void updateInputs() {
         TreeSet<Integer> inputs = new TreeSet<>();
+        for(int i=0;i<4;i++)if(!extension.isSelected(i+1)||!settings[i].on
+                ||(selectedPackets[i]!=null && selectedPackets[i].optInt("channel",-1)!=settings[i].source))selectedPackets[i]=null;
         for (int i = 0; i < 4; i++) if (extension.isSelected(i + 1) && settings[i].on) inputs.add(settings[i].source);
         int[] channels = new int[inputs.size()]; int index = 0; for (int c : inputs) channels[index++] = c;
         decoder.channels(channels); refreshDisplay();
@@ -464,6 +490,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
                         if (name.equals("decodeOnOffValue")) { state.on = ((CompoundButton) v).isChecked(); updateInputs(); }
                         else if (name.equals("decodeLabelValue")) state.label = ((CompoundButton) v).isChecked();
                         else if (name.equals("decodeEvtValue")) state.table = ((CompoundButton) v).isChecked();
+                        else if (name.equals("decodeEvtJump")) jumpToPacket(slot);
                         else if (name.equals("decodeFormatValue")) choose(v, new String[]{"Hex", "Dec", "Bin", "ASCII"}, state.format, value -> state.format = value);
                         refresh(); refreshDisplay();
                     } catch (Exception error) { record(error); }
@@ -499,7 +526,8 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
             bus.setVisibility(View.INVISIBLE);
             setText((TextView) field(binding, "decodeTypeValue"), "USB PD");
             for (View view : enabled.keySet()) view.setEnabled(view == field(binding, "decodeOnOffValue") || view == field(binding, "decodeLabelValue")
-                    || view == field(binding, "decodeEvtValue") || view == field(binding, "decodeFormatValue"));
+                    || view == field(binding, "decodeEvtValue") || view == field(binding, "decodeFormatValue")
+                    || (view == field(binding,"decodeEvtJump") && jumpUnavailable(slot).isEmpty()));
         }
         void restore() throws Exception {
             source.setOnClickListener(null);
@@ -518,6 +546,51 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
         final List<Object> list; final Object item;
         AddedChoice(List<Object> list, Object item) { this.list = list; this.item = item; }
     }
+    private String jumpUnavailable(int slot) {
+        try {
+            JSONObject selected=selectedPackets[slot-1];Slot s=settings[slot-1];
+            if(!active || !extension.isSelected(slot) || !s.on || !s.table) return "Enable USB PD and Event Table";
+            if(selected==null || selected.optInt("channel",-1)!=s.source)return "Select a packet";
+            Object horizontal=annotations==null?null:annotations.horizontal();
+            boolean main=horizontal!=null && call(horizontal,"getTimeMode").toString().equals("Horizontal_YT") && !(Boolean)call(horizontal,"isZoom");
+            JSONObject observed=decoder.observed(),ids=observed.optJSONObject("records");
+            boolean running=observed.optBoolean("running",true) || (horizontal!=null && !call(horizontal,"getRunStop").toString().equals("Control_Stop"));
+            return PacketNavigation.unavailable(selected.optString("recordId"),ids==null?null:ids.optString(""+s.source,null),running,
+                    decoder.observationAge(),main,selected.getDouble("startSeconds"),selected.getDouble("endSeconds"));
+        } catch(Exception error) {return "Waveform state unavailable";}
+    }
+    private void jumpToPacket(int slot) throws Exception {
+        String reason=jumpUnavailable(slot);
+        Object horizontal=annotations==null?null:annotations.horizontal();
+        // Read the driver's current RUN state again at the click, before changing the view.
+        if(reason.isEmpty() && !call(horizontal,"readRunStop").toString().equals("Control_Stop"))reason="Stop acquisition to jump";
+        if(!reason.isEmpty()) {
+            jumpHistory.put(json("slot",slot,"status","rejected","reason",reason));
+            Toast.makeText(root.getContext(),reason,Toast.LENGTH_SHORT).show();return;
+        }
+        JSONObject selected=selectedPackets[slot-1];
+        long target=PacketNavigation.centerFemtoseconds(selected.getDouble("startSeconds"),selected.getDouble("endSeconds"));
+        long before=((Number)call(horizontal,"getMainOffset")).longValue(),scale=((Number)call(horizontal,"getMainScale")).longValue();
+        call(horizontal,"saveMainOffset",target);
+        // saveMainOffset posts to the driver asynchronously. An immediate readMainOffset
+        // would overwrite the model with the old driver value and misalign its ruler.
+        long accepted=((Number)call(horizontal,"getMainOffset")).longValue();
+        JSONObject result=json("slot",slot,"status",accepted==target?"requested":"clamped","selection",selected,
+                "offsetBeforeFemtoseconds",Long.toString(before),"targetFemtoseconds",Long.toString(target),
+                "acceptedFemtoseconds",Long.toString(accepted),"scaleFemtoseconds",Long.toString(scale));
+        jumpHistory.put(result);event("USB_PD_PACKET_JUMP","result",result);
+        popup.dismiss();displayed="";refreshDisplay();
+    }
+    private void selectPacket(int slot,JSONObject record,int index) throws Exception {
+        JSONObject frame=record.getJSONArray("frames").getJSONObject(index);
+        selectedPackets[slot-1]=new JSONObject(frame.toString()).put("recordId",record.getString("sampleTimeStamp"))
+                .put("intervalSeconds",record.getDouble("intervalSeconds")).put("row",index);
+        displayed="";refreshDisplay();
+    }
+    private TextView tableText(String value,int color) {
+        TextView text=new TextView(root.getContext());text.setTextColor(color);text.setTextSize(12);
+        text.setTypeface(android.graphics.Typeface.MONOSPACE);text.setText(value);return text;
+    }
     private void refreshDisplay() {
         if (busDisplay == null) return;
         try {
@@ -525,12 +598,15 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
             for (int i = 0; i < 4; i++) {
                 Slot s = settings[i]; key.append(extension.isSelected(i + 1)).append(s.on).append(s.label).append(s.table).append(s.source).append(s.format);
                 JSONObject latest = decoder.latest(s.source), packets = decoder.packets(s.source);
-                if (latest != null) key.append(latest.optString("sampleTimeStamp"));
-                if (packets != null) key.append(packets.optString("sampleTimeStamp"));
+                if (latest != null) key.append(latest.optString("status"));
+                if (packets != null) key.append(packets.optString("sampleTimeStamp")).append(packets.optJSONArray("frames"))
+                        .append(latest==null || !latest.optString("sampleTimeStamp").equals(packets.optString("sampleTimeStamp")));
+                key.append(selectedPackets[i]).append(jumpUnavailable(i+1));
             }
             if (displayed.equals(key.toString())) return;
-            displayed = key.toString(); busDisplay.removeAllViews();
-            StringBuilder table = new StringBuilder();
+            displayed = key.toString();int scrollY=eventScroll==null?0:eventScroll.getScrollY();busDisplay.removeAllViews();
+            tableRows.clear();jumpButtons.clear();
+            LinearLayout table=new LinearLayout(root.getContext());table.setOrientation(LinearLayout.VERTICAL);
             int[] colors = {Color.rgb(255, 80, 80), Color.CYAN, Color.rgb(190, 120, 255), Color.rgb(255, 190, 80)};
             for (int i = 0; i < 4; i++) {
                 Slot s = settings[i]; if (!extension.isSelected(i + 1) || !s.on) continue;
@@ -541,26 +617,35 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
                     busDisplay.addView(line, new LinearLayout.LayoutParams(-1, 24));
                 }
                 if (s.table) {
-                    table.append("Decode").append(i + 1).append("  USB PD  D").append(s.source);
-                    if (record == null) { table.append(" — no packet record\n"); continue; }
-                    table.append("  |  Packet record ").append(record.getString("sampleTimeStamp"));
-                    if (latest != null && !latest.getString("sampleTimeStamp").equals(record.getString("sampleTimeStamp"))) table.append(" (held)");
-                    table.append("\nTime (trigger-relative)  SOP    Message          CRC   Data (").append(s.format).append(")\n");
+                    final int slot=i+1;String reason=jumpUnavailable(slot);
+                    LinearLayout header=new LinearLayout(root.getContext());header.setGravity(Gravity.CENTER_VERTICAL);
+                    Button jump=new Button(root.getContext());jump.setText("Jump");jump.setTextSize(13);jump.setEnabled(reason.isEmpty());
+                    jump.setOnClickListener(v->{if(active)try{jumpToPacket(slot);}catch(Exception error){record(error);}});
+                    jumpButtons.put(slot,jump);header.addView(jump,new LinearLayout.LayoutParams(90,40));
+                    header.addView(tableText("Decode"+slot+" D"+s.source+"  "+(reason.isEmpty()?"Selected packet -> center":reason),Color.WHITE));
+                    busDisplay.addView(header);
+                    if (record == null) { table.addView(tableText("No packet record",Color.LTGRAY)); continue; }
+                    boolean held=latest!=null && !latest.getString("sampleTimeStamp").equals(record.getString("sampleTimeStamp"));
+                    table.addView(tableText("Decode"+slot+" D"+s.source+(held?" (held)":"")+"  Time / SOP / Message / CRC / Data ("+s.format+")",colors[i]));
                     JSONArray frames = record.getJSONArray("frames");
                     for (int j = 0; j < Math.min(60, frames.length()); j++) {
                         JSONObject f = frames.getJSONObject(j);
-                        table.append(String.format(Locale.US, "%+12.3f us  %-5s  %-16s %-5s %s\n", f.getDouble("startSeconds") * 1e6,
-                                f.getString("address"), f.getString("message"), f.getString("status"), formatBytes(f.getString("wireHex"), s.format)));
+                        final int index=j;final JSONObject rowRecord=record;
+                        TextView row=tableText(String.format(Locale.US,"%+12.3f us  %-5s  %-16s %-5s %s",f.getDouble("startSeconds")*1e6,
+                                f.getString("address"),f.getString("message"),f.getString("status"),formatBytes(f.getString("wireHex"),s.format)),Color.WHITE);
+                        JSONObject selection=selectedPackets[i];boolean selected=selection!=null && selection.optString("recordId").equals(record.getString("sampleTimeStamp")) && selection.optInt("row",-1)==j;
+                        row.setBackgroundColor(selected?0xff4d502e:0x001d272d);row.setPadding(3,5,3,5);row.setMinHeight(32);row.setGravity(Gravity.CENTER_VERTICAL);
+                        row.setOnClickListener(v->{if(active)try{selectPacket(slot,rowRecord,index);}catch(Exception error){record(error);}});
+                        tableRows.put(slot+"/"+j,row);table.addView(row,new LinearLayout.LayoutParams(-1,32));
                     }
-                    if (frames.length() > 60) table.append("Showing first 60 packets\n");
+                    if (frames.length() > 60) table.addView(tableText("Showing first 60 packets",Color.LTGRAY));
                 }
             }
-            if (table.length() > 0) {
-                ScrollView scroll = new ScrollView(root.getContext());
+            if (table.getChildCount() > 0) {
+                eventScroll = new ScrollView(root.getContext());
                 android.widget.HorizontalScrollView horizontal = new android.widget.HorizontalScrollView(root.getContext());
-                TextView text = new TextView(root.getContext()); text.setTextColor(Color.WHITE); text.setTextSize(12);
-                text.setTypeface(android.graphics.Typeface.MONOSPACE); text.setText(table.toString());
-                horizontal.addView(text); scroll.addView(horizontal); busDisplay.addView(scroll, new LinearLayout.LayoutParams(-1, 150));
+                horizontal.addView(table);eventScroll.addView(horizontal);busDisplay.addView(eventScroll,new LinearLayout.LayoutParams(-1,150));
+                ScrollView scroll=eventScroll;scroll.post(()->{if(active && scroll==eventScroll)scroll.scrollTo(0,scrollY);});
             }
             busDisplay.setVisibility(busDisplay.getChildCount() == 0 ? View.GONE : View.VISIBLE);
         } catch (Exception error) { record(error); }
@@ -590,6 +675,8 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
     }
     private void close() throws Exception {
         active = false;
+        tableRows.clear();jumpButtons.clear();eventScroll=null;
+        java.util.Arrays.fill(selectedPackets,null);
         if(annotations!=null){annotations.close();annotations=null;}
         if (optionPopup != null) { optionPopup.dismiss(); optionPopup = null; }
         if (busDisplay != null) { waveform.removeView(busDisplay); busDisplay = null; }
@@ -630,7 +717,13 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
                 "listeners", buttons.size() + items.size(), "observer", observing,
                 "capturePhase", capture.phase(), "captureBusy", capture.busy(), "captureReport", capture.report(),
                 "decodeReport", decoder.report(), "busDisplayVisible", busDisplay != null && busDisplay.getVisibility() == View.VISIBLE,
-                "annotations", annotations==null?new JSONObject():annotations.snapshot());
+                "annotations", annotations==null?new JSONObject():annotations.snapshot(),"navigation",navigation());
+    }
+    private JSONObject navigation() throws Exception {
+        JSONArray result=new JSONArray();
+        for(int i=0;i<4;i++)result.put(json("slot",i+1,"selection",selectedPackets[i],"unavailable",jumpUnavailable(i+1),
+                "jumpEnabled",jumpButtons.containsKey(i+1)&&jumpButtons.get(i+1).isEnabled()));
+        return json("slots",result,"history",jumpHistory);
     }
     private int slot(Object param) throws Exception {
         Object id = call(param, "getServiceId");
@@ -687,7 +780,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
             if (!method.getName().equals(name) || method.getParameterTypes().length != args.length) continue;
             Class<?>[] types = method.getParameterTypes(); boolean matches = true;
             for (int i = 0; i < args.length; i++) {
-                Class<?> t = types[i]; if (t == int.class) t = Integer.class; if (t == boolean.class) t = Boolean.class;
+                Class<?> t = types[i]; if (t == int.class) t = Integer.class; if (t == boolean.class) t = Boolean.class; if (t == long.class) t = Long.class;
                 if (args[i] != null && !t.isInstance(args[i])) matches = false;
             }
             if (matches) { method.setAccessible(true); return method.invoke(object instanceof Class ? null : object, args); }

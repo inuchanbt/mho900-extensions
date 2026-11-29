@@ -129,6 +129,7 @@ try:
                                            'integration/sparrow26/RuntimeDecode.java',
                                            'integration/sparrow26/RuntimeAnnotations.java',
                                            'src/mho984/pd/WaveformTimeline.java',
+                                           'src/mho984/pd/PacketNavigation.java',
                                            'src/mho984/pd/RecordGate.java',
                                            'build/menu-probe/runtime-dex/classes.dex']}
     (OUT / 'before.json').write_text(json.dumps(result, indent=2))

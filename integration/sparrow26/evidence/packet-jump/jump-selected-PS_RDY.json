@@ -1,0 +1,503 @@
+{
+  "installed": true,
+  "pid": 1193,
+  "selfTest": "GoodCRC header=0x0241 CRC=OK frames=1 source=synthetic",
+  "slots": [
+    {
+      "slot": 1,
+      "selected": true,
+      "stockType": "Decode_LIN",
+      "stockOn": false,
+      "usbPdOn": true,
+      "source": 1,
+      "format": "Hex",
+      "label": true,
+      "eventTable": true
+    },
+    {
+      "slot": 2,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": false,
+      "source": 1,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    },
+    {
+      "slot": 3,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": false,
+      "source": 0,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    },
+    {
+      "slot": 4,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": false,
+      "source": 1,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    }
+  ],
+  "views": [
+    {
+      "text": "Decode1  USB PD  D1  |  6 packets / 6 CRC OK",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        212,
+        905,
+        24
+      ]
+    },
+    {
+      "text": "Jump",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        236,
+        90,
+        40
+      ]
+    },
+    {
+      "text": "Decode1 D1  Selected packet -> center",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        172,
+        247,
+        259,
+        17
+      ]
+    },
+    {
+      "text": "    +212.560 us  SOP    Request          OK    82 18 3C D0 42 50 69 C6 7A 2C",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        276,
+        538,
+        22
+      ]
+    },
+    {
+      "text": "    +884.240 us  SOP    GoodCRC          OK    A1 09 F3 27 19 8F",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        298,
+        538,
+        32
+      ]
+    },
+    {
+      "text": "   +2205.440 us  SOP    Accept           OK    A3 01 43 CD F4 B3",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        330,
+        538,
+        32
+      ]
+    },
+    {
+      "text": "   +2789.680 us  SOP    GoodCRC          OK    81 00 F5 BB 41 63",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        362,
+        538,
+        32
+      ]
+    },
+    {
+      "text": "   +5131.200 us  SOP    PS_RDY           OK    A6 03 2A 58 8D 20",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        394,
+        538,
+        32
+      ]
+    }
+  ],
+  "errors": [],
+  "javaMethodHooks": 0,
+  "listeners": 3,
+  "observer": false,
+  "capturePhase": "",
+  "captureBusy": false,
+  "captureReport": {},
+  "decodeReport": {
+    "mode": "decode",
+    "active": true,
+    "running": false,
+    "records": 1,
+    "observedFrames": 6,
+    "observedCrcValidFrames": 6,
+    "mismatchedSnapshots": 0,
+    "controlCommands": [],
+    "channels": [
+      {
+        "channel": 1,
+        "rc": 0,
+        "samples": 500000,
+        "start": 0,
+        "bytesPerSample": 2,
+        "hardwareSampleRate": "50000000",
+        "timeUnitSeconds": 1e-15,
+        "intervalSeconds": 2e-08,
+        "originSeconds": -0.0015,
+        "timeStamp": "160987",
+        "sampleTimeStamp": "59372605834476",
+        "zeros": 88428,
+        "ones": 411572,
+        "edges": 1446,
+        "frames": [
+          {
+            "channel": 1,
+            "startSeconds": 0.00021255999999999988,
+            "endSeconds": 0.0006344799999999998,
+            "address": "SOP",
+            "message": "Request",
+            "status": "OK",
+            "header": 6274,
+            "wireHex": "82183cd0425069c67a2c"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.0008842400000000001,
+            "endSeconds": 0.0011637599999999998,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 2465,
+            "wireHex": "a109f327198f"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.00220544,
+            "endSeconds": 0.0024852000000000003,
+            "address": "SOP",
+            "message": "Accept",
+            "status": "OK",
+            "header": 419,
+            "wireHex": "a30143cdf4b3"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.0027896799999999997,
+            "endSeconds": 0.00307664,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 129,
+            "wireHex": "8100f5bb4163"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.005131200000000001,
+            "endSeconds": 0.005410959999999999,
+            "address": "SOP",
+            "message": "PS_RDY",
+            "status": "OK",
+            "header": 934,
+            "wireHex": "a6032a588d20"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.0057154400000000005,
+            "endSeconds": 0.0060021599999999994,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 641,
+            "wireHex": "8102d9da4f8d"
+          }
+        ],
+        "validFrames": 6,
+        "status": "6 packets / 6 CRC OK"
+      }
+    ],
+    "packetRecords": [
+      {
+        "channel": 1,
+        "rc": 0,
+        "samples": 500000,
+        "start": 0,
+        "bytesPerSample": 2,
+        "hardwareSampleRate": "50000000",
+        "timeUnitSeconds": 1e-15,
+        "intervalSeconds": 2e-08,
+        "originSeconds": -0.0015,
+        "timeStamp": "160987",
+        "sampleTimeStamp": "59372605834476",
+        "zeros": 88428,
+        "ones": 411572,
+        "edges": 1446,
+        "frames": [
+          {
+            "channel": 1,
+            "startSeconds": 0.00021255999999999988,
+            "endSeconds": 0.0006344799999999998,
+            "address": "SOP",
+            "message": "Request",
+            "status": "OK",
+            "header": 6274,
+            "wireHex": "82183cd0425069c67a2c"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.0008842400000000001,
+            "endSeconds": 0.0011637599999999998,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 2465,
+            "wireHex": "a109f327198f"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.00220544,
+            "endSeconds": 0.0024852000000000003,
+            "address": "SOP",
+            "message": "Accept",
+            "status": "OK",
+            "header": 419,
+            "wireHex": "a30143cdf4b3"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.0027896799999999997,
+            "endSeconds": 0.00307664,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 129,
+            "wireHex": "8100f5bb4163"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.005131200000000001,
+            "endSeconds": 0.005410959999999999,
+            "address": "SOP",
+            "message": "PS_RDY",
+            "status": "OK",
+            "header": 934,
+            "wireHex": "a6032a588d20"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.0057154400000000005,
+            "endSeconds": 0.0060021599999999994,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 641,
+            "wireHex": "8102d9da4f8d"
+          }
+        ],
+        "validFrames": 6,
+        "status": "6 packets / 6 CRC OK"
+      }
+    ]
+  },
+  "busDisplayVisible": true,
+  "annotations": {
+    "mainViewClass": "com.rigol.scope.views.baseview.MainWaveformView",
+    "mode": "Horizontal_YT",
+    "running": false,
+    "scaleFemtoseconds": "1000000000000",
+    "offsetFemtoseconds": "3500000000000",
+    "leftSeconds": -0.0015,
+    "rightSeconds": 0.0085,
+    "plot": [
+      12,
+      93,
+      1000,
+      415
+    ],
+    "slots": [
+      {
+        "slot": 1,
+        "channel": 1,
+        "current": true,
+        "observedRecordId": "59372605834476"
+      }
+    ],
+    "annotations": [
+      {
+        "slot": 1,
+        "channel": 1,
+        "recordId": "59372605834476",
+        "startSeconds": 0.00021255999999999988,
+        "endSeconds": 0.0006344799999999998,
+        "xStart": 183.25599670410156,
+        "xEnd": 225.447998046875,
+        "y": 183,
+        "message": "Request",
+        "status": "OK",
+        "selected": false,
+        "label": "Request @+212.560 us",
+        "labelVisible": true,
+        "labelLeft": 183.25599670410156,
+        "labelWidth": 135,
+        "labelRow": 0
+      },
+      {
+        "slot": 1,
+        "channel": 1,
+        "recordId": "59372605834476",
+        "startSeconds": 0.0008842400000000001,
+        "endSeconds": 0.0011637599999999998,
+        "xStart": 250.4239959716797,
+        "xEnd": 278.3760070800781,
+        "y": 183,
+        "message": "GoodCRC",
+        "status": "OK",
+        "selected": false,
+        "label": "GoodCRC @+884.240 us",
+        "labelVisible": true,
+        "labelLeft": 250.4239959716797,
+        "labelWidth": 144,
+        "labelRow": 1
+      },
+      {
+        "slot": 1,
+        "channel": 1,
+        "recordId": "59372605834476",
+        "startSeconds": 0.00220544,
+        "endSeconds": 0.0024852000000000003,
+        "xStart": 382.54400634765625,
+        "xEnd": 410.5199890136719,
+        "y": 183,
+        "message": "Accept",
+        "status": "OK",
+        "selected": false,
+        "label": "Accept @+2205.440 us",
+        "labelVisible": true,
+        "labelLeft": 382.54400634765625,
+        "labelWidth": 136,
+        "labelRow": 0
+      },
+      {
+        "slot": 1,
+        "channel": 1,
+        "recordId": "59372605834476",
+        "startSeconds": 0.0027896799999999997,
+        "endSeconds": 0.00307664,
+        "xStart": 440.9679870605469,
+        "xEnd": 469.66400146484375,
+        "y": 183,
+        "message": "GoodCRC",
+        "status": "OK",
+        "selected": false,
+        "label": "GoodCRC @+2789.680 us",
+        "labelVisible": true,
+        "labelLeft": 440.9679870605469,
+        "labelWidth": 151,
+        "labelRow": 1
+      },
+      {
+        "slot": 1,
+        "channel": 1,
+        "recordId": "59372605834476",
+        "startSeconds": 0.005131200000000001,
+        "endSeconds": 0.005410959999999999,
+        "xStart": 675.1199951171875,
+        "xEnd": 703.0960083007812,
+        "y": 183,
+        "message": "PS_RDY",
+        "status": "OK",
+        "selected": true,
+        "label": "PS_RDY @+5131.200 us",
+        "labelVisible": true,
+        "labelLeft": 675.1199951171875,
+        "labelWidth": 141,
+        "labelRow": 0
+      },
+      {
+        "slot": 1,
+        "channel": 1,
+        "recordId": "59372605834476",
+        "startSeconds": 0.0057154400000000005,
+        "endSeconds": 0.0060021599999999994,
+        "xStart": 733.5440063476562,
+        "xEnd": 762.2160034179688,
+        "y": 183,
+        "message": "GoodCRC",
+        "status": "OK",
+        "selected": false,
+        "label": "GoodCRC @+5715.440 us",
+        "labelVisible": true,
+        "labelLeft": 733.5440063476562,
+        "labelWidth": 151,
+        "labelRow": 1
+      }
+    ],
+    "titles": [
+      {
+        "slot": 1,
+        "x": 17,
+        "y": 210,
+        "text": "USB PD1 D1  6 packets"
+      }
+    ],
+    "observationAgeMillis": 304
+  },
+  "navigation": {
+    "slots": [
+      {
+        "slot": 1,
+        "selection": {
+          "channel": 1,
+          "startSeconds": 0.005131200000000001,
+          "endSeconds": 0.005410959999999999,
+          "address": "SOP",
+          "message": "PS_RDY",
+          "status": "OK",
+          "header": 934,
+          "wireHex": "a6032a588d20",
+          "recordId": "59372605834476",
+          "intervalSeconds": 2e-08,
+          "row": 4
+        },
+        "unavailable": "",
+        "jumpEnabled": true
+      },
+      {
+        "slot": 2,
+        "unavailable": "Enable USB PD and Event Table",
+        "jumpEnabled": false
+      },
+      {
+        "slot": 3,
+        "unavailable": "Enable USB PD and Event Table",
+        "jumpEnabled": false
+      },
+      {
+        "slot": 4,
+        "unavailable": "Enable USB PD and Event Table",
+        "jumpEnabled": false
+      }
+    ],
+    "history": []
+  }
+}

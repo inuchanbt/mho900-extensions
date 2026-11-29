@@ -213,6 +213,8 @@ rpc.exports = {
     control(name) { return invoke('control', [name]); },
     pick(label) { return invoke('pick', [label]); },
     hide() { return invoke('hide'); },
+    tablerow(slot, row) { return invoke('tableRow', [slot, row]); },
+    tablejump(slot) { return invoke('tableJump', [slot]); },
     capturereport() { return invoke('captureReport'); },
     status() { return Menu ? invoke('status') : {installed:false}; },
     async cleanup() {

@@ -14,7 +14,7 @@ import java.util.Locale;
 
 /** Owned, non-interactive drawing layer; no native listeners or saved settings are changed. */
 final class RuntimeAnnotations extends View implements ViewTreeObserver.OnPreDrawListener {
-    interface Source { boolean enabled(int slot); int channel(int slot); }
+    interface Source { boolean enabled(int slot); int channel(int slot); JSONObject selection(int slot); }
     private final ViewGroup host;
     private final RuntimeDecode decoder;
     private final Source source;
@@ -35,6 +35,10 @@ final class RuntimeAnnotations extends View implements ViewTreeObserver.OnPreDra
         tree=host.getViewTreeObserver();tree.addOnPreDrawListener(this);
     }
     JSONObject snapshot() { return state; }
+    Object horizontal() throws Exception {
+        if(main==null || !main.isAttachedToWindow())main=findMain(host);
+        return main==null || !main.isShown()?null:field(main,"horizontalParam");
+    }
     void close() {
         closed=true;
         if(tree!=null && tree.isAlive())tree.removeOnPreDrawListener(this);
@@ -69,6 +73,7 @@ final class RuntimeAnnotations extends View implements ViewTreeObserver.OnPreDra
         for(int i=0;i<4;i++) {
             int channel=source.channel(i);JSONObject data=decoder.latest(channel);
             signature.append('/').append(source.enabled(i)).append('/').append(channel).append('/').append(ids==null?"":ids.optString(""+channel));
+            signature.append('/').append(source.selection(i));
             if(data!=null)signature.append('/').append(data.optString("sampleTimeStamp")).append('/').append(data.optString("timeStamp")).append('/').append(data.optJSONArray("frames"));
         }
         if(key.equals(signature.toString()))return;key=signature.toString();plot=nextPlot;
@@ -87,6 +92,10 @@ final class RuntimeAnnotations extends View implements ViewTreeObserver.OnPreDra
             float[] right={plot.left-10,plot.left-10,plot.left-10};int visible=0,labels=0;
             for(int i=0;i<frames.length();i++) {
                 JSONObject frame=frames.getJSONObject(i);double start=frame.getDouble("startSeconds"),end=frame.getDouble("endSeconds");
+                JSONObject selection=source.selection(slot);
+                boolean selected=selection!=null && selection.optString("recordId").equals(record.getString("sampleTimeStamp"))
+                        && selection.optInt("channel",-1)==channel && selection.optString("wireHex").equals(frame.optString("wireHex"))
+                        && Math.abs(selection.optDouble("startSeconds")-start)<=Math.max(record.optDouble("intervalSeconds"),selection.optDouble("intervalSeconds"))*2;
                 double[] span=axis.clip(start,end);if(span==null)continue;
                 float x1=plot.left+(float)span[0],x2=plot.left+(float)span[1];
                 String text=frame.getString("message")+String.format(Locale.US," @%+.3f us",start*1e6);
@@ -94,7 +103,7 @@ final class RuntimeAnnotations extends View implements ViewTreeObserver.OnPreDra
                 int row=-1;for(int j=0;j<3;j++)if(lx>=right[j]+3){row=j;right[j]=lx+width;break;}
                 JSONObject item=new JSONObject().put("slot",slot+1).put("channel",channel).put("recordId",record.getString("sampleTimeStamp"))
                         .put("startSeconds",start).put("endSeconds",end).put("xStart",x1).put("xEnd",x2).put("y",y)
-                        .put("message",frame.getString("message")).put("status",frame.getString("status"))
+                        .put("message",frame.getString("message")).put("status",frame.getString("status")).put("selected",selected)
                         .put("label",text).put("labelVisible",row>=0).put("labelLeft",lx).put("labelWidth",width).put("labelRow",row);
                 next.put(item);visible++;if(row>=0)labels++;
             }
@@ -120,6 +129,7 @@ final class RuntimeAnnotations extends View implements ViewTreeObserver.OnPreDra
             paint.setTextSize(12);paint.setStrokeWidth(1.5f);
             for(int i=0;i<annotations.length();i++) {
                 JSONObject a=annotations.getJSONObject(i);int color=COLORS[a.getInt("slot")-1];
+                if(a.optBoolean("selected"))color=0xffffff66;
                 if(!a.getString("status").equals("OK"))color=0xffffc454;
                 float x1=(float)a.getDouble("xStart"),x2=(float)a.getDouble("xEnd"),y=(float)a.getDouble("y");
                 paint.setColor(color);canvas.drawLine(x1,y,x2,y,paint);canvas.drawLine(x1,y-5,x1,y+5,paint);canvas.drawLine(x2,y-5,x2,y+5,paint);

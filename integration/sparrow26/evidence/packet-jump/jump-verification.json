@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "jumps": [
+    {
+      "message": "PS_RDY",
+      "entryPoint": "table button",
+      "targetSeconds": 0.00527108,
+      "scpiOffsetSeconds": 0.00527108,
+      "selectedPixelCenter": 512.0039978027344
+    },
+    {
+      "message": "Request",
+      "entryPoint": "native Decode Jump",
+      "targetSeconds": 0.00042352000000000004,
+      "scpiOffsetSeconds": 0.00042352,
+      "selectedPixelCenter": 512.0
+    }
+  ],
+  "selectedAnnotationCentered": true,
+  "timeScaleAndStopPreserved": true,
+  "runAndReplacedRecordBlocked": true,
+  "wideTableRetainedAfterPan": true,
+  "hostReplayAndIndependentCrc32": true,
+  "replayedFrames": 6,
+  "packedTraceSha256": "811cb3e19d98f68eab0a0521485406001cc5810d6b480d576f84ae8594f86c9c",
+  "sameSparrowProcess": true,
+  "apkAndBootFilesUnchanged": true,
+  "noNewTombstones": true,
+  "noRemainingFridaMaps": true,
+  "annotationsAndTableRowsRemoved": true,
+  "workerStopped": true
+}

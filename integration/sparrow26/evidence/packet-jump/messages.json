@@ -1,0 +1,344 @@
+[
+  {
+    "type": "send",
+    "payload": {
+      "event": "USB_PD_JAVA_MENU_INSTALLED",
+      "pid": 1193,
+      "token": "62efc4745ce5454bad4ace200e5bc0cc",
+      "javaMethodHooks": 0,
+      "decoderOnly": false
+    }
+  },
+  {
+    "type": "send",
+    "payload": {
+      "event": "USB_PD_DECODE_TRACE",
+      "format": "MSB-first packed bits",
+      "mode": "decode",
+      "runningBefore": false,
+      "runningAfter": false,
+      "channel": 1,
+      "rc": 0,
+      "samples": 500000,
+      "start": 0,
+      "bytesPerSample": 2,
+      "hardwareSampleRate": "50000000",
+      "timeUnitSeconds": 1e-15,
+      "intervalSeconds": 2e-08,
+      "originSeconds": -0.0015,
+      "timeStamp": "160987",
+      "sampleTimeStamp": "59372605834476",
+      "zeros": 88428,
+      "ones": 411572,
+      "edges": 1446
+    },
+    "binary_file": "capture-1.bin",
+    "binary_sha256": "811cb3e19d98f68eab0a0521485406001cc5810d6b480d576f84ae8594f86c9c"
+  },
+  {
+    "type": "send",
+    "payload": {
+      "event": "USB_PD_DECODE_TRACE",
+      "format": "MSB-first packed bits",
+      "mode": "decode",
+      "runningBefore": false,
+      "runningAfter": false,
+      "channel": 1,
+      "rc": 0,
+      "samples": 500000,
+      "start": 0,
+      "bytesPerSample": 2,
+      "hardwareSampleRate": "50000000",
+      "timeUnitSeconds": 1e-15,
+      "intervalSeconds": 2e-08,
+      "originSeconds": 0.00027108000000000004,
+      "timeStamp": "160988",
+      "sampleTimeStamp": "59372605834476",
+      "zeros": 80876,
+      "ones": 419124,
+      "edges": 1325
+    },
+    "binary_file": "capture-2.bin",
+    "binary_sha256": "8c34036135b09faf177cacbd80b5f0a889aab5d12d4d5b0c7d83ffe82fee8188"
+  },
+  {
+    "type": "send",
+    "payload": {
+      "event": "USB_PD_DECODE_TRACE",
+      "format": "MSB-first packed bits",
+      "mode": "decode",
+      "runningBefore": false,
+      "runningAfter": false,
+      "channel": 1,
+      "rc": 0,
+      "samples": 500000,
+      "start": 0,
+      "bytesPerSample": 2,
+      "hardwareSampleRate": "50000000",
+      "timeUnitSeconds": 1e-15,
+      "intervalSeconds": 2e-08,
+      "originSeconds": -0.00457648,
+      "timeStamp": "160989",
+      "sampleTimeStamp": "59372605834476",
+      "zeros": 74020,
+      "ones": 425980,
+      "edges": 1215
+    },
+    "binary_file": "capture-3.bin",
+    "binary_sha256": "c5c0f30d8de0d29844b3f96a099563b1070b58961ae39c146ff3008da0090924"
+  },
+  {
+    "type": "send",
+    "payload": {
+      "event": "USB_PD_DECODE_TRACE",
+      "format": "MSB-first packed bits",
+      "mode": "decode",
+      "runningBefore": true,
+      "runningAfter": true,
+      "channel": 1,
+      "rc": 0,
+      "samples": 1000000,
+      "start": 0,
+      "bytesPerSample": 2,
+      "hardwareSampleRate": "1000000000",
+      "timeUnitSeconds": 1e-15,
+      "intervalSeconds": 1e-08,
+      "originSeconds": -0.00457648,
+      "timeStamp": "160990",
+      "sampleTimeStamp": "59372605834476",
+      "zeros": 147230,
+      "ones": 852770,
+      "edges": 1209
+    },
+    "binary_file": "capture-4.bin",
+    "binary_sha256": "e9285938b280c1e28d0436eaf6833d3e716857f5304f50f234e9e090946f693d"
+  },
+  {
+    "type": "send",
+    "payload": {
+      "event": "USB_PD_DECODE_TRACE",
+      "format": "MSB-first packed bits",
+      "mode": "decode",
+      "runningBefore": true,
+      "runningAfter": true,
+      "channel": 1,
+      "rc": 0,
+      "samples": 1000000,
+      "start": 0,
+      "bytesPerSample": 2,
+      "hardwareSampleRate": "1000000000",
+      "timeUnitSeconds": 1e-15,
+      "intervalSeconds": 1e-08,
+      "originSeconds": -0.00457648,
+      "timeStamp": "160991",
+      "sampleTimeStamp": "61110679056652",
+      "zeros": 147230,
+      "ones": 852770,
+      "edges": 1209
+    },
+    "binary_file": "capture-5.bin",
+    "binary_sha256": "e9285938b280c1e28d0436eaf6833d3e716857f5304f50f234e9e090946f693d"
+  },
+  {
+    "type": "send",
+    "payload": {
+      "event": "USB_PD_DECODE_TRACE",
+      "format": "MSB-first packed bits",
+      "mode": "decode",
+      "runningBefore": true,
+      "runningAfter": true,
+      "channel": 1,
+      "rc": 0,
+      "samples": 1000000,
+      "start": 0,
+      "bytesPerSample": 2,
+      "hardwareSampleRate": "50000000",
+      "timeUnitSeconds": 1e-15,
+      "intervalSeconds": 2.0000000000000002e-07,
+      "originSeconds": -0.1,
+      "timeStamp": "161068",
+      "sampleTimeStamp": "61300216771992",
+      "zeros": 8900,
+      "ones": 991100,
+      "edges": 1448
+    },
+    "binary_file": "capture-6.bin",
+    "binary_sha256": "0884711826b44d3001e7af8319878c9f306ae18f4fdca7f7dd78797a65b80f11"
+  },
+  {
+    "type": "send",
+    "payload": {
+      "event": "USB_PD_JAVA_MENU_REMOVED",
+      "pid": 1193,
+      "token": "62efc4745ce5454bad4ace200e5bc0cc",
+      "removed": true,
+      "listeners": 0,
+      "panels": 0,
+      "observer": false,
+      "errors": [],
+      "captureReport": {},
+      "decodeReport": {
+        "mode": "decode",
+        "active": false,
+        "running": true,
+        "records": 76,
+        "observedFrames": 32,
+        "observedCrcValidFrames": 30,
+        "mismatchedSnapshots": 0,
+        "controlCommands": [],
+        "channels": [
+          {
+            "channel": 1,
+            "rc": 0,
+            "samples": 1000000,
+            "start": 0,
+            "bytesPerSample": 2,
+            "hardwareSampleRate": "50000000",
+            "timeUnitSeconds": 1e-15,
+            "intervalSeconds": 2.0000000000000002e-07,
+            "originSeconds": -0.1,
+            "timeStamp": "161070",
+            "sampleTimeStamp": "61305680161134",
+            "flat": 1,
+            "zeros": 0,
+            "ones": 1000000,
+            "edges": 0,
+            "frames": [],
+            "validFrames": 0,
+            "status": "No USB PD packets in this record"
+          }
+        ],
+        "packetRecords": [
+          {
+            "channel": 1,
+            "rc": 0,
+            "samples": 1000000,
+            "start": 0,
+            "bytesPerSample": 2,
+            "hardwareSampleRate": "50000000",
+            "timeUnitSeconds": 1e-15,
+            "intervalSeconds": 2.0000000000000002e-07,
+            "originSeconds": -0.1,
+            "timeStamp": "161068",
+            "sampleTimeStamp": "61300216771992",
+            "zeros": 8900,
+            "ones": 991100,
+            "edges": 1448,
+            "frames": [
+              {
+                "channel": 1,
+                "startSeconds": 0.00021259999999999335,
+                "endSeconds": 0.000634599999999999,
+                "address": "SOP",
+                "message": "Request",
+                "status": "OK",
+                "header": 7298,
+                "wireHex": "821c3cd04250a960fad9"
+              },
+              {
+                "channel": 1,
+                "startSeconds": 0.0008841999999999878,
+                "endSeconds": 0.0011639999999999984,
+                "address": "SOP",
+                "message": "GoodCRC",
+                "status": "OK",
+                "header": 3489,
+                "wireHex": "a10deae37488"
+              },
+              {
+                "channel": 1,
+                "startSeconds": 0.002317799999999995,
+                "endSeconds": 0.002597199999999994,
+                "address": "SOP",
+                "message": "Accept",
+                "status": "OK",
+                "header": 2467,
+                "wireHex": "a30971452fbd"
+              },
+              {
+                "channel": 1,
+                "startSeconds": 0.002901999999999988,
+                "endSeconds": 0.0031885999999999998,
+                "address": "SOP",
+                "message": "GoodCRC",
+                "status": "OK",
+                "header": 2177,
+                "wireHex": "8108c7339a6d"
+              },
+              {
+                "channel": 1,
+                "startSeconds": 0.00588459999999999,
+                "endSeconds": 0.0061644000000000004,
+                "address": "SOP",
+                "message": "PS_RDY",
+                "status": "OK",
+                "header": 2982,
+                "wireHex": "a60b18d0562e"
+              },
+              {
+                "channel": 1,
+                "startSeconds": 0.006468799999999997,
+                "endSeconds": 0.006755799999999992,
+                "address": "SOP",
+                "message": "GoodCRC",
+                "status": "OK",
+                "header": 2689,
+                "wireHex": "810aeb529483"
+              }
+            ],
+            "validFrames": 6,
+            "status": "6 packets / 6 CRC OK"
+          }
+        ],
+        "workerStopped": true
+      },
+      "annotationsRemoved": true,
+      "tableRowsRemoved": true,
+      "jumpHistory": [
+        {
+          "slot": 1,
+          "status": "requested",
+          "selection": {
+            "channel": 1,
+            "startSeconds": 0.005131200000000001,
+            "endSeconds": 0.005410959999999999,
+            "address": "SOP",
+            "message": "PS_RDY",
+            "status": "OK",
+            "header": 934,
+            "wireHex": "a6032a588d20",
+            "recordId": "59372605834476",
+            "intervalSeconds": 2e-08,
+            "row": 4
+          },
+          "offsetBeforeFemtoseconds": "3500000000000",
+          "targetFemtoseconds": "5271080000000",
+          "acceptedFemtoseconds": "5271080000000",
+          "scaleFemtoseconds": "1000000000000"
+        },
+        {
+          "slot": 1,
+          "status": "requested",
+          "selection": {
+            "channel": 1,
+            "startSeconds": 0.00021255999999999988,
+            "endSeconds": 0.0006344799999999998,
+            "address": "SOP",
+            "message": "Request",
+            "status": "OK",
+            "header": 6274,
+            "wireHex": "82183cd0425069c67a2c",
+            "recordId": "59372605834476",
+            "intervalSeconds": 2e-08,
+            "row": 0
+          },
+          "offsetBeforeFemtoseconds": "5271080000000",
+          "targetFemtoseconds": "423520000000",
+          "acceptedFemtoseconds": "423520000000",
+          "scaleFemtoseconds": "1000000000000"
+        }
+      ],
+      "uiBarrierCompleted": true
+    }
+  }
+]
