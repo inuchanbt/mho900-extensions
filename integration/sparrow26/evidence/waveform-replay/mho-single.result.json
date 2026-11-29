@@ -1,0 +1,13 @@
+{
+  "devicePath": "/data/UserData/USBPD1_014654_0010.csv",
+  "sha256": "ce8e7dd9d8b6cf8ce97b3d013d07bb0105d1cd7e3d0b83a2f349af54eecffd23",
+  "rows": 10,
+  "crcVerified": 10,
+  "recordIds": [
+    "98010234707438"
+  ],
+  "full": false,
+  "hostPressedNs": 1795970778446269300,
+  "hostSavedNs": 1795970782187482200,
+  "session": "session-eaac73fbcb63400aad0d7859dc43f96e"
+}

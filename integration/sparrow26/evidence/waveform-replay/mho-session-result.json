@@ -1,0 +1,788 @@
+{
+  "token": "eaac73fbcb63400aad0d7859dc43f96e",
+  "remote_directory": "/data/local/tmp/mho984-pd-probe-eaac73fbcb63400aad0d7859dc43f96e",
+  "loaded": true,
+  "sparrow_pid_before": 1190,
+  "sparrow_start_ticks_before": "3567",
+  "tombstones_before": "total 1152\r\n-rw------- 1 system system 588876 2026-11-28 18:04 tombstone_00",
+  "process_checks": [
+    {
+      "method": "install",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "open",
+      "args": [
+        1
+      ],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "choices",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "clickchoice",
+      "args": [
+        "USB PD"
+      ],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "control",
+      "args": [
+        "source"
+      ],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "pick",
+      "args": [
+        "D1"
+      ],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "control",
+      "args": [
+        "on"
+      ],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "control",
+      "args": [
+        "table"
+      ],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "hide",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "health",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "health",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "health",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "cancelexport",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "open",
+      "args": [
+        1
+      ],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "control",
+      "args": [
+        "export"
+      ],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "health",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "savecsv",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "cancelexport",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "hide",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "health",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "health",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "health",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "cancelexport",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "open",
+      "args": [
+        1
+      ],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "control",
+      "args": [
+        "export"
+      ],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "health",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "savecsv",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "cancelexport",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "hide",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "health",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "health",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "health",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "cancelexport",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "open",
+      "args": [
+        1
+      ],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "control",
+      "args": [
+        "export"
+      ],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "health",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "savecsv",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "cancelexport",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "hide",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "health",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "health",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "health",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "cancelexport",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "open",
+      "args": [
+        1
+      ],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "control",
+      "args": [
+        "export"
+      ],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "health",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "savecsv",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "cancelexport",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "hide",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    },
+    {
+      "method": "status",
+      "args": [],
+      "pid": 1190,
+      "start_ticks": "3567",
+      "unchanged": true
+    }
+  ],
+  "selinux_before": "Disabled",
+  "fingerprint_method": "host SHA-256 of complete APK/boot-file reads",
+  "hashes_before": {
+    "/data/app/com.rigol.scope-2/base.apk": "6a08d97ff903e97c1c99792b69eef9b0a3bec0b43fe348e4af93861673bbec6b",
+    "/rigol/shell/bootApp.sh": "58046343b65b32d0090008f9b2bc68f7ea3d91bd6bbc7d258579c15eeeb7c824",
+    "/rigol/shell/start_rigol_app.sh": "5f3d4e54cad39adcd5439ab04b13ccd14df707a8675d77303e9bfa293d98fac3",
+    "/init.rc": "8e7e7d00fad3b1796a28dff35022623c66da343b40e36ea0d33025fc296c5358"
+  },
+  "source_sha256": {
+    "integration\\sparrow26\\menu-extension.js": "45310ca9975d6a9bf335eeb6325667a7f7948a053a4e059ba3a527594eff9c1d",
+    "integration/sparrow26/RuntimeMenu.java": "67960c30fcc929ba011558ccb9afbac36afc5175eec9436e0b641fab0bf3697c",
+    "integration/sparrow26/RuntimeCapture.java": "e8de5687d97afc446ed9b6b7a50ae69fa58d748108dd5d33099869852e6d0ff3",
+    "integration/sparrow26/RuntimeDecode.java": "f47cb95b5db43b933f6e5beef5a9a47975d97a65ccd4778c55272990deca6dba",
+    "integration/sparrow26/RuntimeAnnotations.java": "913aa42dabb1e1487a6e58fff9465e67aef30dee4bfdedb93fa2c7b925feb825",
+    "integration/sparrow26/RuntimeExport.java": "743881271b4aa0ba8d85f6dc8d2435fb141e8a4a662029af7ad0835fa95f5a59",
+    "src/mho984/pd/PacketCsv.java": "01afc905a3fe8624fb22f79b75600e9b0813840cae3c1ad5307088871b385b8a",
+    "src/mho984/pd/PacketHistory.java": "f487f3e6936df974678c691a00f71ff9ba972804af420548b2b8a61ff45afd90",
+    "src/mho984/pd/WaveformReplay.java": "cadb73761114b3875ae80fe2bd8f6ece3ae647373990e9fed1e14d53a8ef6df3",
+    "src/mho984/pd/WaveformTimeline.java": "a15c75be55432835f73f4bbf5c6683e893726664534777855d4942de6ea58fde",
+    "src/mho984/pd/PacketNavigation.java": "2fe13e95ba92ecbc7ebf9d1ab00c30653c32c2c6b2477769f2a1bff9226f8027",
+    "src/mho984/pd/RecordGate.java": "43b3dd7e4605e66f35e9f7faddb5adbec8e40063ac37b7606a86ff5fccce99b6",
+    "build/menu-probe/runtime-dex/classes.dex": "9cb01c3c7db257143cdb2c424bb71d6e47edd800cb5984c83a8661e400e9f9e6"
+  },
+  "injector_version": "16.5.9",
+  "controller_active": false,
+  "menu_cleanup": {
+    "removed": true,
+    "listeners": 0,
+    "panels": 0,
+    "observer": false,
+    "errors": [],
+    "captureReport": {},
+    "decodeReport": {
+      "mode": "decode",
+      "active": false,
+      "running": true,
+      "records": 292,
+      "observedFrames": 137,
+      "observedCrcValidFrames": 136,
+      "replayAliases": 4,
+      "lastReplay": {
+        "channel": 1,
+        "recordId": "98351358804268",
+        "historyRecordId": "98349632884628",
+        "frames": 14,
+        "running": true
+      },
+      "mismatchedSnapshots": 0,
+      "controlCommands": [],
+      "channels": [
+        {
+          "channel": 1,
+          "rc": 0,
+          "samples": 1000,
+          "start": 0,
+          "bytesPerSample": 2,
+          "hardwareSampleRate": "50000000",
+          "timeUnitSeconds": 1e-15,
+          "intervalSeconds": 2e-08,
+          "originSeconds": -1e-05,
+          "timeStamp": "1002238",
+          "sampleTimeStamp": "98727713858731",
+          "flat": 1,
+          "zeros": 0,
+          "ones": 1000,
+          "edges": 0,
+          "frames": [],
+          "validFrames": 0,
+          "status": "No USB PD packets in this record",
+          "displayRevision": 292
+        }
+      ],
+      "packetRecords": [
+        {
+          "channel": 1,
+          "rc": 0,
+          "samples": 1000000,
+          "start": 0,
+          "bytesPerSample": 2,
+          "hardwareSampleRate": "50000000",
+          "timeUnitSeconds": 1e-15,
+          "intervalSeconds": 2.0000000000000002e-07,
+          "originSeconds": -0.05,
+          "timeStamp": "1001189",
+          "sampleTimeStamp": "98351358804268",
+          "zeros": 28918,
+          "ones": 971082,
+          "edges": 4588,
+          "frames": [
+            {
+              "channel": 1,
+              "startSeconds": 0.0002085999999999963,
+              "endSeconds": 0.0004899999999999974,
+              "address": "SOP",
+              "message": "Get_Sink_Cap",
+              "status": "OK",
+              "header": 2472,
+              "wireHex": "a809ba9cdb5e"
+            },
+            {
+              "channel": 1,
+              "startSeconds": 0.0007939999999999961,
+              "endSeconds": 0.0010801999999999964,
+              "address": "SOP",
+              "message": "GoodCRC",
+              "status": "OK",
+              "header": 2177,
+              "wireHex": "8108c7339a6d"
+            },
+            {
+              "channel": 1,
+              "startSeconds": 0.006270599999999994,
+              "endSeconds": 0.007499799999999994,
+              "address": "SOP",
+              "message": "Sink_Capabilities",
+              "status": "OK",
+              "header": 31876,
+              "wireHex": "847c2c9101102cd102002cc103002cb10400f4410600f4b104e06421a4c12c8cd5c5"
+            },
+            {
+              "channel": 1,
+              "startSeconds": 0.007836599999999999,
+              "endSeconds": 0.008118199999999999,
+              "address": "SOP",
+              "message": "GoodCRC",
+              "status": "OK",
+              "header": 3425,
+              "wireHex": "610da4348e43"
+            },
+            {
+              "channel": 1,
+              "startSeconds": 0.011061999999999995,
+              "endSeconds": 0.011343399999999997,
+              "address": "SOP",
+              "message": "Get_Sink_Cap_Extended",
+              "status": "OK",
+              "header": 2998,
+              "wireHex": "b60b49c29464"
+            },
+            {
+              "channel": 1,
+              "startSeconds": 0.0116478,
+              "endSeconds": 0.011934199999999999,
+              "address": "SOP",
+              "message": "GoodCRC",
+              "status": "OK",
+              "header": 2689,
+              "wireHex": "810aeb529483"
+            },
+            {
+              "channel": 1,
+              "startSeconds": 0.0162374,
+              "endSeconds": 0.017466999999999996,
+              "address": "SOP",
+              "message": "Sink_Capabilities_Extended",
+              "status": "OK",
+              "header": 65167,
+              "wireHex": "8ffe1880ffff00000000000001010101000000000025003c64003cf000004533daa6"
+            },
+            {
+              "channel": 1,
+              "startSeconds": 0.017803,
+              "endSeconds": 0.018084199999999995,
+              "address": "SOP",
+              "message": "GoodCRC",
+              "status": "OK",
+              "header": 3937,
+              "wireHex": "610f885580ad"
+            },
+            {
+              "channel": 1,
+              "startSeconds": 0.04581539999999999,
+              "endSeconds": 0.04689059999999999,
+              "address": "SOP",
+              "message": "Source_Capabilities",
+              "status": "OK",
+              "header": 28065,
+              "wireHex": "a16d2c9181082cd102002cb10400f4410600f4b104e06432a4c9361c20a0"
+            },
+            {
+              "channel": 1,
+              "startSeconds": 0.0471946,
+              "endSeconds": 0.047480999999999995,
+              "address": "SOP",
+              "message": "GoodCRC",
+              "status": "OK",
+              "header": 3201,
+              "wireHex": "810cdef7f76a"
+            },
+            {
+              "channel": 1,
+              "startSeconds": 0.053895799999999994,
+              "endSeconds": 0.05431699999999999,
+              "address": "SOP",
+              "message": "Request",
+              "status": "OK",
+              "header": 4226,
+              "wireHex": "82102cb14410369d8025"
+            },
+            {
+              "channel": 1,
+              "startSeconds": 0.05465339999999999,
+              "endSeconds": 0.054935,
+              "address": "SOP",
+              "message": "GoodCRC",
+              "status": "OK",
+              "header": 353,
+              "wireHex": "61018f78384a"
+            },
+            {
+              "channel": 1,
+              "startSeconds": 0.0587042,
+              "endSeconds": 0.05898579999999999,
+              "address": "SOP",
+              "message": "Accept",
+              "status": "OK",
+              "header": 4003,
+              "wireHex": "a30f44e04c54"
+            },
+            {
+              "channel": 1,
+              "startSeconds": 0.059289800000000004,
+              "endSeconds": 0.0595758,
+              "address": "SOP",
+              "message": "GoodCRC",
+              "status": "OK",
+              "header": 3713,
+              "wireHex": "810ef296f984"
+            }
+          ],
+          "validFrames": 14,
+          "status": "14 packets / 14 CRC OK",
+          "displayRevision": 115
+        }
+      ],
+      "workerStopped": true
+    },
+    "annotationsRemoved": true,
+    "tableRowsRemoved": true,
+    "jumpHistory": [],
+    "export": {
+      "state": "save-dialog",
+      "slot": 1,
+      "channel": 1,
+      "format": "Hex",
+      "recordCount": 8,
+      "historyFull": false,
+      "rows": 81,
+      "stagingFile": "/data/local/tmp/mho984-pd-probe-eaac73fbcb63400aad0d7859dc43f96e/oat/usb-pd-csv/USBPD1_014813_004.csv",
+      "sha256": "c7aa57e75dee24c6c92e22b6bffa02a7f6f5b16cc690f6fe8f417aa3f5fb5930",
+      "bytes": 19314,
+      "prefix": "USBPD1_014813_004",
+      "writerThread": "USB-PD-CSV",
+      "writerMillis": 95,
+      "snapshotAcquisition": "immutable O(1) handle",
+      "savedFiles": [
+        {
+          "path": "/data/UserData/USBPD1_014813_0040.csv",
+          "bytes": 19314,
+          "sha256": "c7aa57e75dee24c6c92e22b6bffa02a7f6f5b16cc690f6fe8f417aa3f5fb5930"
+        }
+      ],
+      "workerStopped": true,
+      "saveUiRestored": true,
+      "stagingRemoved": true,
+      "busy": false,
+      "exports": [
+        {
+          "state": "save-dialog",
+          "slot": 1,
+          "channel": 1,
+          "format": "Hex",
+          "recordCount": 1,
+          "historyFull": false,
+          "rows": 10,
+          "stagingFile": "/data/local/tmp/mho984-pd-probe-eaac73fbcb63400aad0d7859dc43f96e/oat/usb-pd-csv/USBPD1_014654_001.csv",
+          "sha256": "ce8e7dd9d8b6cf8ce97b3d013d07bb0105d1cd7e3d0b83a2f349af54eecffd23",
+          "bytes": 2600,
+          "prefix": "USBPD1_014654_001",
+          "writerThread": "USB-PD-CSV",
+          "writerMillis": 20,
+          "snapshotAcquisition": "immutable O(1) handle"
+        },
+        {
+          "state": "save-dialog",
+          "slot": 1,
+          "channel": 1,
+          "format": "Hex",
+          "recordCount": 3,
+          "historyFull": false,
+          "rows": 27,
+          "stagingFile": "/data/local/tmp/mho984-pd-probe-eaac73fbcb63400aad0d7859dc43f96e/oat/usb-pd-csv/USBPD1_014736_002.csv",
+          "sha256": "acfe95683a9a9eb98cd7d33cd1dc49473cb29f88bed20c41018ebec916bbbf59",
+          "bytes": 6690,
+          "prefix": "USBPD1_014736_002",
+          "writerThread": "USB-PD-CSV",
+          "writerMillis": 27,
+          "snapshotAcquisition": "immutable O(1) handle"
+        },
+        {
+          "state": "save-dialog",
+          "slot": 1,
+          "channel": 1,
+          "format": "Hex",
+          "recordCount": 5,
+          "historyFull": false,
+          "rows": 47,
+          "stagingFile": "/data/local/tmp/mho984-pd-probe-eaac73fbcb63400aad0d7859dc43f96e/oat/usb-pd-csv/USBPD1_014754_003.csv",
+          "sha256": "4cb9b03276da6afe9c9599980c7ee71537a4401e22e8b7d5f680974a198b9b7e",
+          "bytes": 11264,
+          "prefix": "USBPD1_014754_003",
+          "writerThread": "USB-PD-CSV",
+          "writerMillis": 40,
+          "snapshotAcquisition": "immutable O(1) handle"
+        },
+        {
+          "state": "save-dialog",
+          "slot": 1,
+          "channel": 1,
+          "format": "Hex",
+          "recordCount": 8,
+          "historyFull": false,
+          "rows": 81,
+          "stagingFile": "/data/local/tmp/mho984-pd-probe-eaac73fbcb63400aad0d7859dc43f96e/oat/usb-pd-csv/USBPD1_014813_004.csv",
+          "sha256": "c7aa57e75dee24c6c92e22b6bffa02a7f6f5b16cc690f6fe8f417aa3f5fb5930",
+          "bytes": 19314,
+          "prefix": "USBPD1_014813_004",
+          "writerThread": "USB-PD-CSV",
+          "writerMillis": 95,
+          "snapshotAcquisition": "immutable O(1) handle"
+        }
+      ],
+      "saveShowing": false,
+      "savePath": "/data/UserData",
+      "savePrefix": "RigolDS",
+      "saveFileType": 0,
+      "saveFileProc": "FUNC_SAVE_IMG"
+    },
+    "uiBarrierCompleted": true
+  },
+  "injector_exit": 0,
+  "post_detach_observation_seconds": 10,
+  "same_sparrow_process": true,
+  "sparrow_pid_after": 1190,
+  "sparrow_start_ticks_after": "3567",
+  "hashes_after": {
+    "/data/app/com.rigol.scope-2/base.apk": "6a08d97ff903e97c1c99792b69eef9b0a3bec0b43fe348e4af93861673bbec6b",
+    "/rigol/shell/bootApp.sh": "58046343b65b32d0090008f9b2bc68f7ea3d91bd6bbc7d258579c15eeeb7c824",
+    "/rigol/shell/start_rigol_app.sh": "5f3d4e54cad39adcd5439ab04b13ccd14df707a8675d77303e9bfa293d98fac3",
+    "/init.rc": "8e7e7d00fad3b1796a28dff35022623c66da343b40e36ea0d33025fc296c5358"
+  },
+  "apk_and_boot_files_unchanged": true,
+  "selinux_after": "Disabled",
+  "remaining_agent_maps": [],
+  "tombstones_after": "total 1152\r\n-rw------- 1 system system 588876 2026-11-28 18:04 tombstone_00",
+  "tombstones_unchanged": true,
+  "scpi_identity_unchanged": true,
+  "temporary_directory_removed": true
+}

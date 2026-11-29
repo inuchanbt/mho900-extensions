@@ -187,9 +187,11 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
                 PacketHistory.Snapshot h=menu.decoder.history(menu.settings[i].source);
                 logs.put(json("slot",i+1,"channel",h.channel,"packets",h.packets,"records",h.records,"full",h.full));
             }
+            JSONObject decode = menu.decoder.report();
             return json("pid",android.os.Process.myPid(),"uiQueueMillis",android.os.SystemClock.uptimeMillis()-sent,
                     "refreshCount",menu.refreshCount,"maxRefreshMillis",menu.maxRefreshMillis,"maxRefreshQueueMillis",menu.maxRefreshQueueMillis,
-                    "logs",logs,"errors",new JSONArray(menu.errors),"decodeError",menu.decoder.report().optString("error"),"export",menu.exporter.snapshot()).toString();
+                    "logs",logs,"errors",new JSONArray(menu.errors),"decodeError",decode.optString("error"),
+                    "replayAliases",decode.optInt("replayAliases"),"lastReplay",decode.optJSONObject("lastReplay"),"export",menu.exporter.snapshot()).toString();
         });
     }
     private void requestRefresh() {

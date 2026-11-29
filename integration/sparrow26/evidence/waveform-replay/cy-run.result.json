@@ -1,0 +1,27 @@
+{
+  "requested_seconds": 80.0,
+  "elapsed_seconds": 80.00546220003162,
+  "usb_reads": 14012,
+  "idle_transfers": 13953,
+  "data_transfers": 59,
+  "records": 174,
+  "framing_errors": 0,
+  "data_transfer_bytes": 11372,
+  "scope_reads": 0,
+  "scope_short_transfers": 0,
+  "scope_data_transfers": 0,
+  "scope_transfer_bytes": 0,
+  "scope_packets": 0,
+  "scope_samples": 0,
+  "scope_residual_bytes": 0,
+  "scope_nonzero_padding_packets": 0,
+  "interrupted": false,
+  "stop": {
+    "host_local": "2026-11-30T01:48:03.404+09:00",
+    "host_ns": 1795970883404856900
+  },
+  "source_sha256": {
+    "cy4500_cli.py": "b151c703f578af2cbe85397a97bc0c498ed1b67ace1025bf283886c717257502",
+    "ezpd_protocol.py": "494707b20e5daca00f69426c2c72e54f8658e219a44ab1f6c350aad809988bfe"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "timestamp": "2026-11-30T01:45:01+09:00",
+  "controller_version": "v5.8.24",
+  "port": "COM3",
+  "source_protocol_list": "Asundar 模块化仪器通讯协议表格_20260121.xlsx; candidate requiring hardware validation",
+  "results": {
+    "standard_power_load_status": {
+      "voltage_average_uv": 0,
+      "voltage_average_v": 0.0,
+      "current_average_ua": 0,
+      "current_average_a": 0.0,
+      "role_flags_hex": "0x01",
+      "role_candidate": "load",
+      "role_unknown_mask_hex": "0x00",
+      "protocol_code_hex": "0x14",
+      "output_state_raw": 0,
+      "output_state_candidate": "off",
+      "protection_flags_hex": "0x00",
+      "protection_names": [],
+      "protection_unknown_mask_hex": "0x00",
+      "dp_voltage_mv": 9,
+      "dp_voltage_v": 0.009,
+      "dm_voltage_mv": 9,
+      "dm_voltage_v": 0.009,
+      "voltage_ripple_mv": 0,
+      "minimum_input_voltage_mv": 0,
+      "minimum_input_voltage_v": 0.0,
+      "load_current_ma": 0,
+      "load_current_a": 0.0,
+      "cc_line_selection_raw": 0,
+      "cc_line_selection_candidate": "CC1",
+      "payload_hex": "00 00 00 00 00 00 00 00 01 14 00 00 00 09 00 09 00 00 00 00 00 00 00",
+      "payload_length": 23,
+      "raw_response_hex": "01 12 0D 17 00 00 00 00 00 00 00 00 01 14 00 00 00 09 00 09 00 00 00 00 00 00 00 CB 53",
+      "response_crc_ok": true
+    }
+  }
+}

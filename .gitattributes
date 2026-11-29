@@ -1,2 +1,3 @@
 # Preserve native CSV readbacks byte-for-byte for SHA-256 verification.
 integration/sparrow26/evidence/packet-export/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+integration/sparrow26/evidence/waveform-replay/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

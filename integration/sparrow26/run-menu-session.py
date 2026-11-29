@@ -15,9 +15,12 @@ parser = argparse.ArgumentParser(description='Temporary Sparrow .26 menu session
 parser.add_argument('--experimental', action='store_true', help='Run the experimental device session (not stable for measurement use).')
 parser.add_argument('--script', help='Workspace JavaScript RPC script; defaults to the menu extension.')
 parser.add_argument('--keep-loaded', action='store_true', help='Keep the temporary session until stop is requested or the device disconnects.')
+parser.add_argument('--decode-trace-limit', type=int, default=8, help='Maximum packed waveform evidence files per decode selection (1–64).')
 args = parser.parse_args()
 if not args.experimental:
     parser.error('Pass --experimental for the development device test. See README for the supported firmware and current limits.')
+if not 1 <= args.decode_trace_limit <= 64:
+    parser.error('--decode-trace-limit must be in 1..64')
 ROOT = Path(__file__).resolve().parents[2]
 TOOLS = ROOT / 'build/runtime-probe'
 TOKEN = uuid.uuid4().hex
@@ -131,6 +134,7 @@ try:
                                            'integration/sparrow26/RuntimeExport.java',
                                            'src/mho984/pd/PacketCsv.java',
                                            'src/mho984/pd/PacketHistory.java',
+                                           'src/mho984/pd/WaveformReplay.java',
                                            'src/mho984/pd/WaveformTimeline.java',
                                            'src/mho984/pd/PacketNavigation.java',
                                            'src/mho984/pd/RecordGate.java',
@@ -143,7 +147,8 @@ try:
     adb(PEER + ['push', str(ROOT / 'build/menu-probe/runtime-dex/classes.dex'), REMOTE + '/decoder.dex'])
     shell('mkdir ' + REMOTE + '/oat')
     shell('chown 1000:1000 ' + REMOTE + '/oat', root=True)
-    parameters = {'pid': pid, 'token': TOKEN, 'dexPath': REMOTE + '/decoder.dex', 'cacheDir': REMOTE + '/oat'}
+    parameters = {'pid': pid, 'token': TOKEN, 'dexPath': REMOTE + '/decoder.dex', 'cacheDir': REMOTE + '/oat',
+                  'decodeTraceLimit': args.decode_trace_limit}
 
     shell('chmod 700 ' + shlex.quote(REMOTE + '/frida-server'))
     result['injector_version'] = shell(REMOTE + '/frida-server --version', root=True)

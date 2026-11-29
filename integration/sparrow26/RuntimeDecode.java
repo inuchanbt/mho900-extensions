@@ -1,6 +1,7 @@
 package mho984.pd;
 
 import android.util.Base64;
+import android.os.SystemClock;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.nio.ByteBuffer;
@@ -14,6 +15,7 @@ final class RuntimeDecode {
     private final Map<Integer, JSONObject> latest = new HashMap<>();
     private final Map<Integer, JSONObject> packets = new HashMap<>();
     private final PacketHistory history=new PacketHistory();
+    private final WaveformReplay[] replays = new WaveformReplay[16];
     private long displayRevision;
     private volatile int[] channels = new int[0];
     private volatile long revision;
@@ -44,7 +46,7 @@ final class RuntimeDecode {
     synchronized JSONObject latest(int channel) { return latest.get(channel); }
     synchronized JSONObject packets(int channel) { return packets.get(channel); }
     PacketHistory.Snapshot history(int channel) {return history.snapshot(channel);}
-    private void remember(JSONObject record)throws Exception {
+    private void remember(JSONObject record, String historyId)throws Exception {
         // Called by decode worker outside RuntimeDecode's short UI-facing lock.
         if(android.os.Looper.myLooper()==android.os.Looper.getMainLooper())throw new IllegalStateException("History append on UI thread");
         List<PacketCsv.Row> rows=new ArrayList<>();JSONArray frames=record.getJSONArray("frames");
@@ -52,7 +54,7 @@ final class RuntimeDecode {
             JSONObject f=frames.getJSONObject(i);rows.add(new PacketCsv.Row(f.getDouble("startSeconds"),f.getDouble("endSeconds"),
                     f.getString("address"),f.getString("message"),f.getString("status"),f.getInt("header"),f.getString("wireHex")));
         }
-        history.append(record.getInt("channel"),record.getString("sampleTimeStamp"),record.getDouble("intervalSeconds"),rows);
+        history.append(record.getInt("channel"),historyId,record.getDouble("intervalSeconds"),rows);
     }
     private JSONObject copyReport()throws Exception {
         // Reports and their published lane objects are immutable after publication.
@@ -72,7 +74,9 @@ final class RuntimeDecode {
         report = copyReport().put("active", false).put("workerStopped", true);
     }
     private void run() {
-        int records = 0, frames = 0, valid = 0, mismatches = 0;
+        int records = 0, frames = 0, valid = 0, mismatches = 0, replayAliases = 0;
+        JSONObject lastReplay = null;
+        long seenGeneration = -1;
         try {
             while (!closed) {
                 int[] wanted; long generation;
@@ -87,12 +91,40 @@ final class RuntimeDecode {
                 JSONObject value = new JSONObject(response);
                 if (generation != revision) continue;
                 if (value.has("error")) throw new IllegalStateException(value.getString("error"));
+                boolean running = value.optBoolean("runningAfter");
+                long now = SystemClock.elapsedRealtime();
+                if (generation != seenGeneration) {
+                    // Keep history across input changes; the replay window needs a continuous observation.
+                    Arrays.fill(replays, null);
+                    seenGeneration = generation;
+                }
                 if (value.optBoolean("mismatch")) mismatches++;
+                JSONObject unchanged = value.optJSONObject("unchangedRecords");
+                for (int channel : wanted) {
+                    WaveformReplay replay = replays[channel];
+                    if (replay == null) replays[channel] = replay = new WaveformReplay();
+                    replay.observeRunState(running, now);
+                    if (unchanged != null) replay.stillDisplayed(unchanged.optString(Integer.toString(channel)), now);
+                }
                 JSONArray lanes = value.optJSONArray("lanes");
                 if (lanes != null) for (int i = 0; i < lanes.length(); i++) {
-                    JSONObject decoded = decode(lanes.getJSONObject(i));
+                    JSONObject lane = lanes.getJSONObject(i);
+                    byte[] packed = Base64.decode(lane.optString("packed"), Base64.DEFAULT);
+                    JSONObject decoded = decode(lane, packed);
                     if(generation!=revision||closed)break;
-                    remember(decoded);
+                    int channel = decoded.getInt("channel");
+                    int frameCount = decoded.getJSONArray("frames").length();
+                    if (frameCount > 0) {
+                        String nativeId = decoded.getString("sampleTimeStamp");
+                        WaveformReplay.Match match = replays[channel].identify(nativeId, decoded.getInt("samples"),
+                                decoded.getDouble("originSeconds"), decoded.getDouble("intervalSeconds"), packed, now);
+                        if (match.newAlias) {
+                            replayAliases++;
+                            lastReplay = new JSONObject().put("channel", channel).put("recordId", nativeId)
+                                    .put("historyRecordId", match.recordId).put("frames", frameCount).put("running", running);
+                        }
+                        remember(decoded, match.recordId);
+                    }
                     decoded.put("displayRevision",++displayRevision);
                     synchronized (this) {
                         if (generation != revision || closed) break;
@@ -110,6 +142,7 @@ final class RuntimeDecode {
                 next.put("mode", "decode"); next.put("active", wanted.length > 0);
                 next.put("running", value.optBoolean("runningAfter")); next.put("records", records);
                 next.put("observedFrames", frames); next.put("observedCrcValidFrames", valid);
+                next.put("replayAliases", replayAliases); next.put("lastReplay", lastReplay);
                 next.put("mismatchedSnapshots", mismatches); next.put("controlCommands", new JSONArray());
                 next.put("channels", new JSONArray());
                 next.put("packetRecords", new JSONArray());
@@ -125,10 +158,10 @@ final class RuntimeDecode {
             if (!closed) changed.run();
         } finally { phase = ""; pending = null; }
     }
-    private static JSONObject decode(JSONObject lane) throws Exception {
+    private static JSONObject decode(JSONObject lane, byte[] bits) throws Exception {
         int channel = lane.getInt("channel"), count = lane.getInt("samples");
         double interval = lane.getDouble("intervalSeconds"), origin = lane.getDouble("originSeconds");
-        String encoded = lane.optString("packed"); lane.remove("packed");
+        lane.remove("packed");
         JSONArray frames = new JSONArray(); int valid = 0;
         lane.put("frames", frames); lane.put("validFrames", 0);
         if (count == 0) { lane.put("status", "No LA record — enable the input in Logic"); return lane; }
@@ -141,7 +174,6 @@ final class RuntimeDecode {
                     || lane.getInt("zeros") != (level == 0 ? count : 0) || lane.getInt("ones") != (level == 1 ? count : 0))
                 throw new IllegalArgumentException("Invalid constant record");
         } else {
-            byte[] bits = Base64.decode(encoded, Base64.DEFAULT);
             if (count < 0 || count > 5000000 || bits.length != (count + 7) / 8) throw new IllegalArgumentException("Invalid record length");
             List<UsbPdBus.Packet> packets = new ArrayList<>();
             DigitalBus.Input input = new DigitalBus.Input(1, channel, 0, 1 / interval, 0, origin);

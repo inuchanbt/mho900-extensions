@@ -72,12 +72,12 @@ function decodeSnapshot(phase) {
   observeRecords(copies,runningAfter);
   if(runningBefore!==runningAfter || copies.some(c=>c.result.sampleTimeStamp!==first.sampleTimeStamp))
    return {mismatch:true,runningBefore,runningAfter};
-  const lanes=[];
+  const lanes=[], unchangedRecords={};
   for(const copy of copies) {
    const r=copy.result, key=[r.sampleTimeStamp,r.samples,r.intervalSeconds,r.originSeconds].join('/');
-   if(decodeRecords[r.channel]===key)continue;
+   if(decodeRecords[r.channel]===key){unchangedRecords[r.channel]=r.sampleTimeStamp;continue;}
    const data=packTrace(copy);decodeRecords[r.channel]=key;lanes.push(r);
-   if(data && r.edges>30 && decodeEvidence<8) {
+   if(data && r.edges>30 && decodeEvidence<(config.decodeTraceLimit || 8)) {
     decodeEvidence++;const info=Object.assign({},r);delete info.packed;
     send({event:'USB_PD_DECODE_TRACE',format:'MSB-first packed bits',mode:'decode',runningBefore,runningAfter,...info},data);
    }
@@ -86,7 +86,7 @@ function decodeSnapshot(phase) {
   const observed=[];
   try {for(const channel of channels)observed.push(copyTrace(channel));observeRecords(observed,!!running());}
   finally {for(const copy of observed)dtor(copy.wave);}
-  return {lanes,runningBefore,runningAfter};
+  return {lanes,unchangedRecords,runningBefore,runningAfter};
  } finally {for(const copy of copies)dtor(copy.wave);}
 }
 function observeRecords(copies,isRunning) {

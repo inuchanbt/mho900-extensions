@@ -1,0 +1,666 @@
+{
+  "summary": {
+    "cy_pd_packets": 56,
+    "cy_valid": 56,
+    "cy_invalid": [],
+    "cy_other": {
+      "VOLT_PKT": 2
+    },
+    "mho_pd_packets": 34,
+    "mho_records": 3,
+    "mho_other": {},
+    "unambiguous_records": 3,
+    "mho_matched": 34,
+    "matched_unique_cy": 34,
+    "confirmed_mho_duplicates": 0,
+    "valid_cy_unmatched": 22,
+    "valid_cy_unmatched_inside_known_windows": 0,
+    "mho_unassigned": 0,
+    "tolerance_us": 25.0
+  },
+  "records": [
+    {
+      "record_id": "98345529304348",
+      "rows": 18,
+      "valid": 18,
+      "placement_count": 1,
+      "candidate_matches": 18,
+      "offset_us": 43134113.8,
+      "max_pair_residual_us": 3.0,
+      "pairs": [
+        {
+          "record_id": "98345529304348",
+          "mho_index": 0,
+          "mho_start_us": 208.19999999999865,
+          "cy_index": 128,
+          "cy_start_us": 43134325,
+          "delta_from_fit_us": 3.0,
+          "message": "PS_RDY",
+          "sop": "SOP",
+          "header_payload_hex": "a605"
+        },
+        {
+          "record_id": "98345529304348",
+          "mho_index": 1,
+          "mho_start_us": 793.7999999999973,
+          "cy_index": 129,
+          "cy_start_us": 43134907,
+          "delta_from_fit_us": -0.5999999940395355,
+          "message": "GOODCRC",
+          "sop": "SOP",
+          "header_payload_hex": "8104"
+        },
+        {
+          "record_id": "98345529304348",
+          "mho_index": 2,
+          "mho_start_us": 7437.199999999998,
+          "cy_index": 130,
+          "cy_start_us": 43141550,
+          "delta_from_fit_us": -1.0,
+          "message": "EPR_MODE",
+          "sop": "SOP",
+          "header_payload_hex": "8a1200006e01"
+        },
+        {
+          "record_id": "98345529304348",
+          "mho_index": 3,
+          "mho_start_us": 8194.599999999997,
+          "cy_index": 131,
+          "cy_start_us": 43142311,
+          "delta_from_fit_us": 2.600000001490116,
+          "message": "GOODCRC",
+          "sop": "SOP",
+          "header_payload_hex": "6103"
+        },
+        {
+          "record_id": "98345529304348",
+          "mho_index": 4,
+          "mho_start_us": 11720.999999999995,
+          "cy_index": 132,
+          "cy_start_us": 43145837,
+          "delta_from_fit_us": 2.2000000029802322,
+          "message": "EPR_MODE",
+          "sop": "SOP",
+          "header_payload_hex": "aa1700000002"
+        },
+        {
+          "record_id": "98345529304348",
+          "mho_index": 5,
+          "mho_start_us": 12438.999999999998,
+          "cy_index": 133,
+          "cy_start_us": 43146551,
+          "delta_from_fit_us": -1.7999999970197678,
+          "message": "GOODCRC",
+          "sop": "SOP",
+          "header_payload_hex": "8106"
+        },
+        {
+          "record_id": "98345529304348",
+          "mho_index": 6,
+          "mho_start_us": 20023.399999999998,
+          "cy_index": 134,
+          "cy_start_us": 43154139,
+          "delta_from_fit_us": 1.8000000044703484,
+          "message": "EPR_MODE",
+          "sop": "SOP",
+          "header_payload_hex": "aa1900000003"
+        },
+        {
+          "record_id": "98345529304348",
+          "mho_index": 7,
+          "mho_start_us": 20741.399999999994,
+          "cy_index": 135,
+          "cy_start_us": 43154853,
+          "delta_from_fit_us": -2.1999999955296516,
+          "message": "GOODCRC",
+          "sop": "SOP",
+          "header_payload_hex": "8108"
+        },
+        {
+          "record_id": "98345529304348",
+          "mho_index": 8,
+          "mho_start_us": 28187.000000000004,
+          "cy_index": 136,
+          "cy_start_us": 43162303,
+          "delta_from_fit_us": 2.2000000029802322,
+          "message": "EPR_SOURCE_CAPABILITIES",
+          "sop": "SOP",
+          "header_payload_hex": "b1fb28802c9181082cd102002cb10400f44106006432a4c9000000000000"
+        },
+        {
+          "record_id": "98345529304348",
+          "mho_index": 9,
+          "mho_start_us": 29699.4,
+          "cy_index": 137,
+          "cy_start_us": 43163811,
+          "delta_from_fit_us": -2.1999999955296516,
+          "message": "GOODCRC",
+          "sop": "SOP",
+          "header_payload_hex": "810a"
+        },
+        {
+          "record_id": "98345529304348",
+          "mho_index": 10,
+          "mho_start_us": 35329.399999999994,
+          "cy_index": 138,
+          "cy_start_us": 43169441,
+          "delta_from_fit_us": -2.1999999955296516,
+          "message": "EPR_SOURCE_CAPABILITIES",
+          "sop": "SOP",
+          "header_payload_hex": "9194008c0000"
+        },
+        {
+          "record_id": "98345529304348",
+          "mho_index": 11,
+          "mho_start_us": 36086.6,
+          "cy_index": 139,
+          "cy_start_us": 43170202,
+          "delta_from_fit_us": 1.6000000014901161,
+          "message": "GOODCRC",
+          "sop": "SOP",
+          "header_payload_hex": "6105"
+        },
+        {
+          "record_id": "98345529304348",
+          "mho_index": 12,
+          "mho_start_us": 43226.600000000006,
+          "cy_index": 140,
+          "cy_start_us": 43177342,
+          "delta_from_fit_us": 1.6000000014901161,
+          "message": "EPR_SOURCE_CAPABILITIES",
+          "sop": "SOP",
+          "header_payload_hex": "b1cd28880000f4c10800f4410b00f4010f00"
+        },
+        {
+          "record_id": "98345529304348",
+          "mho_index": 13,
+          "mho_start_us": 44341.4,
+          "cy_index": 141,
+          "cy_start_us": 43178453,
+          "delta_from_fit_us": -2.1999999955296516,
+          "message": "GOODCRC",
+          "sop": "SOP",
+          "header_payload_hex": "810c"
+        },
+        {
+          "record_id": "98345529304348",
+          "mho_index": 14,
+          "mho_start_us": 51317.4,
+          "cy_index": 142,
+          "cy_start_us": 43185429,
+          "delta_from_fit_us": -2.1999999955296516,
+          "message": "EPR_REQUEST",
+          "sop": "SOP",
+          "header_payload_hex": "89262cb144102c918108"
+        },
+        {
+          "record_id": "98345529304348",
+          "mho_index": 15,
+          "mho_start_us": 52209.4,
+          "cy_index": 143,
+          "cy_start_us": 43186324,
+          "delta_from_fit_us": 0.8000000044703484,
+          "message": "GOODCRC",
+          "sop": "SOP",
+          "header_payload_hex": "6107"
+        },
+        {
+          "record_id": "98345529304348",
+          "mho_index": 16,
+          "mho_start_us": 56442.6,
+          "cy_index": 144,
+          "cy_start_us": 43190557,
+          "delta_from_fit_us": 0.6000000014901161,
+          "message": "ACCEPT",
+          "sop": "SOP",
+          "header_payload_hex": "a30f"
+        },
+        {
+          "record_id": "98345529304348",
+          "mho_index": 17,
+          "mho_start_us": 57027.99999999999,
+          "cy_index": 145,
+          "cy_start_us": 43191139,
+          "delta_from_fit_us": -2.7999999970197678,
+          "message": "GOODCRC",
+          "sop": "SOP",
+          "header_payload_hex": "810e"
+        }
+      ],
+      "cy_aligned_display_window_us": [
+        43084113.8,
+        43284113.599999994
+      ]
+    },
+    {
+      "record_id": "98347455648184",
+      "rows": 2,
+      "valid": 2,
+      "placement_count": 1,
+      "candidate_matches": 2,
+      "offset_us": 43678419.099999994,
+      "max_pair_residual_us": 1.3000000044703484,
+      "pairs": [
+        {
+          "record_id": "98347455648184",
+          "mho_index": 0,
+          "mho_start_us": 208.5999999999963,
+          "cy_index": 156,
+          "cy_start_us": 43678629,
+          "delta_from_fit_us": 1.3000000044703484,
+          "message": "PS_RDY",
+          "sop": "SOP",
+          "header_payload_hex": "a607"
+        },
+        {
+          "record_id": "98347455648184",
+          "mho_index": 1,
+          "mho_start_us": 794.1999999999949,
+          "cy_index": 157,
+          "cy_start_us": 43679212,
+          "delta_from_fit_us": -1.2999999970197678,
+          "message": "GOODCRC",
+          "sop": "SOP",
+          "header_payload_hex": "8106"
+        }
+      ],
+      "cy_aligned_display_window_us": [
+        43628419.099999994,
+        43828418.89999999
+      ]
+    },
+    {
+      "record_id": "98349632884628",
+      "rows": 14,
+      "valid": 14,
+      "placement_count": 1,
+      "candidate_matches": 14,
+      "offset_us": 44109903.5,
+      "max_pair_residual_us": 2.2999999970197678,
+      "pairs": [
+        {
+          "record_id": "98349632884628",
+          "mho_index": 0,
+          "mho_start_us": 208.5999999999963,
+          "cy_index": 158,
+          "cy_start_us": 44110114,
+          "delta_from_fit_us": 1.8999999985098839,
+          "message": "GET_SINK_CAP",
+          "sop": "SOP",
+          "header_payload_hex": "a809"
+        },
+        {
+          "record_id": "98349632884628",
+          "mho_index": 1,
+          "mho_start_us": 793.9999999999961,
+          "cy_index": 159,
+          "cy_start_us": 44110696,
+          "delta_from_fit_us": -1.5,
+          "message": "GOODCRC",
+          "sop": "SOP",
+          "header_payload_hex": "8108"
+        },
+        {
+          "record_id": "98349632884628",
+          "mho_index": 2,
+          "mho_start_us": 6270.599999999994,
+          "cy_index": 160,
+          "cy_start_us": 44116173,
+          "delta_from_fit_us": -1.1000000014901161,
+          "message": "SINK_CAPABILITIES",
+          "sop": "SOP",
+          "header_payload_hex": "847c2c9101102cd102002cc103002cb10400f4410600f4b104e06421a4c1"
+        },
+        {
+          "record_id": "98349632884628",
+          "mho_index": 3,
+          "mho_start_us": 7836.599999999999,
+          "cy_index": 161,
+          "cy_start_us": 44117742,
+          "delta_from_fit_us": 1.8999999985098839,
+          "message": "GOODCRC",
+          "sop": "SOP",
+          "header_payload_hex": "610d"
+        },
+        {
+          "record_id": "98349632884628",
+          "mho_index": 4,
+          "mho_start_us": 11061.999999999995,
+          "cy_index": 162,
+          "cy_start_us": 44120967,
+          "delta_from_fit_us": 1.5,
+          "message": "GET_SINK_CAP_EXTENDED",
+          "sop": "SOP",
+          "header_payload_hex": "b60b"
+        },
+        {
+          "record_id": "98349632884628",
+          "mho_index": 5,
+          "mho_start_us": 11647.8,
+          "cy_index": 163,
+          "cy_start_us": 44121549,
+          "delta_from_fit_us": -2.2999999970197678,
+          "message": "GOODCRC",
+          "sop": "SOP",
+          "header_payload_hex": "810a"
+        },
+        {
+          "record_id": "98349632884628",
+          "mho_index": 6,
+          "mho_start_us": 16237.4,
+          "cy_index": 164,
+          "cy_start_us": 44126139,
+          "delta_from_fit_us": -1.8999999985098839,
+          "message": "SINK_CAPABILITIES_EXTENDED",
+          "sop": "SOP",
+          "header_payload_hex": "8ffe1880ffff00000000000001010101000000000025003c64003cf00000"
+        },
+        {
+          "record_id": "98349632884628",
+          "mho_index": 7,
+          "mho_start_us": 17803.0,
+          "cy_index": 165,
+          "cy_start_us": 44127708,
+          "delta_from_fit_us": 1.5,
+          "message": "GOODCRC",
+          "sop": "SOP",
+          "header_payload_hex": "610f"
+        },
+        {
+          "record_id": "98349632884628",
+          "mho_index": 8,
+          "mho_start_us": 45815.399999999994,
+          "cy_index": 166,
+          "cy_start_us": 44155720,
+          "delta_from_fit_us": 1.1000000014901161,
+          "message": "SOURCE_CAPABILITIES",
+          "sop": "SOP",
+          "header_payload_hex": "a16d2c9181082cd102002cb10400f4410600f4b104e06432a4c9"
+        },
+        {
+          "record_id": "98349632884628",
+          "mho_index": 9,
+          "mho_start_us": 47194.600000000006,
+          "cy_index": 167,
+          "cy_start_us": 44157096,
+          "delta_from_fit_us": -2.100000001490116,
+          "message": "GOODCRC",
+          "sop": "SOP",
+          "header_payload_hex": "810c"
+        },
+        {
+          "record_id": "98349632884628",
+          "mho_index": 10,
+          "mho_start_us": 53895.799999999996,
+          "cy_index": 168,
+          "cy_start_us": 44163797,
+          "delta_from_fit_us": -2.2999999970197678,
+          "message": "REQUEST",
+          "sop": "SOP",
+          "header_payload_hex": "82102cb14410"
+        },
+        {
+          "record_id": "98349632884628",
+          "mho_index": 11,
+          "mho_start_us": 54653.399999999994,
+          "cy_index": 169,
+          "cy_start_us": 44164559,
+          "delta_from_fit_us": 2.100000001490116,
+          "message": "GOODCRC",
+          "sop": "SOP",
+          "header_payload_hex": "6101"
+        },
+        {
+          "record_id": "98349632884628",
+          "mho_index": 12,
+          "mho_start_us": 58704.2,
+          "cy_index": 170,
+          "cy_start_us": 44168609,
+          "delta_from_fit_us": 1.2999999970197678,
+          "message": "ACCEPT",
+          "sop": "SOP",
+          "header_payload_hex": "a30f"
+        },
+        {
+          "record_id": "98349632884628",
+          "mho_index": 13,
+          "mho_start_us": 59289.8,
+          "cy_index": 171,
+          "cy_start_us": 44169191,
+          "delta_from_fit_us": -2.2999999970197678,
+          "message": "GOODCRC",
+          "sop": "SOP",
+          "header_payload_hex": "810e"
+        }
+      ],
+      "cy_aligned_display_window_us": [
+        44059903.5,
+        44259903.3
+      ]
+    }
+  ],
+  "duplicates": [],
+  "unmatched_cy": [
+    {
+      "index": 118,
+      "start_us": 42893734,
+      "end_us": 42894367,
+      "sop": "SOP'",
+      "message": "VENDOR_DEFINED",
+      "header_payload_hex": "8f10018000ff",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 119,
+      "start_us": 42894397,
+      "end_us": 42894876,
+      "sop": "SOP'",
+      "message": "GOODCRC",
+      "header_payload_hex": "8101",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 120,
+      "start_us": 42894921,
+      "end_us": 42896042,
+      "sop": "SOP'",
+      "message": "VENDOR_DEFINED",
+      "header_payload_hex": "8f5141a000ffc220601c000000001003140a43260a46",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 121,
+      "start_us": 42896159,
+      "end_us": 42896660,
+      "sop": "SOP'",
+      "message": "GOODCRC",
+      "header_payload_hex": "4100",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 122,
+      "start_us": 42903663,
+      "end_us": 42904825,
+      "sop": "SOP",
+      "message": "SOURCE_CAPABILITIES",
+      "header_payload_hex": "a1512c9181082cd102002cb10400f44106006432a4c9",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 123,
+      "start_us": 42904906,
+      "end_us": 42905416,
+      "sop": "SOP",
+      "message": "GOODCRC",
+      "header_payload_hex": "8100",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 124,
+      "start_us": 42910397,
+      "end_us": 42911041,
+      "sop": "SOP",
+      "message": "REQUEST",
+      "header_payload_hex": "82102cb14410",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 125,
+      "start_us": 42911158,
+      "end_us": 42911659,
+      "sop": "SOP",
+      "message": "GOODCRC",
+      "header_payload_hex": "6101",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 126,
+      "start_us": 42915375,
+      "end_us": 42915876,
+      "sop": "SOP",
+      "message": "ACCEPT",
+      "header_payload_hex": "a303",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 127,
+      "start_us": 42915957,
+      "end_us": 42916467,
+      "sop": "SOP",
+      "message": "GOODCRC",
+      "header_payload_hex": "8102",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 146,
+      "start_us": 43409964,
+      "end_us": 43410465,
+      "sop": "SOP",
+      "message": "PS_RDY",
+      "header_payload_hex": "a601",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 147,
+      "start_us": 43410546,
+      "end_us": 43411055,
+      "sop": "SOP",
+      "message": "GOODCRC",
+      "header_payload_hex": "8100",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 148,
+      "start_us": 43439453,
+      "end_us": 43440098,
+      "sop": "SOP",
+      "message": "EPR_MODE",
+      "header_payload_hex": "8a1800000005",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 149,
+      "start_us": 43440214,
+      "end_us": 43440715,
+      "sop": "SOP",
+      "message": "GOODCRC",
+      "header_payload_hex": "6109",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 150,
+      "start_us": 43447239,
+      "end_us": 43448402,
+      "sop": "SOP",
+      "message": "SOURCE_CAPABILITIES",
+      "header_payload_hex": "a1532c9181082cd102002cb10400f44106006432a4c9",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 151,
+      "start_us": 43448483,
+      "end_us": 43448992,
+      "sop": "SOP",
+      "message": "GOODCRC",
+      "header_payload_hex": "8102",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 152,
+      "start_us": 43454399,
+      "end_us": 43455043,
+      "sop": "SOP",
+      "message": "REQUEST",
+      "header_payload_hex": "821a2cb14410",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 153,
+      "start_us": 43455160,
+      "end_us": 43455661,
+      "sop": "SOP",
+      "message": "GOODCRC",
+      "header_payload_hex": "610b",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 154,
+      "start_us": 43459193,
+      "end_us": 43459694,
+      "sop": "SOP",
+      "message": "ACCEPT",
+      "header_payload_hex": "a305",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 155,
+      "start_us": 43459775,
+      "end_us": 43460284,
+      "sop": "SOP",
+      "message": "GOODCRC",
+      "header_payload_hex": "8104",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 172,
+      "start_us": 44387667,
+      "end_us": 44388169,
+      "sop": "SOP",
+      "message": "PS_RDY",
+      "header_payload_hex": "a601",
+      "valid": true,
+      "inside_confirmed_window": false
+    },
+    {
+      "index": 173,
+      "start_us": 44388249,
+      "end_us": 44388759,
+      "sop": "SOP",
+      "message": "GOODCRC",
+      "header_payload_hex": "8100",
+      "valid": true,
+      "inside_confirmed_window": false
+    }
+  ],
+  "unassigned_mho": []
+}

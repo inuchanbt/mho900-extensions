@@ -1,0 +1,106 @@
+[
+  {
+    "cy_pd_packets": 56,
+    "cy_valid": 56,
+    "cy_invalid": [],
+    "cy_other": {
+      "VOLT_PKT": 2
+    },
+    "mho_pd_packets": 17,
+    "mho_records": 2,
+    "mho_other": {},
+    "unambiguous_records": 2,
+    "mho_matched": 16,
+    "matched_unique_cy": 16,
+    "confirmed_mho_duplicates": 0,
+    "valid_cy_unmatched": 40,
+    "valid_cy_unmatched_inside_known_windows": 0,
+    "mho_unassigned": 1,
+    "tolerance_us": 25.0,
+    "trial": 1,
+    "cy_all_records": 58,
+    "mho_rows_added_after_start": 17,
+    "messages_only_cy": {
+      "VENDOR_DEFINED": 1,
+      "GOODCRC": 20,
+      "SOURCE_CAPABILITIES": 2,
+      "REQUEST": 2,
+      "ACCEPT": 3,
+      "PS_RDY": 4,
+      "EPR_MODE": 4,
+      "EPR_SOURCE_CAPABILITIES": 3,
+      "EPR_REQUEST": 1
+    },
+    "messages_unassigned_mho": {
+      "Vendor_Defined": 1
+    }
+  },
+  {
+    "cy_pd_packets": 56,
+    "cy_valid": 56,
+    "cy_invalid": [],
+    "cy_other": {
+      "VOLT_PKT": 2
+    },
+    "mho_pd_packets": 20,
+    "mho_records": 2,
+    "mho_other": {},
+    "unambiguous_records": 2,
+    "mho_matched": 20,
+    "matched_unique_cy": 20,
+    "confirmed_mho_duplicates": 0,
+    "valid_cy_unmatched": 36,
+    "valid_cy_unmatched_inside_known_windows": 0,
+    "mho_unassigned": 0,
+    "tolerance_us": 25.0,
+    "trial": 2,
+    "cy_all_records": 58,
+    "mho_rows_added_after_start": 20,
+    "messages_only_cy": {
+      "VENDOR_DEFINED": 2,
+      "GOODCRC": 18,
+      "SOURCE_CAPABILITIES": 3,
+      "REQUEST": 3,
+      "ACCEPT": 3,
+      "PS_RDY": 2,
+      "EPR_MODE": 1,
+      "GET_SINK_CAP": 1,
+      "SINK_CAPABILITIES": 1,
+      "GET_SINK_CAP_EXTENDED": 1,
+      "SINK_CAPABILITIES_EXTENDED": 1
+    },
+    "messages_unassigned_mho": {}
+  },
+  {
+    "cy_pd_packets": 56,
+    "cy_valid": 56,
+    "cy_invalid": [],
+    "cy_other": {
+      "VOLT_PKT": 2
+    },
+    "mho_pd_packets": 34,
+    "mho_records": 3,
+    "mho_other": {},
+    "unambiguous_records": 3,
+    "mho_matched": 34,
+    "matched_unique_cy": 34,
+    "confirmed_mho_duplicates": 0,
+    "valid_cy_unmatched": 22,
+    "valid_cy_unmatched_inside_known_windows": 0,
+    "mho_unassigned": 0,
+    "tolerance_us": 25.0,
+    "trial": 3,
+    "cy_all_records": 58,
+    "mho_rows_added_after_start": 34,
+    "messages_only_cy": {
+      "VENDOR_DEFINED": 2,
+      "GOODCRC": 11,
+      "SOURCE_CAPABILITIES": 2,
+      "REQUEST": 2,
+      "ACCEPT": 2,
+      "PS_RDY": 2,
+      "EPR_MODE": 1
+    },
+    "messages_unassigned_mho": {}
+  }
+]

@@ -1,5 +1,6 @@
 import mho984.pd.PacketCsv;
 import mho984.pd.PacketHistory;
+import mho984.pd.WaveformReplay;
 import java.io.*;
 import java.util.*;
 import java.util.concurrent.*;
@@ -49,6 +50,44 @@ public final class PacketHistoryTest {
         check(error.get()==null&&!writer.isAlive(),"Blocked writer failed");
         System.out.println("History caps, repeat/crop deduplication, 64-bit IDs, immutable exports, cancellation and lock-free reads passed");
     }
+    static void replay() {
+        PacketHistory history = new PacketHistory();
+        WaveformReplay input = new WaveformReplay();
+        byte[] wave = {(byte) 0x92, (byte) 0x83};
+        byte[] different = {(byte) 0x92, (byte) 0x82};
+        WaveformReplay.Match single = input.identify("100", 16, -.01, 2e-7, wave, 0);
+        add(history, 1, single.recordId, .001);
+        PacketHistory.Snapshot saved = history.snapshot(1);
+        input.observeRunState(true, 360000);
+        WaveformReplay.Match resumed = input.identify("101", 16, -.01, 2e-7, wave, 360500);
+        check(resumed.newAlias && resumed.recordId.equals("100"), "Long STOP then replay in RUN");
+        add(history, 1, resumed.recordId, .001);
+        WaveformReplay.Match run = input.identify("102", 16, -.01, 2e-7, wave, 361200);
+        check(run.newAlias && run.recordId.equals("100"), "Replay another ID within RUN");
+        add(history, 1, run.recordId, .001);
+        check(history.snapshot(1) == saved, "Neither alias may change CSV snapshot or counters");
+
+        // A crop of an aliased record may reveal a packet that was not in the old view.
+        WaveformReplay.Match crop = input.identify("102", 8, -.03, 2e-7, new byte[]{0x71}, 361300);
+        check(!crop.newAlias && crop.recordId.equals("100"), "Same native ID retains alias during cropping");
+        add(history, 1, crop.recordId, .002);
+        check(history.snapshot(1).records == 1 && history.snapshot(1).packets == 2, "New packet in crop");
+
+        input.identify("103", 16, -.01, 2e-7, wave, 362000);
+        WaveformReplay.Match newWave = input.identify("104", 16, -.01, 2e-7, different, 362300);
+        check(!newWave.newAlias && newWave.recordId.equals("104"), "One sample differs despite equal decoded packets");
+        add(history, 1, newWave.recordId, .001);
+        check(history.snapshot(1).records == 2, "Independent acquisition survives");
+        WaveformReplay.Match newAxis = input.identify("105", 16, -.0101, 2e-7, different, 362500);
+        check(!newAxis.newAlias, "Exact samples on a different time axis");
+        WaveformReplay.Match later = input.identify("106", 16, -.0101, 2e-7, different, 365000);
+        check(!later.newAlias, "An old pattern does not make a later acquisition a replay");
+        input.stillDisplayed("106", 380000);
+        check(input.identify("107", 16, -.0101, 2e-7, different, 380500).newAlias,
+                "Same displayed acquisition stays eligible while actually observed");
+        check(!new WaveformReplay().identify("200", 16, -.01, 2e-7, wave, 380500).newAlias, "Independent input");
+        System.out.println("Waveform replay checks passed for STOP-to-RUN, RUN, alias crops, distinct acquisitions and expiry");
+    }
     static void stress(int seconds)throws Exception {
         PacketHistory h=new PacketHistory();AtomicReference<Throwable> error=new AtomicReference<>();
         CountDownLatch filled=new CountDownLatch(1);AtomicBoolean stop=new AtomicBoolean();AtomicLong exports=new AtomicLong(),writes=new AtomicLong();
@@ -90,5 +129,5 @@ public final class PacketHistoryTest {
         System.out.println("{\"stressSeconds\":"+seconds+",\"channels\":4,\"packetsPerChannel\":10000,\"recordsPerChannel\":256,\"snapshotReads\":"+reads+
                 ",\"concurrentCsvExports\":"+exports.get()+",\"fullCapacityAppendAttempts\":"+writes.get()+",\"max4096ReadBatchMillis\":"+(maxBatchNanos/1e6)+",\"passed\":true}");
     }
-    public static void main(String[] args)throws Exception {functional();if(args.length>0)stress(Integer.parseInt(args[0]));}
+    public static void main(String[] args)throws Exception {functional();replay();if(args.length>0)stress(Integer.parseInt(args[0]));}
 }
