@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-29",
+  "session": "ba38202082494bd686c5b7282ca214bb",
+  "sourceSha256": {
+    "integration\\sparrow26\\menu-extension.js": "ace02f9d4d8b4431443706be902bf6f202e4b5a6b515938a2594fbbe76078810",
+    "integration/sparrow26/RuntimeMenu.java": "574462489baf0d1185677281ad7469aaf9ca0f45b15e41b4e8455d9339192291",
+    "integration/sparrow26/RuntimeCapture.java": "e8de5687d97afc446ed9b6b7a50ae69fa58d748108dd5d33099869852e6d0ff3",
+    "integration/sparrow26/RuntimeDecode.java": "e7223748f624333051feaafc6ab83a9e10a5a7ccaca011cc00ff1b850fb3b00a",
+    "integration/sparrow26/RuntimeAnnotations.java": "2fa43328c1946c2dc0c599e97f6085cab2d2da634a52c6e610d3f671bd4f5ff5",
+    "integration/sparrow26/RuntimeExport.java": "b21a86088c45ca9bf9d03401eba5348e05ad49348e46fac640fdb4043de42351",
+    "src/mho984/pd/PacketCsv.java": "8536ab5c835df142cfbec0c893b888aac322626fc02cbb3b2a5eadb5ee2f2935",
+    "src/mho984/pd/WaveformTimeline.java": "a15c75be55432835f73f4bbf5c6683e893726664534777855d4942de6ea58fde",
+    "src/mho984/pd/PacketNavigation.java": "2fe13e95ba92ecbc7ebf9d1ab00c30653c32c2c6b2477769f2a1bff9226f8027",
+    "src/mho984/pd/RecordGate.java": "43b3dd7e4605e66f35e9f7faddb5adbec8e40063ac37b7606a86ff5fccce99b6",
+    "build/menu-probe/runtime-dex/classes.dex": "9f458ec1df5402b2a6cc44809517a0b4ba5abfd078df6aa70eb2081191e03914"
+  },
+  "evidence": "evidence/status-display/",
+  "change": "The Decode panel and Event Table share a status description that combines latest-input state with retained packet/CRC counts.",
+  "validation": {
+    "passed": true,
+    "emptyInputMessage": true,
+    "currentPacketsMessage": true,
+    "heldPacketsMessage": true,
+    "stopMessage": true,
+    "menuAndTableConsistent": true,
+    "visualLayoutChecked": true,
+    "measurementSettingsRestored": true,
+    "nativeBusStatePreserved": true,
+    "decoderDoesNotWriteAcquisitionSettings": true
+  },
+  "observedText": {
+    "status-empty-menu": [
+      "Waiting for traffic\nNo packets captured yet"
+    ],
+    "status-empty-table": [
+      "Decode2  USB PD  D1  |  Waiting for traffic | No packets captured yet"
+    ],
+    "status-packets": [
+      "Decode2  USB PD  D1  |  6 packets / 6 CRC OK"
+    ],
+    "status-held-menu": [
+      "Waiting for traffic\nLast 4 packets retained; 4 CRC OK"
+    ],
+    "status-held-table": [
+      "Decode2  USB PD  D1  |  Waiting for traffic | Last 4 packets retained; 4 CRC OK"
+    ],
+    "status-stopped-table": [
+      "Decode2  USB PD  D1  |  Stopped: no PD packets in view | Last 4 packets retained; 4 CRC OK"
+    ],
+    "status-final": [
+      "Decode2  USB PD  D1  |  4 packets / 4 CRC OK"
+    ]
+  },
+  "preservedBeforeUpdate": {
+    "rows": 16,
+    "sha256": "13efaee176f5e2de34ad35643e0443719450d13be9249634ddd4728792148b74",
+    "devicePath": "/data/UserData/USBPD2_154442_0010.csv"
+  },
+  "process": {
+    "pid": 1193,
+    "startTicks": "3544",
+    "sameAcrossUpdate": true,
+    "oldSessionCleanupSucceeded": true,
+    "apkAndBootHashesUnchangedAcrossUpdate": true
+  },
+  "leftLoaded": {
+    "slot": 2,
+    "channel": "D1",
+    "busStatus": true,
+    "eventTable": true,
+    "running": true,
+    "startupRegistration": false
+  },
+  "notes": [
+    "Additional Extended_Control/GoodCRC traffic updated the retained count from six to four; checks use the actual record count.",
+    "Held/idle and STOP messages were observed at 2 ms/div, +50 ms to inspect a quiet interval between repeated packets. The original 20 ms/div, zero offset and all other recorded settings were restored. Live trigger status changed from AUTO to TD with incoming traffic; both are running states.",
+    "Only RuntimeMenu and its resulting DEX changed; input/error status branches were reviewed but no device fault was deliberately injected.",
+    "The updated session remains loaded. The old session was fully removed without restarting Sparrow; no additional unload cycle was performed for this text-only UI change."
+  ]
+}

@@ -509,7 +509,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
             try {
                 setText(source, "D" + state.source + "  ▾");
                 JSONObject data = decoder.latest(state.source), report = decoder.report();
-                setText(label, !state.on ? "Bus Status OFF" : report.has("error") ? "Decode error" : data == null ? "Waiting for input record..." : data.optString("status"));
+                setText(label, !state.on ? "Bus Status OFF" : decodeStatus(state.source, "\n"));
                 String detail = "Input threshold: Logic / POD" + (state.source / 8 + 1) + "\nUses the current acquisition; RUN / STOP stays under front-panel control.";
                 if (data != null) detail += String.format(Locale.US, "\nD%d   %.3f MSa/s   %,d samples   %,d edges\nRecord %s  |  %s", state.source,
                         1e-6 / data.optDouble("intervalSeconds"), data.optInt("samples"), data.optInt("edges"), data.optString("sampleTimeStamp"), report.optBoolean("running") ? "RUN" : "STOP");
@@ -609,6 +609,32 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
         TextView text=new TextView(root.getContext());text.setTextColor(color);text.setTextSize(12);
         text.setTypeface(android.graphics.Typeface.MONOSPACE);text.setText(value);return text;
     }
+    /** Describe the current input and the retained table together, without hiding input faults. */
+    private String decodeStatus(int channel,String separator) {
+        JSONObject report=decoder.report(),latest=decoder.latest(channel),retained=decoder.packets(channel);
+        JSONArray frames=latest==null?null:latest.optJSONArray("frames");
+        int count=frames==null?0:frames.length();
+        boolean error=report.has("error"),normal=false;
+        String current;
+        if(error)current="Decode error";
+        else if(latest==null)current="Waiting for input record";
+        else {
+            double interval=latest.optDouble("intervalSeconds");
+            normal=latest.optInt("samples")>0 && interval>0 && Double.isFinite(interval) && 1/interval>=3000000;
+            if(!normal)current=latest.optString("status");
+            else if(count>0)current=count+" packets / "+latest.optInt("validFrames")+" CRC OK";
+            else if(!report.optBoolean("running"))current="Stopped: no PD packets in view";
+            else current=latest.optInt("edges")==0?"Waiting for traffic":"No PD packets decoded in this view";
+        }
+        JSONArray saved=retained==null?null:retained.optJSONArray("frames");
+        int savedCount=saved==null?0:saved.length();
+        boolean same=latest!=null && retained!=null && latest.optString("sampleTimeStamp").equals(retained.optString("sampleTimeStamp"));
+        if(savedCount>0 && (error || !same || savedCount>count))
+            return current+separator+(same?"Record retains ":"Last ")+savedCount+" packets"+(same?"":" retained")
+                    +"; "+retained.optInt("validFrames")+" CRC OK";
+        if(normal && count==0 && savedCount==0)return current+separator+"No packets captured yet";
+        return current;
+    }
     private void refreshDisplay() {
         if (busDisplay == null) return;
         try {
@@ -616,7 +642,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
             for (int i = 0; i < 4; i++) {
                 Slot s = settings[i]; key.append(extension.isSelected(i + 1)).append(s.on).append(s.label).append(s.table).append(s.source).append(s.format);
                 JSONObject latest = decoder.latest(s.source), packets = decoder.packets(s.source);
-                if (latest != null) key.append(latest.optString("status"));
+                key.append(decodeStatus(s.source, " | "));
                 if (packets != null) key.append(packets.optString("sampleTimeStamp")).append(packets.optJSONArray("frames"))
                         .append(latest==null || !latest.optString("sampleTimeStamp").equals(packets.optString("sampleTimeStamp")));
                 key.append(selectedPackets[i]).append(jumpUnavailable(i+1));
@@ -631,7 +657,7 @@ public final class RuntimeMenu implements ViewTreeObserver.OnPreDrawListener, Vi
                 JSONObject latest = decoder.latest(s.source), record = decoder.packets(s.source);
                 if (s.table) {
                     TextView line = new TextView(root.getContext()); line.setTextSize(13); line.setTextColor(colors[i]); line.setMaxLines(1);
-                    line.setText("Decode" + (i + 1) + "  USB PD  D" + s.source + "  |  " + (latest == null ? "Waiting for record" : latest.optString("status")));
+                    line.setText("Decode" + (i + 1) + "  USB PD  D" + s.source + "  |  " + decodeStatus(s.source, " | "));
                     busDisplay.addView(line, new LinearLayout.LayoutParams(-1, 24));
                 }
                 if (s.table) {

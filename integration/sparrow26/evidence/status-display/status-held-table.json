@@ -1,0 +1,298 @@
+{
+  "installed": true,
+  "pid": 1193,
+  "selfTest": "GoodCRC header=0x0241 CRC=OK frames=1 source=synthetic",
+  "slots": [
+    {
+      "slot": 1,
+      "selected": false,
+      "stockType": "Decode_RS232",
+      "stockOn": true,
+      "usbPdOn": false,
+      "source": 0,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    },
+    {
+      "slot": 2,
+      "selected": true,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": true,
+      "source": 1,
+      "format": "Hex",
+      "label": true,
+      "eventTable": true
+    },
+    {
+      "slot": 3,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": false,
+      "source": 0,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    },
+    {
+      "slot": 4,
+      "selected": false,
+      "stockType": "Decode_Parallel",
+      "stockOn": false,
+      "usbPdOn": false,
+      "source": 1,
+      "format": "Hex",
+      "label": true,
+      "eventTable": false
+    }
+  ],
+  "views": [
+    {
+      "text": "Decode2  USB PD  D1  |  Waiting for traffic | Last 4 packets retained; 4 CRC OK",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        212,
+        905,
+        24
+      ]
+    },
+    {
+      "text": "Jump",
+      "id": -1,
+      "enabled": false,
+      "bounds": [
+        82,
+        236,
+        90,
+        40
+      ]
+    },
+    {
+      "text": "Decode2 D1  Select a packet",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        172,
+        247,
+        189,
+        17
+      ]
+    },
+    {
+      "text": "Decode2 D1 (held)  Time / SOP / Message / CRC / Data (Hex)",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        276,
+        538,
+        17
+      ]
+    },
+    {
+      "text": "    +212.600 us  SOP    Extended_Control OK    90 9C 02 80 03 00 39 FD 43 D8",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        293,
+        538,
+        32
+      ]
+    },
+    {
+      "text": "    +884.200 us  SOP    GoodCRC          OK    A1 0D EA E3 74 88",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        325,
+        538,
+        32
+      ]
+    },
+    {
+      "text": "   +2714.600 us  SOP    Extended_Control OK    B0 91 02 80 04 00 79 AA 3E 68",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        357,
+        538,
+        32
+      ]
+    },
+    {
+      "text": "   +3430.200 us  SOP    GoodCRC          OK    81 00 F5 BB 41 63",
+      "id": -1,
+      "enabled": true,
+      "bounds": [
+        82,
+        389,
+        538,
+        32
+      ]
+    }
+  ],
+  "errors": [],
+  "javaMethodHooks": 0,
+  "listeners": 3,
+  "observer": false,
+  "capturePhase": "",
+  "captureBusy": false,
+  "captureReport": {},
+  "decodeReport": {
+    "mode": "decode",
+    "active": true,
+    "running": true,
+    "records": 201,
+    "observedFrames": 642,
+    "observedCrcValidFrames": 642,
+    "mismatchedSnapshots": 0,
+    "controlCommands": [],
+    "channels": [
+      {
+        "channel": 1,
+        "rc": 0,
+        "samples": 1000000,
+        "start": 0,
+        "bytesPerSample": 2,
+        "hardwareSampleRate": "500000000",
+        "timeUnitSeconds": 1e-15,
+        "intervalSeconds": 2e-08,
+        "originSeconds": 0.04,
+        "timeStamp": "166472",
+        "sampleTimeStamp": "79112357581474",
+        "flat": 1,
+        "zeros": 0,
+        "ones": 1000000,
+        "edges": 0,
+        "frames": [],
+        "validFrames": 0,
+        "status": "No USB PD packets in this record"
+      }
+    ],
+    "packetRecords": [
+      {
+        "channel": 1,
+        "rc": 0,
+        "samples": 1000000,
+        "start": 0,
+        "bytesPerSample": 2,
+        "hardwareSampleRate": "50000000",
+        "timeUnitSeconds": 1e-15,
+        "intervalSeconds": 2.0000000000000002e-07,
+        "originSeconds": -0.1,
+        "timeStamp": "166460",
+        "sampleTimeStamp": "79091297453908",
+        "zeros": 6420,
+        "ones": 993580,
+        "edges": 1060,
+        "frames": [
+          {
+            "channel": 1,
+            "startSeconds": 0.00021259999999999335,
+            "endSeconds": 0.0006349999999999967,
+            "address": "SOP",
+            "message": "Extended_Control",
+            "status": "OK",
+            "header": 40080,
+            "wireHex": "909c0280030039fd43d8"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.0008841999999999878,
+            "endSeconds": 0.0011637999999999926,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 3489,
+            "wireHex": "a10deae37488"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.0027145999999999976,
+            "endSeconds": 0.0031254000000000004,
+            "address": "SOP",
+            "message": "Extended_Control",
+            "status": "OK",
+            "header": 37296,
+            "wireHex": "b0910280040079aa3e68"
+          },
+          {
+            "channel": 1,
+            "startSeconds": 0.0034301999999999944,
+            "endSeconds": 0.0037173999999999957,
+            "address": "SOP",
+            "message": "GoodCRC",
+            "status": "OK",
+            "header": 129,
+            "wireHex": "8100f5bb4163"
+          }
+        ],
+        "validFrames": 4,
+        "status": "4 packets / 4 CRC OK"
+      }
+    ]
+  },
+  "busDisplayVisible": true,
+  "annotations": {
+    "mainViewClass": "com.rigol.scope.views.baseview.MainWaveformView",
+    "mode": "Horizontal_YT",
+    "running": true,
+    "scaleFemtoseconds": "2000000000000",
+    "offsetFemtoseconds": "50000000000000",
+    "leftSeconds": 0.04,
+    "rightSeconds": 0.060000000000000005,
+    "plot": [
+      12,
+      93,
+      1000,
+      415
+    ],
+    "slots": [
+      {
+        "slot": 2,
+        "channel": 1,
+        "current": true,
+        "observedRecordId": "79112357581474"
+      }
+    ],
+    "annotations": [],
+    "titles": [],
+    "observationAgeMillis": 5
+  },
+  "navigation": {
+    "slots": [
+      {
+        "slot": 1,
+        "unavailable": "Enable USB PD and Event Table",
+        "jumpEnabled": false
+      },
+      {
+        "slot": 2,
+        "unavailable": "Select a packet",
+        "jumpEnabled": false
+      },
+      {
+        "slot": 3,
+        "unavailable": "Enable USB PD and Event Table",
+        "jumpEnabled": false
+      },
+      {
+        "slot": 4,
+        "unavailable": "Enable USB PD and Event Table",
+        "jumpEnabled": false
+      }
+    ],
+    "history": []
+  },
+  "export": {
+    "busy": false,
+    "exports": []
+  }
+}
